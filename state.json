@@ -791,6 +791,18 @@
       "desc": "自動重抓 1 年 K 線重算 25 檔 20/50/200MA、更新戰情網並推播 TG 健檢報告"
     },
     {
+      "time": "20:05",
+      "days": [
+        "Wed",
+        "Sun"
+      ],
+      "daysLabel": "週三 ＆ 週日",
+      "title": "🧠 二部深度 AI 財報／籌碼／選股重審（耗 AI 額度）",
+      "engine": "Contabo VPS · agy CLI",
+      "division": "二部深度",
+      "desc": "接續 20:00 均線重算後，由 VPS 自動喚醒 agy --remote-agent 執行 PRO 風控官深度重審、更新防守/減碼價與戰情網並推播 TG（含 flock 防重入、25m 逾時、自動重試）"
+    },
+    {
       "time": "21:00",
       "days": [
         "Mon",
