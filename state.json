@@ -13,20 +13,20 @@
       "planTier": "Google AI Pro",
       "activeModel": "Gemini 4 Hydrogen (Low)",
       "primaryResetTime": "2026-12-01T20:00:08Z",
-      "syncedAt": "2026-12-01 23:54:50",
-      "syncedAtUtc": "2026-12-01T15:54:50Z",
+      "syncedAt": "2026-12-01 23:54:51",
+      "syncedAtUtc": "2026-12-01T15:54:51Z",
       "buckets": {
         "gemini5h": {
           "label": "Gemini 5h",
           "pct": 94,
-          "remainingFraction": 0.9432,
+          "remainingFraction": 0.9408,
           "resetTime": "2026-12-01T20:00:08Z",
           "resetInSeconds": 14717
         },
         "geminiWeekly": {
           "label": "Gemini 週額度",
-          "pct": 95,
-          "remainingFraction": 0.9516,
+          "pct": 94,
+          "remainingFraction": 0.9442,
           "resetTime": "2026-12-08T08:37:48Z",
           "resetInSeconds": 578577
         },
