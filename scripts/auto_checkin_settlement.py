@@ -87,8 +87,10 @@ def sync_paper_fund(state: dict, pf: dict, now_tw: datetime, ts_short: str, toda
     actions = latest_daily.get("actions") or []
     first_action = actions[0] if actions else "現有部位續抱追蹤中"
 
-    session_label = "台股盤後結算" if 12 <= now_tw.hour < 20 else "美股盤後／全日結算"
-    auto_key = f"auto-settle-{report_date}-{'tw' if 12 <= now_tw.hour < 20 else 'us'}"
+    slot_override = os.environ.get("OFFICE_SYNC_SLOT", "auto").strip().lower()
+    is_tw_slot = (slot_override == "tw") if slot_override in ("am", "tw", "us") else (12 <= now_tw.hour < 20)
+    session_label = "台股盤後結算" if is_tw_slot else "美股盤後／全日結算"
+    auto_key = f"auto-settle-{report_date}-{'tw' if is_tw_slot else 'us'}"
 
     alpha_pct = s.get("alphaVs0050Pct")
     alpha_tag = f"｜🏆 vs 0050 超額報酬 {float(alpha_pct):+.2f}%" if alpha_pct is not None else ""
@@ -150,7 +152,11 @@ def sync_news_social_radar(state: dict, news: Optional[dict], now_tw: datetime, 
             r0 = reddit_items[0]
             top_reddit = f"${r0.get('ticker', '')} ({r0.get('mentions', 0)} 則 / {r0.get('momentum24hPct', 0):+d}%)"
 
-    slot = "am" if now_tw.hour < 12 else ("tw" if now_tw.hour < 20 else "us")
+    slot_override = os.environ.get("OFFICE_SYNC_SLOT", "auto").strip().lower()
+    if slot_override in ("am", "tw", "us"):
+        slot = slot_override
+    else:
+        slot = "am" if now_tw.hour < 12 else ("tw" if now_tw.hour < 20 else "us")
     slot_label = "台美股早報" if slot == "am" else ("盤後輿情速報" if slot == "tw" else "美股夜盤風向")
     news_key = f"auto-news-{today_str}-{slot}"
 

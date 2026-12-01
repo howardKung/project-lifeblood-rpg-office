@@ -2,6 +2,7 @@ name: Daily Paper Fund Office Check-In Sync
 
 on:
   schedule:
+    # 備援排程（主力已由外部準點觸發器於 08:20 / 13:55 / 05:35 台灣時間呼叫 workflow_dispatch）
     # Weekdays 08:22 Taiwan Time (00:22 UTC) — morning global news & social radar brief
     - cron: '22 0 * * 1-5'
     # Weekdays 13:58 Taiwan Time (05:58 UTC) — right after 13:50 TWSE settlement
@@ -9,6 +10,21 @@ on:
     # Weekdays 05:38 Taiwan Time (21:38 UTC) — right after US Market settlement
     - cron: '38 21 * * 1-5'
   workflow_dispatch:
+    inputs:
+      slot:
+        description: 'Check-in slot (auto / am / tw / us)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - am
+          - tw
+          - us
+      trigger_source:
+        description: 'Trigger source (manual / external_cron)'
+        required: false
+        default: 'manual'
 
 permissions:
   contents: write
@@ -26,6 +42,9 @@ jobs:
           python-version: '3.12'
 
       - name: Sync latest NT$1M Paper Fund settlement into Office state.json
+        env:
+          OFFICE_SYNC_SLOT: ${{ inputs.slot || 'auto' }}
+          TRIGGER_SOURCE: ${{ inputs.trigger_source }}
         run: python3 scripts/auto_checkin_settlement.py
 
       - name: Commit and push updated Office state.json
@@ -35,5 +54,6 @@ jobs:
           git add state.json
           if ! git diff --cached --quiet; then
             git commit -m "🛵 Auto-checkin daily paper fund PnL $(TZ=Asia/Taipei date +'%Y-%m-%d %H:%M')"
+            git pull --rebase -X ours origin main
             git push origin main
           fi
