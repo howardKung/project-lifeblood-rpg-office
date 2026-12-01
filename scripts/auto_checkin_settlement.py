@@ -10,6 +10,7 @@ at Taiwan Time 08:22 (morning news brief), 14:38 (TWSE close), and 05:38 (US mar
 """
 
 import json
+import os
 import urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
