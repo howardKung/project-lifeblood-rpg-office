@@ -21,21 +21,21 @@
           "pct": 81,
           "remainingFraction": 0.8142,
           "resetTime": "2026-12-01T20:00:08Z",
-          "resetInSeconds": 10458
+          "resetInSeconds": 10457
         },
         "geminiWeekly": {
           "label": "Gemini 週額度",
           "pct": 88,
           "remainingFraction": 0.8849,
           "resetTime": "2026-12-08T08:37:48Z",
-          "resetInSeconds": 574318
+          "resetInSeconds": 574317
         },
         "thirdPartyWeekly": {
           "label": "Claude/GPT 週額度",
           "pct": 0,
           "remainingFraction": 0.0,
           "resetTime": "2026-12-03T05:28:16Z",
-          "resetInSeconds": 130946
+          "resetInSeconds": 130945
         }
       }
     }
