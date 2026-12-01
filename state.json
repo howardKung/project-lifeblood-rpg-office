@@ -170,13 +170,13 @@
       "tier": 2,
       "reportsTo": "commander",
       "conversationId": "ec56d57e4b3941868bc0ac0c6ee53a92",
-      "status": "idle",
+      "status": "meeting",
       "isBoss": false,
       "quota": 81,
       "maxQuota": 100,
       "tasksCompleted": 2,
-      "currentTask": "真實算力額度已恢復至 100%，待命準備上工",
-      "lastUpdate": "2026-12-01 16:45:34",
+      "currentTask": "🔥 緊急滅亡審計：拆解 n8n 拒審與 Apify 0 流量死穴",
+      "lastUpdate": "2026-12-02 01:12:07",
       "color": "#ef4444",
       "shirt": "#b91c1c",
       "hair": "#18181b",
@@ -605,72 +605,72 @@
   ],
   "directives": [],
   "telemetry": {
-    "totalLocalFiles": 57,
-    "driveSyncedFiles": 58,
+    "totalLocalFiles": 66,
+    "driveSyncedFiles": 66,
     "driveFolderId": "1nt2wn1MXwd_ThRvHjOmi9lS9mOKfT844",
     "recentFiles": [
       {
         "path": "rpg-office/state.json",
-        "size": 23853,
-        "mtime": "2026-11-28 00:26:44",
-        "mtimeTs": 1795796804.3408737
-      },
-      {
-        "path": "rpg-office/rpg_office.html",
-        "size": 161065,
-        "mtime": "2026-11-27 07:51:50",
-        "mtimeTs": 1795737110.6922648
-      },
-      {
-        "path": "rpg-office/WORK_REPORTS_LOG.md",
-        "size": 11023,
-        "mtime": "2026-11-27 07:51:35",
-        "mtimeTs": 1795737095.3339028
-      },
-      {
-        "path": "rpg-office/install_quota_bridge.ps1",
-        "size": 1625,
-        "mtime": "2026-11-27 07:51:33",
-        "mtimeTs": 1795737093.5456405
-      },
-      {
-        "path": "rpg-office/install_quota_bridge.sh",
-        "size": 1331,
-        "mtime": "2026-11-27 07:51:33",
-        "mtimeTs": 1795737093.5455875
-      },
-      {
-        "path": "rpg-office/agy_quota_sync.py",
-        "size": 28112,
-        "mtime": "2026-11-27 07:51:33",
-        "mtimeTs": 1795737093.5454314
-      },
-      {
-        "path": "rpg-office/auto_checkin_settlement.py",
-        "size": 11841,
-        "mtime": "2026-11-27 07:51:33",
-        "mtimeTs": 1795737093.545252
-      },
-      {
-        "path": "rpg-office/classic2d.html",
-        "size": 95839,
-        "mtime": "2026-11-27 07:51:33",
-        "mtimeTs": 1795737093.5450232
-      },
-      {
-        "path": "rpg-office/index.html",
-        "size": 143344,
-        "mtime": "2026-11-27 07:51:33",
-        "mtimeTs": 1795737093.5445454
+        "size": 34162,
+        "mtime": "2026-12-02 01:12:07",
+        "mtimeTs": 1796145127.625015
       },
       {
         "path": "sync_to_drive.py",
         "size": 6538,
-        "mtime": "2026-11-27 07:38:04",
-        "mtimeTs": 1795736284.5290923
+        "mtime": "2026-12-02 01:11:24",
+        "mtimeTs": 1796145084.4075828
+      },
+      {
+        "path": "stock-division/reports/08_boss_us_15_holdings_xray_private.md",
+        "size": 5162,
+        "mtime": "2026-12-02 01:11:24",
+        "mtimeTs": 1796145084.0555809
+      },
+      {
+        "path": "stock-division/reports/07_news_and_social_intelligence.md",
+        "size": 10019,
+        "mtime": "2026-12-02 01:11:23",
+        "mtimeTs": 1796145083.7275789
+      },
+      {
+        "path": "stock-division/reports/06_cro_stage2_and_insider_audit.md",
+        "size": 27010,
+        "mtime": "2026-12-02 01:11:23",
+        "mtimeTs": 1796145083.439577
+      },
+      {
+        "path": "stock-division/reports/05_stage2_scaling_watchlist.md",
+        "size": 15809,
+        "mtime": "2026-12-02 01:11:23",
+        "mtimeTs": 1796145083.115575
+      },
+      {
+        "path": "stock-division/reports/03_chip_momentum_signals.md",
+        "size": 16716,
+        "mtime": "2026-12-02 01:11:22",
+        "mtimeTs": 1796145082.807573
+      },
+      {
+        "path": "stock-division/reports/02_supply_chain_and_cro_final.md",
+        "size": 5138,
+        "mtime": "2026-12-02 01:11:22",
+        "mtimeTs": 1796145082.491571
+      },
+      {
+        "path": "stock-division/reports/01_macro_etf_strategy.md",
+        "size": 16300,
+        "mtime": "2026-12-02 01:11:22",
+        "mtimeTs": 1796145082.1875691
+      },
+      {
+        "path": "stock-division/fetch_news_social.py",
+        "size": 21279,
+        "mtime": "2026-12-02 01:11:21",
+        "mtimeTs": 1796145081.5475647
       }
     ],
-    "snapshotTime": "2026-11-28 00:26:44"
+    "snapshotTime": "2026-12-02 01:12:07"
   },
   "infrastructure": {
     "vpsPrecisionCron": {
