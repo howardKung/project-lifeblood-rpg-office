@@ -31,6 +31,7 @@
 | **22:40～05:00（每 20m）** | 週一晚～週六晨 | `alpha-stock-warroom` / `intraday_sniper_radar.yml` | `trigger_source=auto_20m` | 美股冬令盤中 20m 盯盤 |
 | **05:30** | 週二～週六 | `alpha-stock-warroom` / `daily_nav_settlement.yml` | `mode=post_us`, `trigger_source=external_cron` | 美股盤後暨全日總結算 |
 | **05:35** | 週二～週六 | `project-lifeblood-rpg-office` / `daily_office_sync.yml` | `slot=us`, `trigger_source=external_cron` | RPG 辦公室美股盤後同步 |
+| **20:00** | **週三 ＆ 週日** | `alpha-stock-warroom` / `boss_semiweekly_reaudit.yml` | `trigger_source=external_cron` | 二部台美股 25 檔均線重算與深度體檢 |
 
 ---
 

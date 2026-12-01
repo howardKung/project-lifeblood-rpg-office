@@ -701,5 +701,172 @@
         "viewCron": "crontab -l | grep alpha_cron"
       }
     }
-  }
+  },
+  "calendar": [
+    {
+      "time": "08:15",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri"
+      ],
+      "daysLabel": "週一～五",
+      "title": "🌅 台股盤前獨立早報",
+      "engine": "Contabo VPS",
+      "division": "二部股市",
+      "desc": "全球財經新聞、PTT 股版情緒、台股 10 檔盤前重點價位推播 TG"
+    },
+    {
+      "time": "08:20",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri"
+      ],
+      "daysLabel": "週一～五",
+      "title": "🏛️ 辦公室早報打卡同步",
+      "engine": "Contabo VPS",
+      "division": "總部辦公",
+      "desc": "同步最新基金淨值與新聞頭條至 24/7 RPG 辦公室"
+    },
+    {
+      "time": "09:00~13:20",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri"
+      ],
+      "daysLabel": "週一～五 (每20m)",
+      "title": "⚡ 台股盤中 20m 即時盯盤",
+      "engine": "Contabo VPS",
+      "division": "二部股市",
+      "desc": "每 20 分鐘巡檢台股 10 檔＋模擬倉；09:20/11:20/13:20 必推 TG，其餘觸價即推"
+    },
+    {
+      "time": "13:50",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri"
+      ],
+      "daysLabel": "週一～五",
+      "title": "📊 台股盤後結算專報",
+      "engine": "Contabo VPS",
+      "division": "二部股市",
+      "desc": "百萬模擬倉 vs 0050 收盤結算 ＋ 台股 10 檔收盤強弱快篩推播 TG"
+    },
+    {
+      "time": "13:55",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri"
+      ],
+      "daysLabel": "週一～五",
+      "title": "🏛️ 辦公室台股盤後同步",
+      "engine": "Contabo VPS",
+      "division": "總部辦公",
+      "desc": "將台股收盤損益寫入辦公室打卡紀錄"
+    },
+    {
+      "time": "20:00",
+      "days": [
+        "Wed",
+        "Sun"
+      ],
+      "daysLabel": "週三 ＆ 週日",
+      "title": "📋 台美股 25 檔深度均線體檢",
+      "engine": "Contabo VPS",
+      "division": "二部深度",
+      "desc": "自動重抓 1 年 K 線重算 25 檔 20/50/200MA、更新戰情網並推播 TG 健檢報告"
+    },
+    {
+      "time": "21:00",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri"
+      ],
+      "daysLabel": "週一～五",
+      "title": "🌆 美股盤前獨立專報",
+      "engine": "Contabo VPS",
+      "division": "二部股市",
+      "desc": "美股新聞、Reddit 熱議 ＋ 大 Boss 美股 15 檔即時損益與價位推播 TG"
+    },
+    {
+      "time": "22:40~05:00",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "daysLabel": "週一晚～週六晨 (每20m)",
+      "title": "⚡ 美股冬令 20m 即時盯盤",
+      "engine": "Contabo VPS",
+      "division": "二部股市",
+      "desc": "每 20 分鐘巡檢美股 15 檔＋模擬倉；23:20/04:40 必推 TG，破防守或觸減碼即推"
+    },
+    {
+      "time": "05:30",
+      "days": [
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "daysLabel": "週二～六",
+      "title": "🇺🇸 美股盤後暨全日總結算",
+      "engine": "Contabo VPS",
+      "division": "二部股市",
+      "desc": "全日總淨值結算 ＋ 大 Boss 美股 15 檔收盤損益快篩推播 TG"
+    },
+    {
+      "time": "05:35",
+      "days": [
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "daysLabel": "週二～六",
+      "title": "🏛️ 辦公室美股盤後同步",
+      "engine": "Contabo VPS",
+      "division": "總部辦公",
+      "desc": "將美股全日結算寫入辦公室打卡紀錄"
+    },
+    {
+      "time": "每 2 小時",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "daysLabel": "每日 24/7",
+      "title": "💰 金流一部 6 座收銀台監控",
+      "engine": "GitHub Actions",
+      "division": "一部金流",
+      "desc": "監控 Apify 5 機、GitHub、Gumroad 與 n8n 流量，有新增即時推播 TG"
+    }
+  ]
 }
