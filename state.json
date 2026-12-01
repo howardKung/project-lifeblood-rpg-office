@@ -82,13 +82,13 @@
       "tier": 1,
       "reportsTo": "commander",
       "conversationId": "hq-office-steward",
-      "status": "idle",
+      "status": "working",
       "isBoss": false,
       "quota": 100,
       "maxQuota": 100,
-      "tasksCompleted": 6,
-      "currentTask": "真實算力額度已恢復至 100%，待命準備上工",
-      "lastUpdate": "2026-12-01 16:45:34",
+      "tasksCompleted": 7,
+      "currentTask": "已建檔 Contabo VPS 準點排程維運手冊（VPS_CRON_RUNBOOK.md）與辦公室基礎設施紀錄",
+      "lastUpdate": "2026-12-01 23:33:52",
       "color": "#2dd4bf",
       "shirt": "#0f766e",
       "hair": "#334155"
@@ -295,6 +295,15 @@
     }
   ],
   "reports": [
+    {
+      "id": "infra-vps-cron-2026-12-01",
+      "time": "2026-12-01 23:33:52",
+      "agentId": "office_steward",
+      "agentName": "集團總務長",
+      "status": "working",
+      "cost": 0,
+      "summary": "🖥️【基礎設施歸檔｜Contabo VPS 準點排程正式上線】已於大 Boss Contabo VPS 部署 ~/alpha-cron/alpha_cron.sh（*/5 * * * *，強制台灣時間，金鑰存 ~/.alpha_cron.env，日誌 ~/alpha-cron/cron.log），全面接管台股 08:15/09:00~13:20(20m)/13:50、美股冬令 21:00/22:40~05:00(20m)/05:30 與辦公室 08:20/13:55/05:35 準點觸發！完整維運手冊見 VPS_CRON_RUNBOOK.md。"
+    },
     {
       "id": "auto-news-2026-12-01-tw",
       "time": "2026-12-01 18:10:29",
@@ -635,5 +644,35 @@
       }
     ],
     "snapshotTime": "2026-11-28 00:26:44"
+  },
+  "infrastructure": {
+    "vpsPrecisionCron": {
+      "status": "active",
+      "provider": "Contabo VPS",
+      "costUsd": 0,
+      "installedAt": "2026-12-01 23:33:52",
+      "scriptPath": "~/alpha-cron/alpha_cron.sh",
+      "envPath": "~/.alpha_cron.env",
+      "logPath": "~/alpha-cron/cron.log",
+      "crontab": "*/5 * * * * $HOME/alpha-cron/alpha_cron.sh tick >> $HOME/alpha-cron/cron.log 2>&1",
+      "sourceUrl": "https://github.com/howardKung/alpha-stock-warroom/blob/main/external-cron/vps-cron/alpha_cron.sh",
+      "runbookUrl": "https://github.com/howardKung/project-lifeblood-rpg-office/blob/main/VPS_CRON_RUNBOOK.md",
+      "scheduleTWT": {
+        "twPreMarket": "Mon-Fri 08:15 -> alpha-stock-warroom/daily_nav_settlement.yml (mode=pre_tw)",
+        "officeMorning": "Mon-Fri 08:20 -> project-lifeblood-rpg-office/daily_office_sync.yml (slot=am)",
+        "twIntraday20m": "Mon-Fri 09:00~13:20 (every 20m) -> alpha-stock-warroom/intraday_sniper_radar.yml (auto_20m)",
+        "twPostMarket": "Mon-Fri 13:50 -> alpha-stock-warroom/daily_nav_settlement.yml (mode=post_tw)",
+        "officeTwClose": "Mon-Fri 13:55 -> project-lifeblood-rpg-office/daily_office_sync.yml (slot=tw)",
+        "usPreMarket": "Mon-Fri 21:00 -> alpha-stock-warroom/daily_nav_settlement.yml (mode=pre_us)",
+        "usIntraday20mWinter": "Mon-Fri 22:40~23:40 & Tue-Sat 00:00~05:00 (every 20m) -> alpha-stock-warroom/intraday_sniper_radar.yml (auto_20m)",
+        "usPostMarket": "Tue-Sat 05:30 -> alpha-stock-warroom/daily_nav_settlement.yml (mode=post_us)",
+        "officeUsClose": "Tue-Sat 05:35 -> project-lifeblood-rpg-office/daily_office_sync.yml (slot=us)"
+      },
+      "quickCommands": {
+        "checkPat": "~/alpha-cron/alpha_cron.sh check",
+        "viewLog": "tail -n 30 ~/alpha-cron/cron.log",
+        "viewCron": "crontab -l | grep alpha_cron"
+      }
+    }
   }
 }
