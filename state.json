@@ -150,13 +150,13 @@
       "tier": 2,
       "reportsTo": "commander",
       "conversationId": "d56e9101e5dc1ff7610d55f4a72bc313",
-      "status": "idle",
+      "status": "meeting",
       "isBoss": false,
       "quota": 81,
       "maxQuota": 100,
       "tasksCompleted": 3,
-      "currentTask": "真實算力額度已恢復至 100%，待命準備上工",
-      "lastUpdate": "2026-12-01 16:45:34",
+      "currentTask": "🚨 緊急救亡會議：破除 Apify 0 流量與重塑變現漏斗",
+      "lastUpdate": "2026-12-02 01:12:09",
       "color": "#ec4899",
       "shirt": "#db2777",
       "hair": "#4c1d95",
@@ -611,9 +611,15 @@
     "recentFiles": [
       {
         "path": "rpg-office/state.json",
-        "size": 34162,
+        "size": 34177,
+        "mtime": "2026-12-02 01:12:09",
+        "mtimeTs": 1796145129.6074834
+      },
+      {
+        "path": "rpg-office/rpg_office.html",
+        "size": 180417,
         "mtime": "2026-12-02 01:12:07",
-        "mtimeTs": 1796145127.625015
+        "mtimeTs": 1796145127.6862278
       },
       {
         "path": "sync_to_drive.py",
@@ -662,15 +668,9 @@
         "size": 16300,
         "mtime": "2026-12-02 01:11:22",
         "mtimeTs": 1796145082.1875691
-      },
-      {
-        "path": "stock-division/fetch_news_social.py",
-        "size": 21279,
-        "mtime": "2026-12-02 01:11:21",
-        "mtimeTs": 1796145081.5475647
       }
     ],
-    "snapshotTime": "2026-12-02 01:12:07"
+    "snapshotTime": "2026-12-02 01:12:09"
   },
   "infrastructure": {
     "vpsPrecisionCron": {
