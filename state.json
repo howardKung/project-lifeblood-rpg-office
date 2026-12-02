@@ -274,9 +274,9 @@
       "isBoss": false,
       "quota": 88,
       "maxQuota": 100,
-      "tasksCompleted": 7,
-      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,053,770 (+5.38%｜🏆 vs 0050 超額報酬 +1.17%)｜現金 NT$177,768｜持倉 9 檔・條件單 3 檔",
-      "lastUpdate": "2026-12-02 08:20:10",
+      "tasksCompleted": 8,
+      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,030,192 (+3.02%｜🏆 vs 0050 超額報酬 -1.09%)｜現金 NT$192,990｜持倉 9 檔・條件單 2 檔",
+      "lastUpdate": "2026-12-02 13:55:10",
       "color": "#22c55e",
       "shirt": "#15803d",
       "hair": "#0f172a",
@@ -295,15 +295,33 @@
       "isBoss": false,
       "quota": 88,
       "maxQuota": 100,
-      "tasksCompleted": 6,
+      "tasksCompleted": 7,
       "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：鉅亨速報 - Factset 最新調查：長榮(2603-TW)EPS預估上修至46.74元，｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (540 則討論 / 24h +1%)",
-      "lastUpdate": "2026-12-02 08:20:10",
+      "lastUpdate": "2026-12-02 13:55:10",
       "color": "#f43f5e",
       "shirt": "#e11d48",
       "hair": "#451a03"
     }
   ],
   "reports": [
+    {
+      "id": "auto-news-2026-12-02-tw",
+      "time": "2026-12-02 13:55:10",
+      "agentId": "news_social_radar",
+      "agentName": "新聞輿情特派員",
+      "status": "working",
+      "cost": 0,
+      "summary": "【📺 2026-12-02 盤後輿情速報】頭條：鉅亨速報 - Factset 最新調查：長榮(2603-TW)EPS預估上修至46.74元，預估目標價為271.5元｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[新聞] 快訊／黃仁勳赴國會前認錯！坦承婚外情害）｜Reddit 熱度領頭：$NVDA (540 則討論 / 24h +1%)"
+    },
+    {
+      "id": "auto-settle-2026-12-02-tw",
+      "time": "2026-12-02 13:55:10",
+      "agentId": "paper_fund_manager",
+      "agentName": "百萬模擬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "【🤖 2026-12-02 台股盤後結算】總資產 NT$1,030,192 （當日 +4,798 / +0.46%｜累計 +30,192 / +3.02%｜🏆 vs 0050 超額報酬 -1.09%）｜現金 NT$192,990｜摘要：⚡【盤中限價低接成交】買進 3665.TW 貿聯-KY 32股 @ 1650.0（投入 NT$52,875）"
+    },
     {
       "id": "auto-news-2026-12-02-us",
       "time": "2026-12-02 05:35:09",
@@ -621,14 +639,6 @@
       "status": "idle",
       "cost": 8,
       "summary": "完成 Top 2 AgentGuard Kit v1.0.0 開發與 12/12 測試，商業壓縮包已備份至 Google Drive products/top2-agentguard/。"
-    },
-    {
-      "time": "2026-11-26 07:32:31",
-      "agentId": "boss",
-      "agentName": "大 Boss（你）",
-      "status": "boss",
-      "cost": 0,
-      "summary": "🎉【重大里程碑】Top 1 金流引擎 Multi-ATS Hiring & GTM Buying Signals 已正式發布上架 Apify Store（$15 / 1,000 家，0 扣費保護）！"
     }
   ],
   "directives": [],
