@@ -274,9 +274,9 @@
       "isBoss": false,
       "quota": 88,
       "maxQuota": 100,
-      "tasksCompleted": 8,
-      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,030,192 (+3.02%｜🏆 vs 0050 超額報酬 -1.09%)｜現金 NT$192,990｜持倉 9 檔・條件單 2 檔",
-      "lastUpdate": "2026-12-02 13:55:10",
+      "tasksCompleted": 9,
+      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,063,990 (+6.40%｜🏆 vs 0050 超額報酬 +1.11%)｜現金 NT$192,990｜持倉 9 檔・條件單 2 檔",
+      "lastUpdate": "2026-12-03 05:35:09",
       "color": "#22c55e",
       "shirt": "#15803d",
       "hair": "#0f172a",
@@ -295,15 +295,33 @@
       "isBoss": false,
       "quota": 88,
       "maxQuota": 100,
-      "tasksCompleted": 7,
-      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：鉅亨速報 - Factset 最新調查：長榮(2603-TW)EPS預估上修至46.74元，｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (540 則討論 / 24h +1%)",
-      "lastUpdate": "2026-12-02 13:55:10",
+      "tasksCompleted": 8,
+      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：〈台股盤前要聞〉富邦金前三季獲利1272億元股利政策不變、00878換股三進二出｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (437 則討論 / 24h -21%)",
+      "lastUpdate": "2026-12-03 05:35:09",
       "color": "#f43f5e",
       "shirt": "#e11d48",
       "hair": "#451a03"
     }
   ],
   "reports": [
+    {
+      "id": "auto-news-2026-12-03-us",
+      "time": "2026-12-03 05:35:09",
+      "agentId": "news_social_radar",
+      "agentName": "新聞輿情特派員",
+      "status": "working",
+      "cost": 0,
+      "summary": "【📺 2026-12-03 美股夜盤風向】頭條：〈台股盤前要聞〉富邦金前三季獲利1272億元股利政策不變、00878換股三進二出｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[情報] 115年12月02日信用交易統計）｜Reddit 熱度領頭：$NVDA (437 則討論 / 24h -21%)"
+    },
+    {
+      "id": "auto-settle-2026-12-03-us",
+      "time": "2026-12-03 05:35:09",
+      "agentId": "paper_fund_manager",
+      "agentName": "百萬模擬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "【🤖 2026-12-03 美股盤後／全日結算】總資產 NT$1,063,990 （當日 +28,432 / +2.75%｜累計 +63,990 / +6.40%｜🏆 vs 0050 超額報酬 +1.11%）｜現金 NT$192,990｜摘要：今日無觸發停損/停利或新條件單，現有 6 檔核心與對沖部位續抱追蹤中。"
+    },
     {
       "id": "ai-reaudit-2026-12-02",
       "time": "2026-12-02 20:10:00",
@@ -623,22 +641,6 @@
       "status": "idle",
       "cost": 6,
       "summary": "Apify Actor #2 (howardKung/domain-dns-tech-trust-signals) 已 100% 開發實測並推送至 GitHub main！內建 output_schema.json、85+ SaaS DNS 指紋、CNAME Trust Center 偵測與 0-PII 淨化器；11 網域並發實測 1.93s 全數通過。"
-    },
-    {
-      "time": "2026-11-26 10:24:48",
-      "agentId": "pain_hunter",
-      "agentName": "痛點獵人",
-      "status": "idle",
-      "cost": 6,
-      "summary": "Apify Actor #3 (howardKung/sec-form-d-funding-signals) 已 100% 完成並推送至 GitHub main！真實連線美國 SEC EDGAR 實測 3.20s 擷取 12 家新創融資（自動排除私募基金）、內建 output_schema.json 與 3 層 Zero-PII 驗證 0 外洩。"
-    },
-    {
-      "time": "2026-11-26 08:00:20",
-      "agentId": "indie_hacker_builder",
-      "agentName": "平台套利駭客",
-      "status": "idle",
-      "cost": 8,
-      "summary": "完成 Top 2 AgentGuard Kit v1.0.0 開發與 12/12 測試，商業壓縮包已備份至 Google Drive products/top2-agentguard/。"
     }
   ],
   "directives": [],
