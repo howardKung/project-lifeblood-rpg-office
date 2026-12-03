@@ -3458,7 +3458,7 @@
         { time: "05:30", days: ["Tue","Wed","Thu","Fri","Sat"], daysLabel: "週二～六", title: "🇺🇸 美股盤後暨全日總結算", engine: "Contabo VPS", division: "二部股市", desc: "全日總淨值結算 ＋ 大 Boss 美股 15 檔收盤損益快篩推播 TG" },
         { time: "05:35", days: ["Tue","Wed","Thu","Fri","Sat"], daysLabel: "週二～六", title: "🏛️ 辦公室美股盤後同步", engine: "Contabo VPS", division: "總部辦公", desc: "將美股全日結算寫入辦公室打卡紀錄" },
         { time: "每 2 小時", days: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], daysLabel: "每日 24/7", title: "💰 金流一部 6 座收銀台監控", engine: "GitHub Actions", division: "一部金流", desc: "監控 Apify 5 機、GitHub、Gumroad 與 n8n 流量，有新增即時推播 TG" },
-        { time: "02/08/14/20", days: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], daysLabel: "每日 24/7 (每6h)", title: "🪙 加密三部百萬模擬自動結算", engine: "GitHub Actions", division: "三部加密", desc: "抓取 Binance/OKX 13 檔即時報價、資費與恐慌指數，自動執行停損/條件單與淨值結算（0 額度）" }
+        { time: "每 20 分鐘", days: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], daysLabel: "每日 24/7 (每20m)", title: "🪙 加密三部百萬模擬自動撮合", engine: "GitHub Actions", division: "三部加密", desc: "每 20 分鐘抓取 Binance/OKX 13 檔即時報價、資費與恐慌指數，自動執行停損/條件單與淨值結算（0 額度）" }
       ];
 
       const events = (STATE && Array.isArray(STATE.calendar) && STATE.calendar.length) ? STATE.calendar : defaultEvents;
