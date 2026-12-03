@@ -878,7 +878,7 @@
 
           <div class="brand-info">
             <div class="badges">
-              <h1 class="title">👑 大 Boss 雙事業部總部 · 真 3D《大富翁4》城鎮</h1>
+              <h1 class="title">👑 大 Boss 三事業部總部 · 真 3D《大富翁4》城鎮</h1>
               <span class="pill pill-3d">🧊 WebGL 3D</span>
               <span id="live-pill" class="pill pill-live">● LIVE 連線中</span>
               <span id="status-pill" class="pill">載入中...</span>
@@ -886,6 +886,7 @@
             <p class="subtitle">
               Three.js 3D 立體陽光島嶼 · 總務小綿羊環城巡邏 ·
               <a href="https://howardkung.github.io/alpha-stock-warroom/" target="_blank">股市二部百萬實盤戰情網 ↗</a> ·
+              <a href="https://howardkung.github.io/crypto-alpha-warroom/" target="_blank">加密三部百萬實盤戰情網 ↗</a> ·
               <a href="https://drive.google.com/drive/folders/1nt2wn1MXwd_ThRvHjOmi9lS9mOKfT844" target="_blank">Google Drive ↗</a>
             </p>
           </div>
@@ -1064,7 +1065,11 @@
       macro_etf_strategist:   [ { icon: "👒", name: "錢夫人貴婦卡", desc: "跨市場大格局" }, { icon: "🌐", name: "總經水位卡", desc: "股債 ETF 平衡" }, { icon: "⚡", name: "烏龜省電卡", desc: "待命 0 消耗" } ],
       chief_risk_officer:     [ { icon: "🚧", name: "停損路障卡", desc: "破年線直接退件" }, { icon: "🛡️", name: "免罪合規卡", desc: "12% 現金紅線" }, { icon: "🧠", name: "PRO 終審卡", desc: "嚴控盈虧比" } ],
       paper_fund_manager:     [ { icon: "📈", name: "紅漲買進卡", desc: "台股紅漲綠跌" }, { icon: "🏦", name: "百萬操盤卡", desc: "實盤條件單" }, { icon: "🤖", name: "零額度自動卡", desc: "Python 0 消耗" } ],
-      news_social_radar:      [ { icon: "📰", name: "頭條快報卡", desc: "台美股 AI 關稅早報" }, { icon: "📡", name: "散戶反指標雷達", desc: "PTT/Reddit 情緒監測" }, { icon: "🦅", name: "順風耳情報卡", desc: "HN/X 矽谷風向快搜" } ]
+      news_social_radar:      [ { icon: "📰", name: "頭條快報卡", desc: "台美股 AI 關稅早報" }, { icon: "📡", name: "散戶反指標雷達", desc: "PTT/Reddit 情緒監測" }, { icon: "🦅", name: "順風耳情報卡", desc: "HN/X 矽谷風向快搜" } ],
+      crypto_macro_onchain:   [ { icon: "⛓️", name: "鏈上活水卡", desc: "穩定幣與 BTC.D 監測" }, { icon: "😱", name: "恐慌貪婪雷達", desc: "情緒極值獵手" }, { icon: "🪙", name: "黃金避險卡", desc: "PAXG 抗震配置" } ],
+      crypto_derivatives_sniper: [ { icon: "⚡", name: "負費率軋空卡", desc: "OKX 資費與 OI 狙擊" }, { icon: "🎯", name: "均線突破卡", desc: "RS/BTC 強弱篩選" }, { icon: "📊", name: "24/7 盯盤卡", desc: "全年無休波段" } ],
+      crypto_risk_officer:    [ { icon: "🛡️", name: "零槓桿鐵律卡", desc: "純現貨防爆倉" }, { icon: "🚧", name: "寬停損防插針", desc: "R/R >= 2.5 終審" }, { icon: "🧠", name: "PRO 加密毒舌", desc: "死守現金防爆線" } ],
+      crypto_paper_trader:    [ { icon: "🪙", name: "百萬加密倉卡", desc: "NT$1M 實盤模擬" }, { icon: "🤖", name: "24/7 自動結算", desc: "每6h 0額度結算" }, { icon: "🏆", name: "BTC Alpha 卡", desc: "對決比特幣基準" } ]
     };
 
     // 3D World Positions for Agents (desk / meeting / park lounge)
@@ -1083,7 +1088,12 @@
       macro_etf_strategist:   { desk: [-5.6, 6.0],   meet: [10.4, -10.8], lounge: [4.6, 5.1] },
       chief_risk_officer:     { desk: [-3.6, 6.0],   meet: [12.8, -10.8], lounge: [8.2, 5.1] },
       paper_fund_manager:     { desk: [-1.6, 6.0],   meet: [11.6, -11.4], lounge: [4.0, 2.3] },
-      news_social_radar:      { desk: [6.4, -1.4],   meet: [14.2, -9.4],  lounge: [8.8, 2.3] }
+      news_social_radar:      { desk: [6.4, -1.4],   meet: [14.2, -9.4],  lounge: [8.8, 2.3] },
+      // Division 3: 加密貨幣戰情部 (SE Crypto Plaza at z = 6.0)
+      crypto_macro_onchain:      { desk: [2.2, 6.0],  meet: [9.2, -8.8],  lounge: [2.2, 3.2] },
+      crypto_derivatives_sniper: { desk: [4.4, 6.0],  meet: [10.8, -8.8], lounge: [5.4, 3.2] },
+      crypto_risk_officer:       { desk: [6.6, 6.0],  meet: [12.4, -8.8], lounge: [7.6, 3.2] },
+      crypto_paper_trader:       { desk: [8.8, 6.0],  meet: [14.0, -8.8], lounge: [9.8, 4.8] }
     };
 
     function targetFor3D(a) {
@@ -3108,6 +3118,7 @@
     setHeaderCollapsed(window.innerWidth <= 860, false);
 
     function divBadge(div) {
+      if (div === "crypto") return `<span class="pill" style="background:rgba(168,85,247,0.25); border-color:#d8b4fe; color:#f3e8ff;">🪙 加密三部</span>`;
       if (div === "stock") return `<span class="pill" style="background:rgba(239,68,68,0.22); border-color:#fca5a5; color:#fecaca;">📈 股市二部</span>`;
       if (div === "cashflow") return `<span class="pill" style="background:rgba(56,189,248,0.22); border-color:#7dd3fc; color:#e0f2fe;">💰 金流一部</span>`;
       return `<span class="pill" style="background:rgba(251,191,36,0.22); border-color:#fde047; color:#fef08a;">🏛️ 集團總部</span>`;
@@ -3305,6 +3316,7 @@
       const hqStaff = STATE.agents.filter(a => a.division === "hq" && !a.isBoss);
       const div1 = STATE.agents.filter(a => a.division === "cashflow");
       const div2 = STATE.agents.filter(a => a.division === "stock");
+      const div3 = STATE.agents.filter(a => a.division === "crypto");
 
       const card = (a, isBoss = false) => {
         const meta = STATUS_META[a.status] || STATUS_META.idle;
@@ -3337,6 +3349,10 @@
         <div class="div-box" style="border-color:rgba(248,113,113,0.6);">
           <div class="div-title" style="color:#fca5a5;">📈 第二事業部：台灣證券交易所（含百萬實盤室＆新聞情報台）</div>
           <div class="org-grid">${div2.map(a => card(a)).join("")}</div>
+        </div>
+        <div class="div-box" style="border-color:rgba(192,132,252,0.65);">
+          <div class="div-title" style="color:#d8b4fe;">🪙 第三事業部：加密貨幣戰情部（24/7 百萬加密模擬操盤室 · NT$1M）</div>
+          <div class="org-grid">${div3.map(a => card(a)).join("")}</div>
         </div>
       `;
 
@@ -3441,7 +3457,8 @@
         { time: "22:40~05:00", days: ["Mon","Tue","Wed","Thu","Fri","Sat"], daysLabel: "週一晚～週六晨 (每20m)", title: "⚡ 美股冬令 20m 即時盯盤", engine: "Contabo VPS", division: "二部股市", desc: "每 20 分鐘巡檢美股 15 檔＋模擬倉；23:20/04:40 必推 TG，破防守或觸減碼即推" },
         { time: "05:30", days: ["Tue","Wed","Thu","Fri","Sat"], daysLabel: "週二～六", title: "🇺🇸 美股盤後暨全日總結算", engine: "Contabo VPS", division: "二部股市", desc: "全日總淨值結算 ＋ 大 Boss 美股 15 檔收盤損益快篩推播 TG" },
         { time: "05:35", days: ["Tue","Wed","Thu","Fri","Sat"], daysLabel: "週二～六", title: "🏛️ 辦公室美股盤後同步", engine: "Contabo VPS", division: "總部辦公", desc: "將美股全日結算寫入辦公室打卡紀錄" },
-        { time: "每 2 小時", days: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], daysLabel: "每日 24/7", title: "💰 金流一部 6 座收銀台監控", engine: "GitHub Actions", division: "一部金流", desc: "監控 Apify 5 機、GitHub、Gumroad 與 n8n 流量，有新增即時推播 TG" }
+        { time: "每 2 小時", days: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], daysLabel: "每日 24/7", title: "💰 金流一部 6 座收銀台監控", engine: "GitHub Actions", division: "一部金流", desc: "監控 Apify 5 機、GitHub、Gumroad 與 n8n 流量，有新增即時推播 TG" },
+        { time: "02/08/14/20", days: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], daysLabel: "每日 24/7 (每6h)", title: "🪙 加密三部百萬模擬自動結算", engine: "GitHub Actions", division: "三部加密", desc: "抓取 Binance/OKX 13 檔即時報價、資費與恐慌指數，自動執行停損/條件單與淨值結算（0 額度）" }
       ];
 
       const events = (STATE && Array.isArray(STATE.calendar) && STATE.calendar.length) ? STATE.calendar : defaultEvents;
