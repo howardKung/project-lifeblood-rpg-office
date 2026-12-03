@@ -274,9 +274,9 @@
       "isBoss": false,
       "quota": 88,
       "maxQuota": 100,
-      "tasksCompleted": 9,
-      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,037,840 (+3.78%｜🏆 vs 0050 超額報酬 -1.51%)｜現金 NT$192,990｜持倉 9 檔・條件單 2 檔",
-      "lastUpdate": "2026-12-03 08:20:10",
+      "tasksCompleted": 10,
+      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,070,470 (+7.05%｜🏆 vs 0050 超額報酬 +0.36%)｜現金 NT$192,990｜持倉 9 檔・條件單 2 檔",
+      "lastUpdate": "2026-12-03 13:55:09",
       "color": "#22c55e",
       "shirt": "#15803d",
       "hair": "#0f172a",
@@ -295,15 +295,33 @@
       "isBoss": false,
       "quota": 88,
       "maxQuota": 100,
-      "tasksCompleted": 9,
-      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：鉅亨速報 - Factset 最新調查：富邦金(2881-TW)EPS預估下修至10.18元｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (489 則討論 / 24h -10%)",
-      "lastUpdate": "2026-12-03 08:20:10",
+      "tasksCompleted": 10,
+      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：〈焦點股〉矽光子題材齊發光！ 聯亞、華星光4檔亮燈漲停領光通訊臉紅上揚｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (488 則討論 / 24h -13%)",
+      "lastUpdate": "2026-12-03 13:55:09",
       "color": "#f43f5e",
       "shirt": "#e11d48",
       "hair": "#451a03"
     }
   ],
   "reports": [
+    {
+      "id": "auto-news-2026-12-03-tw",
+      "time": "2026-12-03 13:55:09",
+      "agentId": "news_social_radar",
+      "agentName": "新聞輿情特派員",
+      "status": "working",
+      "cost": 0,
+      "summary": "【📺 2026-12-03 盤後輿情速報】頭條：〈焦點股〉矽光子題材齊發光！ 聯亞、華星光4檔亮燈漲停領光通訊臉紅上揚｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[新聞] 誰在說謊？輝達法務長與黃仁勳證詞相互矛）｜Reddit 熱度領頭：$NVDA (488 則討論 / 24h -13%)"
+    },
+    {
+      "id": "auto-settle-2026-12-03-tw",
+      "time": "2026-12-03 13:55:09",
+      "agentId": "paper_fund_manager",
+      "agentName": "百萬模擬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "【🤖 2026-12-03 台股盤後結算】總資產 NT$1,070,470 （當日 +34,912 / +3.37%｜累計 +70,470 / +7.05%｜🏆 vs 0050 超額報酬 +0.36%）｜現金 NT$192,990｜摘要：今日無觸發停損/停利或新條件單，現有 6 檔核心與對沖部位續抱追蹤中。"
+    },
     {
       "id": "auto-news-2026-12-03-am",
       "time": "2026-12-03 08:20:10",
@@ -626,22 +644,6 @@
       "status": "boss",
       "cost": 0,
       "summary": "⚡【雙事業部火力全開】大 Boss 下令第一事業部同步派工，不得閒置！立即開發 Apify Actor #4 (電商商店與 App 堆疊情報) 並啟動 Round 3 新金流管道挖掘！"
-    },
-    {
-      "time": "2026-11-26 11:16:06",
-      "agentId": "boss",
-      "agentName": "大 Boss（你）",
-      "status": "boss",
-      "cost": 0,
-      "summary": "📈【大 Boss 下令出擊】啟動「第二事業部：Alpha 股市投資戰情部」首場台美股與 ETF 波段主升段選股作戰會議！"
-    },
-    {
-      "time": "2026-11-26 10:32:00",
-      "agentId": "boss",
-      "agentName": "大 Boss（你）",
-      "status": "boss",
-      "cost": 0,
-      "summary": "🏛️【集團擴編里程碑】正式成立「第二事業部：Alpha 股市投資戰情部」（4 位專職投資 Agent 報到入駐 24/7 LIVE RPG 辦公室），鎖定台美股與 ETF 波段趨勢＋題材供應鏈與籌碼共振！"
     }
   ],
   "directives": [],
