@@ -274,9 +274,9 @@
       "isBoss": false,
       "quota": 88,
       "maxQuota": 100,
-      "tasksCompleted": 10,
-      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,070,470 (+7.05%｜🏆 vs 0050 超額報酬 +0.36%)｜現金 NT$192,990｜持倉 9 檔・條件單 2 檔",
-      "lastUpdate": "2026-12-03 13:55:09",
+      "tasksCompleted": 11,
+      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,033,797 (+3.38%｜🏆 vs 0050 超額報酬 -1.26%)｜現金 NT$192,990｜持倉 9 檔・條件單 2 檔",
+      "lastUpdate": "2026-12-04 05:35:11",
       "color": "#22c55e",
       "shirt": "#15803d",
       "hair": "#0f172a",
@@ -295,9 +295,9 @@
       "isBoss": false,
       "quota": 88,
       "maxQuota": 100,
-      "tasksCompleted": 10,
-      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：〈焦點股〉矽光子題材齊發光！ 聯亞、華星光4檔亮燈漲停領光通訊臉紅上揚｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (488 則討論 / 24h -13%)",
-      "lastUpdate": "2026-12-03 13:55:09",
+      "tasksCompleted": 11,
+      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：〈台股盤前要聞〉黃仁勳出席參院聽證會、南亞科11月營收473億元續創單月新高｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (737 則討論 / 24h +74%)",
+      "lastUpdate": "2026-12-04 05:35:11",
       "color": "#f43f5e",
       "shirt": "#e11d48",
       "hair": "#451a03"
@@ -384,6 +384,24 @@
     }
   ],
   "reports": [
+    {
+      "id": "auto-news-2026-12-04-us",
+      "time": "2026-12-04 05:35:11",
+      "agentId": "news_social_radar",
+      "agentName": "新聞輿情特派員",
+      "status": "working",
+      "cost": 0,
+      "summary": "【📺 2026-12-04 美股夜盤風向】頭條：〈台股盤前要聞〉黃仁勳出席參院聽證會、南亞科11月營收473億元續創單月新高｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[新聞] 主動式 ETF 期貨 來了）｜Reddit 熱度領頭：$NVDA (737 則討論 / 24h +74%)"
+    },
+    {
+      "id": "auto-settle-2026-12-04-us",
+      "time": "2026-12-04 05:35:11",
+      "agentId": "paper_fund_manager",
+      "agentName": "百萬模擬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "【🤖 2026-12-04 美股盤後／全日結算】總資產 NT$1,033,797 （當日 -36,824 / -3.44%｜累計 +33,797 / +3.38%｜🏆 vs 0050 超額報酬 -1.26%）｜現金 NT$192,990｜摘要：今日無觸發停損/停利或新條件單，現有 6 檔核心與對沖部位續抱追蹤中。"
+    },
     {
       "id": "auto-news-2026-12-03-tw",
       "time": "2026-12-03 13:55:09",
@@ -708,22 +726,6 @@
       "status": "working",
       "cost": 6,
       "summary": "金流一部完成第 4 台印鈔機 ecommerce-store-app-intel (Shopify/WooCommerce 電商情報 Actor #4) 與 Round 3 一魚兩吃 FinTech API 提案！"
-    },
-    {
-      "time": "2026-11-26 11:28:33",
-      "agentId": "macro_etf_strategist",
-      "agentName": "總經ETF配置師",
-      "status": "idle",
-      "cost": 4,
-      "summary": "總配置水位60%(純股票50%+長債TLT 10%)、現金與SGOV儲備40%；嚴禁單筆歐印採分批右側試單：核心VOO 12%/0050 12%/TLT 10%/XLF 8%/0056 5%，衛星QQQ 6%/0052 4%/SMH 3%，待VIX破23.64且台幣升破32.86加碼至70%。"
-    },
-    {
-      "time": "2026-11-26 11:25:55",
-      "agentId": "boss",
-      "agentName": "大 Boss（你）",
-      "status": "boss",
-      "cost": 0,
-      "summary": "⚡【雙事業部火力全開】大 Boss 下令第一事業部同步派工，不得閒置！立即開發 Apify Actor #4 (電商商店與 App 堆疊情報) 並啟動 Round 3 新金流管道挖掘！"
     }
   ],
   "directives": [],
