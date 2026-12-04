@@ -9,19 +9,19 @@
     "autoClockOutOnZero": true,
     "live": {
       "enabled": true,
-      "source": "agy-statusline",
+      "source": "auto-5h-reset-recovery",
       "planTier": "Google AI Pro",
       "activeModel": "Gemini 4 Hydrogen (Low)",
-      "primaryResetTime": "2026-12-04T16:07:08Z",
-      "syncedAt": "2026-12-05 01:07:10",
+      "primaryResetTime": "2026-12-08T08:37:48Z",
+      "syncedAt": "2026-12-05 05:35:10",
       "syncedAtUtc": "2026-12-04T17:07:10Z",
       "buckets": {
         "gemini5h": {
           "label": "Gemini 5h",
-          "pct": 88,
+          "pct": 100,
           "remainingFraction": 0.8821,
-          "resetTime": "2026-12-04T16:07:08Z",
-          "resetInSeconds": 0
+          "resetTime": null,
+          "resetInSeconds": null
         },
         "geminiWeekly": {
           "label": "Gemini 週額度",
@@ -281,9 +281,9 @@
       "isBoss": false,
       "quota": 62,
       "maxQuota": 100,
-      "tasksCompleted": 12,
-      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,055,871 (+5.59%｜🏆 vs 0050 超額報酬 +1.91%)｜現金 NT$316,314｜持倉 9 檔・條件單 1 檔",
-      "lastUpdate": "2026-12-04 20:43:05",
+      "tasksCompleted": 13,
+      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,076,222 (+7.62%｜🏆 vs 0050 超額報酬 +0.93%)｜現金 NT$316,314｜持倉 9 檔・條件單 1 檔",
+      "lastUpdate": "2026-12-05 05:35:10",
       "color": "#22c55e",
       "shirt": "#15803d",
       "hair": "#0f172a",
@@ -302,9 +302,9 @@
       "isBoss": false,
       "quota": 62,
       "maxQuota": 100,
-      "tasksCompleted": 13,
-      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：〈焦點股〉受惠光通訊與AI模組續夯 華星光盤中一度觸及漲停｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (764 則討論 / 24h +56%)",
-      "lastUpdate": "2026-12-04 20:43:05",
+      "tasksCompleted": 14,
+      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：台積電再加碼千億美元！魏哲家：亞利桑那總投資擴至2650億美元｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (847 則討論 / 24h +13%)",
+      "lastUpdate": "2026-12-05 05:35:10",
       "color": "#f43f5e",
       "shirt": "#e11d48",
       "hair": "#451a03"
@@ -381,9 +381,9 @@
       "isBoss": false,
       "quota": 62,
       "maxQuota": 100,
-      "tasksCompleted": 2,
-      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$986,879 (-1.31%｜🏆 vs BTC +7.84%)｜防爆現金 NT$562,479｜持倉 3 檔・條件單 3 檔",
-      "lastUpdate": "2026-12-04 20:43:05",
+      "tasksCompleted": 3,
+      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$985,754 (-1.42%｜🏆 vs BTC +13.62%)｜防爆現金 NT$676,263｜持倉 2 檔・條件單 3 檔",
+      "lastUpdate": "2026-12-05 05:35:10",
       "color": "#c084fc",
       "shirt": "#6b21a8",
       "hair": "#0f172a",
@@ -391,6 +391,33 @@
     }
   ],
   "reports": [
+    {
+      "id": "auto-news-2026-12-05-us",
+      "time": "2026-12-05 05:35:10",
+      "agentId": "news_social_radar",
+      "agentName": "新聞輿情特派員",
+      "status": "working",
+      "cost": 0,
+      "summary": "【📺 2026-12-05 美股夜盤風向】頭條：台積電再加碼千億美元！魏哲家：亞利桑那總投資擴至2650億美元｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[情報] 輝達延後提交10-Q表格，原因尚不清楚）｜Reddit 熱度領頭：$NVDA (847 則討論 / 24h +13%)"
+    },
+    {
+      "id": "auto-crypto-2026-12-05-am",
+      "time": "2026-12-05 05:35:10",
+      "agentId": "crypto_paper_trader",
+      "agentName": "加密百萬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$985,754（累計 -14,246 / -1.42%｜🏆 vs BTC +13.62%）｜防爆現金 NT$676,263 (68.6%)"
+    },
+    {
+      "id": "auto-settle-2026-12-05-us",
+      "time": "2026-12-05 05:35:10",
+      "agentId": "paper_fund_manager",
+      "agentName": "百萬模擬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "【🤖 2026-12-05 美股盤後／全日結算】總資產 NT$1,076,222 （當日 +20,793 / +1.97%｜累計 +76,222 / +7.62%｜🏆 vs 0050 超額報酬 +0.93%）｜現金 NT$316,314｜摘要：今日無觸發停損/停利或新條件單，現有 6 檔核心與對沖部位續抱追蹤中。"
+    },
     {
       "id": "ai-reaudit-2026-12-05",
       "time": "2026-12-05 01:17:28",
@@ -715,38 +742,6 @@
       "status": "idle",
       "cost": 5,
       "summary": "【PRO 風控終審簽核】核准 PLTR/中砂/日月光/Arista/旺矽列入條件單，直接退件光聖(-41.7%破年線)，抓包 SHMD 申報烏龍並鎖定 12% 現金保留紅線！"
-    },
-    {
-      "time": "2026-11-26 21:18:32",
-      "agentId": "office_steward",
-      "agentName": "集團總務長",
-      "status": "working",
-      "cost": 2,
-      "summary": "【總務巡檢完成】雙重時鐘已 100% 對齊台灣手機時間，Retina 高畫質人物與裝潢已同步至 GitHub Pages 與本地快照，巡檢紀錄已歸檔。"
-    },
-    {
-      "time": "2026-11-26 21:09:03",
-      "agentId": "indie_hacker_builder",
-      "agentName": "平台套利駭客",
-      "status": "idle",
-      "cost": 4,
-      "summary": "已完工並推送 howardKung/sec-form4-insider-cluster-buys (commit 3811892)，實測連線 SEC EDGAR Form 4 掃描 60 份 XML，過濾 54 份非 P 雜訊，抓出 KDK CEO 買進 200 萬股 (.21M)、GLXY CFO 買進 2.5 萬股 (68K)、SBLK 董事買進 (5.6K)、SHMD CFO 買進 (註: XML 原價誤植)，100% 剝離住址且 0-Charge 驗證通過，已輸出至 stock-division/data/sec_insider_buys_latest.json"
-    },
-    {
-      "time": "2026-11-26 21:08:59",
-      "agentId": "office_steward",
-      "agentName": "集團總務長",
-      "status": "working",
-      "cost": 1,
-      "summary": "🧹【總務部環境與時鐘升級完畢】1. 已將全辦公室時鐘與打卡系統 100% 校準同步至大 Boss 手機台灣時間 (UTC+8) 並加裝牆面即時電子掛鐘；2. 已升級 Retina 高解析畫質、Q版立體西裝/眨眼/打字人物造型與木紋地毯植栽裝潢！"
-    },
-    {
-      "time": "2026-11-26 21:06:10",
-      "agentId": "supply_chain_scout",
-      "agentName": "題材供應鏈獵手",
-      "status": "idle",
-      "cost": 3,
-      "summary": "已完成 1560.TW 中砂、6223.TWO 旺矽、3711.TW 日月光投控、6442.TW 光聖、PLTR、ANET 共 6 檔 Stage 2 右側加碼觀察池初篩與觸發價擬定，報告已寫入 05_stage2_scaling_watchlist.md 並送交 CRO 終審。"
     }
   ],
   "directives": [],
