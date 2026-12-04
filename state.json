@@ -275,8 +275,8 @@
       "quota": 88,
       "maxQuota": 100,
       "tasksCompleted": 11,
-      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,033,797 (+3.38%｜🏆 vs 0050 超額報酬 -1.26%)｜現金 NT$192,990｜持倉 9 檔・條件單 2 檔",
-      "lastUpdate": "2026-12-04 05:35:11",
+      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,065,414 (+6.54%｜🏆 vs 0050 超額報酬 +1.90%)｜現金 NT$192,990｜持倉 9 檔・條件單 2 檔",
+      "lastUpdate": "2026-12-04 08:20:12",
       "color": "#22c55e",
       "shirt": "#15803d",
       "hair": "#0f172a",
@@ -295,9 +295,9 @@
       "isBoss": false,
       "quota": 88,
       "maxQuota": 100,
-      "tasksCompleted": 11,
-      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：〈台股盤前要聞〉黃仁勳出席參院聽證會、南亞科11月營收473億元續創單月新高｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (737 則討論 / 24h +74%)",
-      "lastUpdate": "2026-12-04 05:35:11",
+      "tasksCompleted": 12,
+      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：營收速報 - 2026年12月4日台股中小型公司11月營收一覽（新增96家）｜PTT：⚖️ 散戶多空分歧 (50% 偏多) · 籌碼換｜Reddit：$NVDA (717 則討論 / 24h +50%)",
+      "lastUpdate": "2026-12-04 08:20:12",
       "color": "#f43f5e",
       "shirt": "#e11d48",
       "hair": "#451a03"
@@ -385,6 +385,15 @@
   ],
   "reports": [
     {
+      "id": "auto-news-2026-12-04-am",
+      "time": "2026-12-04 08:20:12",
+      "agentId": "news_social_radar",
+      "agentName": "新聞輿情特派員",
+      "status": "working",
+      "cost": 0,
+      "summary": "【📺 2026-12-04 台美股早報】頭條：營收速報 - 2026年12月4日台股中小型公司11月營收一覽（新增96家）｜PTT 股版風向：⚖️ 散戶多空分歧 (50% 偏多) · 籌碼換手震盪期（熱門：[新聞] 黃仁勳：有信心帶輝達再創高峰 美參議員）｜Reddit 熱度領頭：$NVDA (717 則討論 / 24h +50%)"
+    },
+    {
       "id": "auto-news-2026-12-04-us",
       "time": "2026-12-04 05:35:11",
       "agentId": "news_social_radar",
@@ -395,12 +404,12 @@
     },
     {
       "id": "auto-settle-2026-12-04-us",
-      "time": "2026-12-04 05:35:11",
+      "time": "2026-12-04 08:20:12",
       "agentId": "paper_fund_manager",
       "agentName": "百萬模擬操盤手",
       "status": "working",
       "cost": 0,
-      "summary": "【🤖 2026-12-04 美股盤後／全日結算】總資產 NT$1,033,797 （當日 -36,824 / -3.44%｜累計 +33,797 / +3.38%｜🏆 vs 0050 超額報酬 -1.26%）｜現金 NT$192,990｜摘要：今日無觸發停損/停利或新條件單，現有 6 檔核心與對沖部位續抱追蹤中。"
+      "summary": "【🤖 2026-12-04 美股盤後／全日結算】總資產 NT$1,065,414 （當日 -5,207 / -0.49%｜累計 +65,414 / +6.54%｜🏆 vs 0050 超額報酬 +1.90%）｜現金 NT$192,990｜摘要：今日無觸發停損/停利或新條件單，現有 6 檔核心與對沖部位續抱追蹤中。"
     },
     {
       "id": "auto-news-2026-12-03-tw",
@@ -718,14 +727,6 @@
       "status": "working",
       "cost": 6,
       "summary": "已成立二部子部門【百萬實盤模擬操盤室 (NT$1,000,000)】，完成 Day 1 (2026-11-26) 6 檔核心+對沖建倉 (NAV NT$999,179，現金 32.2%) 並上線 https://howardkung.github.io/alpha-stock-warroom/ 暨每日自動結算排程！"
-    },
-    {
-      "time": "2026-11-26 12:11:30",
-      "agentId": "indie_hacker_builder",
-      "agentName": "平台套利駭客",
-      "status": "working",
-      "cost": 6,
-      "summary": "金流一部完成第 4 台印鈔機 ecommerce-store-app-intel (Shopify/WooCommerce 電商情報 Actor #4) 與 Round 3 一魚兩吃 FinTech API 提案！"
     }
   ],
   "directives": [],
