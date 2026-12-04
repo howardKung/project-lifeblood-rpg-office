@@ -24,6 +24,8 @@ PORTFOLIO_API_URL = "https://api.github.com/repos/howardKung/alpha-stock-warroom
 PORTFOLIO_RAW_URL = "https://raw.githubusercontent.com/howardKung/alpha-stock-warroom/main/portfolio.json"
 NEWS_RAW_URL = "https://raw.githubusercontent.com/howardKung/alpha-stock-warroom/main/news_feed.json"
 NEWS_API_URL = "https://api.github.com/repos/howardKung/alpha-stock-warroom/contents/news_feed.json?ref=main"
+CRYPTO_RAW_URL = "https://raw.githubusercontent.com/howardKung/crypto-alpha-warroom/main/crypto_portfolio.json"
+CRYPTO_API_URL = "https://api.github.com/repos/howardKung/crypto-alpha-warroom/contents/crypto_portfolio.json?ref=main"
 
 
 def fetch_json_urls(candidates: list[tuple[str, str]]) -> Optional[dict]:
@@ -280,6 +282,50 @@ def sync_apify_free_quota_optional(state: dict, ts_short: str) -> None:
         print(f"[AUTO-APIFY] Skipped ({e})")
 
 
+def sync_crypto_paper_fund(state: dict, now_tw: datetime, ts_short: str, today_str: str) -> None:
+    cpf = fetch_json_urls([
+        (CRYPTO_RAW_URL, "application/json"),
+        (CRYPTO_API_URL, "application/vnd.github.raw+json"),
+    ])
+    if not cpf or "summary" not in cpf:
+        return
+    cs = cpf["summary"]
+    nav = int(cs.get("navTwd", 1000000))
+    cash = int(cs.get("cashTwd", 0))
+    ret_twd = int(cs.get("totalReturnTwd", 0))
+    ret_pct = float(cs.get("totalReturnPct", 0.0))
+    alpha = float(cs.get("alphaVsBtcPct", 0.0))
+    pos_c = len(cpf.get("positions", []))
+    ord_c = len(cpf.get("pendingOrders", []))
+
+    task_text = (
+        f"【24/7 0-額度自動撮合】最新總淨值 NT${nav:,} ({ret_pct:+.2f}%｜🏆 vs BTC {alpha:+.2f}%)｜"
+        f"防爆現金 NT${cash:,}｜持倉 {pos_c} 檔・條件單 {ord_c} 檔"
+    )
+    for agent in state.get("agents", []):
+        if agent.get("id") == "crypto_paper_trader":
+            agent["status"] = "working"
+            agent["currentTask"] = task_text
+            agent["lastUpdate"] = ts_short
+            break
+
+    slot_tag = "am" if now_tw.hour < 12 else ("tw" if now_tw.hour < 20 else "us")
+    upsert_report(
+        state,
+        "crypto_paper_trader",
+        f"auto-crypto-{today_str}-{slot_tag}",
+        {
+            "id": f"auto-crypto-{today_str}-{slot_tag}",
+            "time": ts_short,
+            "agentId": "crypto_paper_trader",
+            "agentName": "加密百萬操盤手",
+            "status": "working",
+            "cost": 0,
+            "summary": f"🪙【24/7 百萬加密模擬倉】總資產 NT${nav:,}（累計 {ret_twd:+,} / {ret_pct:+.2f}%｜🏆 vs BTC {alpha:+.2f}%）｜防爆現金 NT${cash:,} ({cs.get('cashRatioPct', 0)}%)",
+        },
+    )
+
+
 def main() -> None:
     pf = fetch_portfolio()
     news = fetch_news_feed_optional()
@@ -292,6 +338,7 @@ def main() -> None:
     auto_recover_quota_reset(state, ts_short, today_str)
     sync_apify_free_quota_optional(state, ts_short)
     sync_paper_fund(state, pf, now_tw, ts_short, today_str)
+    sync_crypto_paper_fund(state, now_tw, ts_short, today_str)
     sync_news_social_radar(state, news, now_tw, ts_short, today_str)
 
     STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

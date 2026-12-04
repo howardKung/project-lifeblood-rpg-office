@@ -1089,11 +1089,11 @@
       chief_risk_officer:     { desk: [-3.6, 6.0],   meet: [12.8, -10.8], lounge: [8.2, 5.1] },
       paper_fund_manager:     { desk: [-1.6, 6.0],   meet: [11.6, -11.4], lounge: [4.0, 2.3] },
       news_social_radar:      { desk: [6.4, -1.4],   meet: [14.2, -9.4],  lounge: [8.8, 2.3] },
-      // Division 3: 加密貨幣戰情部 (SE Crypto Plaza at z = 6.0)
-      crypto_macro_onchain:      { desk: [2.2, 6.0],  meet: [9.2, -8.8],  lounge: [2.2, 3.2] },
-      crypto_derivatives_sniper: { desk: [4.4, 6.0],  meet: [10.8, -8.8], lounge: [5.4, 3.2] },
-      crypto_risk_officer:       { desk: [6.6, 6.0],  meet: [12.4, -8.8], lounge: [7.6, 3.2] },
-      crypto_paper_trader:       { desk: [8.8, 6.0],  meet: [14.0, -8.8], lounge: [9.8, 4.8] }
+      // Division 3: 加密貨幣戰情部 (SE Crypto Plaza at z = 9.2, front of Crypto Tower)
+      crypto_macro_onchain:      { desk: [2.8, 9.2],  meet: [9.2, -8.8],  lounge: [3.2, 4.8] },
+      crypto_derivatives_sniper: { desk: [5.2, 9.2],  meet: [10.8, -8.8], lounge: [5.4, 4.8] },
+      crypto_risk_officer:       { desk: [7.6, 9.2],  meet: [12.4, -8.8], lounge: [7.6, 4.8] },
+      crypto_paper_trader:       { desk: [10.0, 9.2], meet: [14.0, -8.8], lounge: [9.6, 4.8] }
     };
 
     function targetFor3D(a) {
@@ -2121,6 +2121,136 @@
       scene.add(back);
     });
 
+    // --- LANDMARK 8: 🪙 第三事業部：加密貨幣戰情大樓（紫金科技樓 + 屋頂旋轉比特幣 ₿ + 24/7 加密看盤牆）---
+    makePlazaPad(6.4, 7.9, 9.6, 3.8, 0xf3e8ff, 0x9333ea);
+
+    const cryptoTower = new THREE.Group();
+    cryptoTower.position.set(6.4, 0.14, 7.35);
+    scene.add(cryptoTower);
+
+    const cryptoBody = new THREE.Mesh(
+      new THREE.BoxGeometry(8.2, 2.5, 2.2),
+      new THREE.MeshStandardMaterial({ color: 0x3b0764, roughness: 0.45, metalness: 0.2 })
+    );
+    cryptoBody.position.y = 1.25;
+    cryptoBody.castShadow = true;
+    cryptoBody.receiveShadow = true;
+    cryptoTower.add(cryptoBody);
+
+    const cryptoRoof = new THREE.Mesh(
+      new THREE.BoxGeometry(8.6, 0.28, 2.5),
+      new THREE.MeshStandardMaterial({ color: 0x6b21a8, roughness: 0.35, metalness: 0.3 })
+    );
+    cryptoRoof.position.y = 2.64;
+    cryptoRoof.castShadow = true;
+    cryptoTower.add(cryptoRoof);
+
+    // Neon Cyan Pillars
+    [-3.7, 3.7].forEach(px => {
+      const p = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.16, 0.18, 2.4, 12),
+        new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0891b2, emissiveIntensity: 0.35, roughness: 0.3 })
+      );
+      p.position.set(px, 1.2, 1.18);
+      p.castShadow = true;
+      cryptoTower.add(p);
+    });
+
+    const cryptoTitleTex = makeCanvasTexture(620, 92, (g, w, h) => {
+      g.fillStyle = "#1e1b4b";
+      g.fillRect(0, 0, w, h);
+      g.strokeStyle = "#c084fc";
+      g.lineWidth = 6;
+      g.strokeRect(3, 3, w - 6, h - 6);
+      g.fillStyle = "#f3e8ff";
+      g.font = "900 32px 'PingFang TC', sans-serif";
+      g.textAlign = "center";
+      g.fillText("🪙 第三事業部：加密戰情部 · 24/7 百萬模擬室", w / 2, 58);
+    });
+    addSignBoard(6.4, 2.95, 8.65, 6.2, 0.72, cryptoTitleTex.tex);
+
+    // Spinning Giant Golden Bitcoin Emblem on Roof
+    const btcCoinGroup = new THREE.Group();
+    btcCoinGroup.position.set(6.4, 3.9, 7.35);
+    scene.add(btcCoinGroup);
+    const btcCoinDisc = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.72, 0.72, 0.18, 24),
+      new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.85, roughness: 0.15, emissive: 0xd97706, emissiveIntensity: 0.35 })
+    );
+    btcCoinDisc.rotation.x = Math.PI / 2;
+    btcCoinDisc.castShadow = true;
+    btcCoinGroup.add(btcCoinDisc);
+    const btcSymbolTex = makeCanvasTexture(128, 128, (g, w, h) => {
+      g.fillStyle = "#f59e0b";
+      g.fillRect(0, 0, w, h);
+      g.fillStyle = "#fffbeb";
+      g.font = "900 84px sans-serif";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillText("₿", w / 2, h / 2 + 4);
+    });
+    const btcFaceF = new THREE.Mesh(new THREE.CircleGeometry(0.62, 24), new THREE.MeshBasicMaterial({ map: btcSymbolTex.tex }));
+    btcFaceF.position.z = 0.1;
+    btcCoinGroup.add(btcFaceF);
+    const btcFaceB = new THREE.Mesh(new THREE.CircleGeometry(0.62, 24), new THREE.MeshBasicMaterial({ map: btcSymbolTex.tex }));
+    btcFaceB.position.z = -0.1;
+    btcFaceB.rotation.y = Math.PI;
+    btcCoinGroup.add(btcFaceB);
+
+    // Live Crypto LED Wall on Crypto Tower Front
+    let CRYPTO_PORTFOLIO = null;
+    const cryptoLedTexObj = makeCanvasTexture(640, 240, () => {});
+    function redrawCryptoWall() {
+      const { ctx: g, canvas: c } = cryptoLedTexObj;
+      const w = c.width, h = c.height;
+      g.fillStyle = "#090d1a";
+      g.fillRect(0, 0, w, h);
+      g.strokeStyle = "#a855f7";
+      g.lineWidth = 8;
+      g.strokeRect(4, 4, w - 8, h - 8);
+
+      const cs = CRYPTO_PORTFOLIO?.summary;
+      const navStr = cs ? `NT$${Math.round(cs.navTwd).toLocaleString("en-US")}` : "NT$1,000,000";
+      const alphaStr = cs ? `${cs.alphaVsBtcPct >= 0 ? "+" : ""}${cs.alphaVsBtcPct}%` : "+0.00%";
+      g.fillStyle = "#facc15";
+      g.font = "900 26px 'PingFang TC', sans-serif";
+      g.textAlign = "left";
+      g.fillText(`₿ 百萬加密倉 ${navStr}  |  vs BTC ${alphaStr}`, 24, 42);
+
+      const cpos = (CRYPTO_PORTFOLIO?.positions || []).slice(0, 3);
+      const items = cpos.length
+        ? cpos.map(p => ({
+            sym: p.symbol,
+            price: p.currentPriceUsd >= 100 ? `$${Math.round(p.currentPriceUsd).toLocaleString()}` : `$${Number(p.currentPriceUsd).toFixed(3)}`,
+            pct: p.unrealizedPnlPct ?? 0
+          }))
+        : [
+            { sym: "PAXG", price: "$3,641", pct: -0.29 },
+            { sym: "NEAR", price: "$3.264", pct: 4.77 },
+            { sym: "BTC", price: "$51,172", pct: -1.25 }
+          ];
+      g.font = "900 30px ui-monospace, Menlo, monospace";
+      items.forEach((it, idx) => {
+        const y = 96 + idx * 46;
+        g.fillStyle = "#e2e8f0";
+        g.fillText(`${it.sym.padEnd(5)} ${it.price}`, 28, y);
+        g.fillStyle = it.pct >= 0 ? "#4ade80" : "#fb7185";
+        g.fillText(`${it.pct >= 0 ? "▲" : "▼"}${Math.abs(it.pct).toFixed(2)}%`, 380, y);
+      });
+      g.fillStyle = "#22d3ee";
+      g.font = "800 20px 'PingFang TC', sans-serif";
+      g.fillText("24/7 純現貨零槓桿 · 每20m自動撮合 LIVE", 24, 220);
+      cryptoLedTexObj.tex.needsUpdate = true;
+    }
+    redrawCryptoWall();
+
+    const cryptoScreen = new THREE.Mesh(
+      new THREE.PlaneGeometry(5.6, 1.95),
+      new THREE.MeshBasicMaterial({ map: cryptoLedTexObj.tex })
+    );
+    cryptoScreen.position.set(0, 1.25, 1.12);
+    cryptoTower.add(cryptoScreen);
+
     // --- LANDMARK 7: 📺 大富翁新聞電視台 (News & Social Tower + 旋轉 SNG 衛星天線 + 動態招牌) ---
     makePlazaPad(6.4, -3.8, 9.2, 3.8, 0xfce7f3, 0xe11d48);
 
@@ -3039,6 +3169,17 @@
       } catch (_e) {
         renderPortfolioHUD();
       }
+      try {
+        const ts2 = Date.now();
+        const cdata = await fetchJsonWithFallback([
+          `https://howardkung.github.io/crypto-alpha-warroom/crypto_portfolio.json?t=${ts2}`,
+          `https://raw.githubusercontent.com/howardKung/crypto-alpha-warroom/main/crypto_portfolio.json?t=${ts2}`
+        ]);
+        if (cdata?.summary) {
+          CRYPTO_PORTFOLIO = cdata;
+          redrawCryptoWall();
+        }
+      } catch (_e) {}
     }
 
     function hydrateAndRender(pillText = "● LIVE 已同步") {
@@ -3613,6 +3754,8 @@
         rc.mesh.rotation.z = t * 2.0 + rc.phase;
         rc.mesh.position.y = 3.45 + Math.sin(t * 2.6 + rc.phase) * 0.12;
       });
+      btcCoinGroup.rotation.y = t * 1.8;
+      btcCoinGroup.position.y = 3.9 + Math.sin(t * 2.4) * 0.16;
       sngDishGroup.rotation.y = t * 0.95;
       mastBeaconMat.color.setHex(Math.floor(t * 2.5) % 2 === 0 ? 0xff2d55 : 0x7f1d1d);
       newsScrollX += dt * 78;

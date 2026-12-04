@@ -9,7 +9,7 @@
     "autoClockOutOnZero": true,
     "live": {
       "enabled": true,
-      "source": "agy-statusline",
+      "source": "auto-5h-reset-recovery",
       "planTier": "Google AI Pro",
       "activeModel": "Gemini 4 Hydrogen (Low)",
       "primaryResetTime": "2026-12-04T16:07:08Z",
@@ -102,7 +102,7 @@
       "isBoss": false,
       "quota": 62,
       "maxQuota": 100,
-      "tasksCompleted": 8,
+      "tasksCompleted": 9,
       "currentTask": "已建檔 Contabo VPS 準點排程維運手冊（VPS_CRON_RUNBOOK.md）與辦公室基礎設施紀錄",
       "lastUpdate": "2026-12-01 23:33:52",
       "color": "#2dd4bf",
@@ -283,7 +283,7 @@
       "maxQuota": 100,
       "tasksCompleted": 12,
       "currentTask": "【0-額度自動排程】最新總淨值 NT$1,055,871 (+5.59%｜🏆 vs 0050 超額報酬 +1.91%)｜現金 NT$316,314｜持倉 9 檔・條件單 1 檔",
-      "lastUpdate": "2026-12-04 13:55:08",
+      "lastUpdate": "2026-12-04 20:43:05",
       "color": "#22c55e",
       "shirt": "#15803d",
       "hair": "#0f172a",
@@ -304,7 +304,7 @@
       "maxQuota": 100,
       "tasksCompleted": 13,
       "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：〈焦點股〉受惠光通訊與AI模組續夯 華星光盤中一度觸及漲停｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (764 則討論 / 24h +56%)",
-      "lastUpdate": "2026-12-04 13:55:08",
+      "lastUpdate": "2026-12-04 20:43:05",
       "color": "#f43f5e",
       "shirt": "#e11d48",
       "hair": "#451a03"
@@ -381,9 +381,9 @@
       "isBoss": false,
       "quota": 62,
       "maxQuota": 100,
-      "tasksCompleted": 1,
-      "currentTask": "【24/7 0-額度自動結算】創部首波建倉完畢！NAV NT$1,000,164 (+0.02%)｜持倉 PAXG/BTC/NEAR 3 檔 (48%)｜條件單 4 檔｜防爆現金 NT$520,000 (52%)",
-      "lastUpdate": "2026-12-03 14:36:29",
+      "tasksCompleted": 2,
+      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$986,879 (-1.31%｜🏆 vs BTC +7.84%)｜防爆現金 NT$562,479｜持倉 3 檔・條件單 3 檔",
+      "lastUpdate": "2026-12-04 20:43:05",
       "color": "#c084fc",
       "shirt": "#6b21a8",
       "hair": "#0f172a",
@@ -391,6 +391,24 @@
     }
   ],
   "reports": [
+    {
+      "id": "auto-crypto-2026-12-04-us",
+      "time": "2026-12-04 20:43:05",
+      "agentId": "crypto_paper_trader",
+      "agentName": "加密百萬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$986,879（累計 -13,121 / -1.31%｜🏆 vs BTC +7.84%）｜防爆現金 NT$562,479 (57.0%)"
+    },
+    {
+      "id": "auto-quota-reset-2026-12-04",
+      "time": "2026-12-04 20:43:05",
+      "agentId": "office_steward",
+      "agentName": "集團總務長",
+      "status": "working",
+      "cost": 0,
+      "summary": "🔋【5h 滾動額度自動到期回血】排程偵測到重置時間已過，Gemini 5h 額度自動回滿（有效額度 88%），待命人力已喚醒！"
+    },
     {
       "id": "auto-news-2026-12-04-tw",
       "time": "2026-12-04 13:55:08",
@@ -420,21 +438,21 @@
     },
     {
       "id": "auto-news-2026-12-04-us",
-      "time": "2026-12-04 05:35:11",
+      "time": "2026-12-04 20:43:05",
       "agentId": "news_social_radar",
       "agentName": "新聞輿情特派員",
       "status": "working",
       "cost": 0,
-      "summary": "【📺 2026-12-04 美股夜盤風向】頭條：〈台股盤前要聞〉黃仁勳出席參院聽證會、南亞科11月營收473億元續創單月新高｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[新聞] 主動式 ETF 期貨 來了）｜Reddit 熱度領頭：$NVDA (737 則討論 / 24h +74%)"
+      "summary": "【📺 2026-12-04 美股夜盤風向】頭條：〈焦點股〉受惠光通訊與AI模組續夯 華星光盤中一度觸及漲停｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[新聞] 每天23小時！美股那斯達克將開啟通宵交易）｜Reddit 熱度領頭：$NVDA (764 則討論 / 24h +56%)"
     },
     {
       "id": "auto-settle-2026-12-04-us",
-      "time": "2026-12-04 08:20:12",
+      "time": "2026-12-04 20:43:05",
       "agentId": "paper_fund_manager",
       "agentName": "百萬模擬操盤手",
       "status": "working",
       "cost": 0,
-      "summary": "【🤖 2026-12-04 美股盤後／全日結算】總資產 NT$1,065,414 （當日 -5,207 / -0.49%｜累計 +65,414 / +6.54%｜🏆 vs 0050 超額報酬 +1.90%）｜現金 NT$192,990｜摘要：今日無觸發停損/停利或新條件單，現有 6 檔核心與對沖部位續抱追蹤中。"
+      "summary": "【🤖 2026-12-04 美股盤後／全日結算】總資產 NT$1,055,871 （當日 -14,750 / -1.38%｜累計 +55,871 / +5.59%｜🏆 vs 0050 超額報酬 +1.91%）｜現金 NT$316,314｜摘要：⚡【條件單觸發買進】3711.TW 日月光投控 95股 @ 579.0（投入 NT$55,083）"
     },
     {
       "id": "auto-news-2026-12-03-tw",
@@ -720,22 +738,6 @@
       "status": "idle",
       "cost": 3,
       "summary": "已完成 1560.TW 中砂、6223.TWO 旺矽、3711.TW 日月光投控、6442.TW 光聖、PLTR、ANET 共 6 檔 Stage 2 右側加碼觀察池初篩與觸發價擬定，報告已寫入 05_stage2_scaling_watchlist.md 並送交 CRO 終審。"
-    },
-    {
-      "time": "2026-11-26 13:01:30",
-      "agentId": "boss",
-      "agentName": "大 Boss（你）",
-      "status": "boss",
-      "cost": 0,
-      "summary": "🔋【額度恢復 80%・雙事業部精算開工】大 Boss 通報當前額度 80% 並下令開工！依『三級大腦編制』精準喚醒一部與二部核心人力，閒置人員待命省電不耗額度。"
-    },
-    {
-      "time": "2026-11-26 12:36:30",
-      "agentId": "boss",
-      "agentName": "大 Boss（你）",
-      "status": "boss",
-      "cost": 0,
-      "summary": "🧠【腦力與額度精算改制】正式頒布三級大腦編制：PRO 頂配額度集中保留給總管、兩部毒舌風控官與核心架構攻堅；情報蒐集全面改用 FLASH 輕快模型；每日基金結算與爬價 100% 採用 0-額度 Python 自動化！"
     }
   ],
   "directives": [],
