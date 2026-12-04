@@ -32,6 +32,7 @@
 | **05:30** | 週二～週六 | `alpha-stock-warroom` / `daily_nav_settlement.yml` | `mode=post_us`, `trigger_source=external_cron` | 美股盤後暨全日總結算 |
 | **05:35** | 週二～週六 | `project-lifeblood-rpg-office` / `daily_office_sync.yml` | `slot=us`, `trigger_source=external_cron` | RPG 辦公室美股盤後同步 |
 | **20:00** | **週三 ＆ 週日** | `alpha-stock-warroom` / `boss_semiweekly_reaudit.yml` | `trigger_source=external_cron` | 二部台美股 25 檔均線重算與深度體檢 |
+| **每 20 分鐘 (:00/:20/:40)** | **每日 24/7** | `crypto-alpha-warroom` / `crypto_auto_settle.yml` | — | 三部百萬加密模擬倉撮合、停損與淨值結算 |
 
 ---
 
