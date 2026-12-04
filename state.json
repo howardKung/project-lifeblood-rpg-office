@@ -1016,6 +1016,22 @@
       "engine": "GitHub Actions",
       "division": "一部金流",
       "desc": "監控 Apify 5 機、GitHub、Gumroad 與 n8n 流量，有新增即時推播 TG"
+    },
+    {
+      "time": "盤中每小時 :15",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "daysLabel": "事件觸發 (24h冷卻)",
+      "title": "🚨 二部黑天鵝／事件型風暴自動重審",
+      "engine": "Contabo VPS · 0額度偵測 ➔ agy AI",
+      "division": "二部深度",
+      "desc": "平時 0 額度巡檢；僅於美債破5%、VIX>=25、大盤/費半急殺或核心股暴跌>6%時，自動喚醒 agy 深度風控重審並推 Discord 二部（24h 最多 1 次）"
     }
   ]
 }
