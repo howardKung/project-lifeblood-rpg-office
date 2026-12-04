@@ -1041,6 +1041,23 @@
       "engine": "Contabo VPS · 0額度偵測 ➔ agy AI",
       "division": "二部深度",
       "desc": "平時 0 額度巡檢；僅於美債破5%、VIX>=25、大盤/費半急殺或核心股暴跌>6%時，自動喚醒 agy 深度風控重審並推 Discord 二部（24h 最多 1 次）"
+    },
+    {
+      "time": "偶數小時 :35 (24/7)",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "daysLabel": "事件觸發 (24h冷卻)",
+      "title": "🪙 三部加密風暴／右側突破自動感測器",
+      "engine": "Contabo VPS · 0額度偵測 ➔ agy AI",
+      "division": "三部深度",
+      "desc": "平時 0 額度讀取 crypto_market.json + cryptoIntel 新聞；僅於大盤急殺、穩定幣失血/湧入、F&G極值、資金費率過熱/軋空、持倉逼近停損、加密黑天鵝新聞或健康右側突破時，才喚醒 agy 深度重審並推 Discord 三部（24h全域/72h同類冷卻）"
     }
   ]
 }
