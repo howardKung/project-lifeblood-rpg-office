@@ -9,26 +9,26 @@
     "autoClockOutOnZero": true,
     "live": {
       "enabled": true,
-      "source": "auto-5h-reset-recovery",
+      "source": "agy-statusline",
       "planTier": "Google AI Pro",
       "activeModel": "Gemini 4 Hydrogen (Low)",
       "primaryResetTime": "2026-12-04T16:07:08Z",
-      "syncedAt": "2026-12-04 19:29:56",
-      "syncedAtUtc": "2026-12-04T11:29:56Z",
+      "syncedAt": "2026-12-05 01:07:06",
+      "syncedAtUtc": "2026-12-04T17:07:06Z",
       "buckets": {
         "gemini5h": {
           "label": "Gemini 5h",
           "pct": 88,
-          "remainingFraction": 0.8839,
+          "remainingFraction": 0.8821,
           "resetTime": "2026-12-04T16:07:08Z",
-          "resetInSeconds": 16632
+          "resetInSeconds": 0
         },
         "geminiWeekly": {
           "label": "Gemini 週額度",
           "pct": 62,
-          "remainingFraction": 0.6218,
+          "remainingFraction": 0.6214,
           "resetTime": "2026-12-08T08:37:48Z",
-          "resetInSeconds": 335272
+          "resetInSeconds": 315043
         },
         "thirdParty5h": {
           "label": "Claude/GPT 5h",
