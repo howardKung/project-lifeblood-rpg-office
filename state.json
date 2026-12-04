@@ -274,9 +274,9 @@
       "isBoss": false,
       "quota": 88,
       "maxQuota": 100,
-      "tasksCompleted": 11,
-      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,065,414 (+6.54%｜🏆 vs 0050 超額報酬 +1.90%)｜現金 NT$192,990｜持倉 9 檔・條件單 2 檔",
-      "lastUpdate": "2026-12-04 08:20:12",
+      "tasksCompleted": 12,
+      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,055,871 (+5.59%｜🏆 vs 0050 超額報酬 +1.91%)｜現金 NT$316,314｜持倉 9 檔・條件單 1 檔",
+      "lastUpdate": "2026-12-04 13:55:08",
       "color": "#22c55e",
       "shirt": "#15803d",
       "hair": "#0f172a",
@@ -295,9 +295,9 @@
       "isBoss": false,
       "quota": 88,
       "maxQuota": 100,
-      "tasksCompleted": 12,
-      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：營收速報 - 2026年12月4日台股中小型公司11月營收一覽（新增96家）｜PTT：⚖️ 散戶多空分歧 (50% 偏多) · 籌碼換｜Reddit：$NVDA (717 則討論 / 24h +50%)",
-      "lastUpdate": "2026-12-04 08:20:12",
+      "tasksCompleted": 13,
+      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：〈焦點股〉受惠光通訊與AI模組續夯 華星光盤中一度觸及漲停｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (764 則討論 / 24h +56%)",
+      "lastUpdate": "2026-12-04 13:55:08",
       "color": "#f43f5e",
       "shirt": "#e11d48",
       "hair": "#451a03"
@@ -384,6 +384,24 @@
     }
   ],
   "reports": [
+    {
+      "id": "auto-news-2026-12-04-tw",
+      "time": "2026-12-04 13:55:08",
+      "agentId": "news_social_radar",
+      "agentName": "新聞輿情特派員",
+      "status": "working",
+      "cost": 0,
+      "summary": "【📺 2026-12-04 盤後輿情速報】頭條：〈焦點股〉受惠光通訊與AI模組續夯 華星光盤中一度觸及漲停｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[新聞] 每天23小時！美股那斯達克將開啟通宵交易）｜Reddit 熱度領頭：$NVDA (764 則討論 / 24h +56%)"
+    },
+    {
+      "id": "auto-settle-2026-12-04-tw",
+      "time": "2026-12-04 13:55:08",
+      "agentId": "paper_fund_manager",
+      "agentName": "百萬模擬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "【🤖 2026-12-04 台股盤後結算】總資產 NT$1,055,871 （當日 -14,750 / -1.38%｜累計 +55,871 / +5.59%｜🏆 vs 0050 超額報酬 +1.91%）｜現金 NT$316,314｜摘要：⚡【條件單觸發買進】3711.TW 日月光投控 95股 @ 579.0（投入 NT$55,083）"
+    },
     {
       "id": "auto-news-2026-12-04-am",
       "time": "2026-12-04 08:20:12",
@@ -711,22 +729,6 @@
       "status": "boss",
       "cost": 0,
       "summary": "🧠【腦力與額度精算改制】正式頒布三級大腦編制：PRO 頂配額度集中保留給總管、兩部毒舌風控官與核心架構攻堅；情報蒐集全面改用 FLASH 輕快模型；每日基金結算與爬價 100% 採用 0-額度 Python 自動化！"
-    },
-    {
-      "time": "2026-11-26 12:12:00",
-      "agentId": "commander",
-      "agentName": "Antigravity (總管)",
-      "status": "depleted",
-      "cost": 10,
-      "summary": "🪫【真實額度耗盡下班通知】系統觸發真實子代理額度上限 (Individual quota reached)！總管已完成所有在途任務收尾交付，全體 10 名 AI 成員自動打卡下班移至休息區（GitHub Actions 每日收盤結算機器人不受影響，仍每天免費自動產出投資日報！）。"
-    },
-    {
-      "time": "2026-11-26 12:08:31",
-      "agentId": "paper_fund_manager",
-      "agentName": "百萬模擬操盤手",
-      "status": "working",
-      "cost": 6,
-      "summary": "已成立二部子部門【百萬實盤模擬操盤室 (NT$1,000,000)】，完成 Day 1 (2026-11-26) 6 檔核心+對沖建倉 (NAV NT$999,179，現金 32.2%) 並上線 https://howardkung.github.io/alpha-stock-warroom/ 暨每日自動結算排程！"
     }
   ],
   "directives": [],
