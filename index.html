@@ -839,6 +839,85 @@
     .muted { color: var(--muted); }
     a { color: #fde047; text-decoration: none; font-weight: 700; }
     a:hover { text-decoration: underline; }
+
+    /* 組織分工圖側欄快捷卡 & 全螢幕彈窗 */
+    .org-banner-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      border: 2px solid rgba(251, 191, 36, 0.72);
+      background: linear-gradient(135deg, rgba(15, 41, 97, 0.92), rgba(10, 26, 56, 0.96));
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+    .org-banner-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .org-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1.5px solid #fbbf24;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      color: #451a03 !important;
+      text-decoration: none !important;
+    }
+    .org-action-btn.secondary {
+      background: #0f2961;
+      color: #fef08a !important;
+    }
+    .org-action-btn:hover { filter: brightness(1.08); text-decoration: none !important; }
+
+    .org-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(3, 10, 24, 0.82);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .org-modal-backdrop.hidden { display: none !important; }
+    .org-modal-shell {
+      width: min(96vw, 1540px);
+      height: min(92vh, 960px);
+      background: #071426;
+      border: 2.5px solid #fbbf24;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .org-modal-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, #0b2247, #13356b);
+      border-bottom: 1.5px solid rgba(251, 191, 36, 0.45);
+      color: #fef08a;
+      font-weight: 900;
+      font-size: 14px;
+    }
+    .org-modal-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .org-modal-iframe {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background: #071426;
+    }
   </style>
 </head>
 <body>
@@ -852,6 +931,9 @@
           <span class="mini-chip">🏦 <span id="mini-nav" class="mono">NT$99.9萬</span></span>
         </div>
         <div class="mini-hud-right">
+          <button id="mini-org-btn" class="mini-dice-btn" type="button" onclick="window.openOrgChartModal()" title="開啟全集團組織分工圖">
+            <span>🗺️</span>
+          </button>
           <button id="mini-dice-btn" class="mini-dice-btn" type="button" title="擲骰同步最新狀態">
             <span>🎲</span>
           </button>
@@ -887,7 +969,8 @@
               Three.js 3D 立體陽光島嶼 · 總務小綿羊環城巡邏 ·
               <a href="https://howardkung.github.io/alpha-stock-warroom/" target="_blank">股市二部百萬實盤戰情網 ↗</a> ·
               <a href="https://howardkung.github.io/crypto-alpha-warroom/" target="_blank">加密三部百萬實盤戰情網 ↗</a> ·
-              <a href="https://drive.google.com/drive/folders/1nt2wn1MXwd_ThRvHjOmi9lS9mOKfT844" target="_blank">Google Drive ↗</a>
+              <a href="https://drive.google.com/drive/folders/1nt2wn1MXwd_ThRvHjOmi9lS9mOKfT844" target="_blank">Google Drive ↗</a> ·
+              <a href="./org-chart.html">集團組織分工圖 ↗</a>
             </p>
           </div>
         </div>
@@ -930,6 +1013,10 @@
           <a class="classic-btn" href="./classic2d.html" title="切換回 2D 經典插畫版《大富翁4》辦公室">
             <span>🖼️ 2D 經典版</span>
           </a>
+
+          <button id="open-org-modal-btn" class="classic-btn" type="button" onclick="window.openOrgChartModal()" title="於總部內展開全集團 17 角色互動式組織分工圖">
+            <span>🗺️ 組織分工圖</span>
+          </button>
 
           <button id="hud-collapse-btn" class="hud-toggle-btn hud-collapse-btn" type="button" title="收合頂部橫幅，釋放更多畫面空間">
             🔼 收合橫幅
@@ -3476,6 +3563,16 @@
 
       const orgEl = document.getElementById("tab-org");
       orgEl.innerHTML = `
+        <div class="org-banner-card">
+          <div style="min-width:0;">
+            <div style="color:#fde047; font-size:13px; font-weight:900;">🗺️ 全集團 17 角色互動組織分工圖</div>
+            <div style="color:#cbd5e1; font-size:11.5px; margin-top:2px;">查看每位角色「處理什麼 ＆ 怎麼處理」、跨部閉環與 24/7 排程</div>
+          </div>
+          <div class="org-banner-actions">
+            <button type="button" class="org-action-btn" onclick="window.openOrgChartModal()">🔍 展開互動架構圖</button>
+            <a class="org-action-btn secondary" href="./assets/org-chart.png" download="antigravity-org-chart.png">📥 下載 PNG 圖檔</a>
+          </div>
+        </div>
         <div style="color:#fde047; font-size:11px; font-weight:900; margin-bottom:4px;">👑 LEVEL 0 · 帝寶總部最高統帥</div>
         ${card(boss, true)}
         <div class="arrow">⬇ 全權指揮（嚴守付費前必先請示紅線）</div>
@@ -3952,6 +4049,53 @@
     setInterval(() => fetchState(false), 20000);
     setInterval(fetchPortfolio, 60000);
     requestAnimationFrame(animate);
+  </script>
+
+  <!-- 集團組織分工圖全螢幕內嵌視窗 (懶載入) -->
+  <div id="org-chart-modal" class="org-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Antigravity 集團組織分工與作業架構圖">
+    <div class="org-modal-shell">
+      <div class="org-modal-head">
+        <span>🗺️ Antigravity 集團組織分工與作業架構圖（17 編制角色 × 0-額度自動化基建）</span>
+        <div class="org-modal-tools">
+          <a class="org-action-btn secondary" href="./assets/org-chart.png" download="antigravity-org-chart.png">📥 下載靜態 PNG</a>
+          <a class="org-action-btn secondary" href="./org-chart.html" target="_blank" rel="noopener">↗ 獨立全頁開啟</a>
+          <button type="button" id="close-org-modal-btn" class="org-action-btn" onclick="window.closeOrgChartModal()">✕ 關閉</button>
+        </div>
+      </div>
+      <iframe id="org-chart-iframe" class="org-modal-iframe" data-src="./org-chart.html?embed=1" title="Antigravity 集團組織分工圖"></iframe>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modalEl = document.getElementById("org-chart-modal");
+      const iframeEl = document.getElementById("org-chart-iframe");
+
+      window.openOrgChartModal = function () {
+        if (!modalEl) return;
+        if (iframeEl && !iframeEl.getAttribute("src")) {
+          iframeEl.setAttribute("src", iframeEl.dataset.src || "./org-chart.html?embed=1");
+        }
+        modalEl.classList.remove("hidden");
+      };
+
+      window.closeOrgChartModal = function () {
+        if (!modalEl) return;
+        modalEl.classList.add("hidden");
+      };
+
+      if (modalEl) {
+        modalEl.addEventListener("click", function (e) {
+          if (e.target === modalEl) window.closeOrgChartModal();
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modalEl && !modalEl.classList.contains("hidden")) {
+          window.closeOrgChartModal();
+        }
+      });
+    })();
   </script>
 </body>
 </html>

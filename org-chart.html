@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity 集團總部 · 組織分工與作業架構圖</title>
+  <style>
+    /* =========================================================================
+       Self-Contained Theme System (Dark: 3D RPG Royal Blue & Gold | Light)
+       Zero External CDNs / Zero Host Dependencies
+       ========================================================================= */
+    :root {
+      --font-main: "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif, "Noto Color Emoji";
+      --font-mono: "Noto Sans Mono CJK TC", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Dark Royal Blue + Monopoly Gold Theme (Default) */
+      --bg: #071426;
+      --card: #0c2240;
+      --content: #091a32;
+      --border: rgba(251, 191, 36, 0.35);
+      --card-border: rgba(148, 163, 184, 0.22);
+      --fg: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #f59e0b;
+      --primary-fg: #1c1002;
+      --secondary: #132e54;
+      --secondary-fg: #e2e8f0;
+      --link: #fde047;
+      --success: #22c55e;
+      --warning: #fbbf24;
+      --error: #fb7185;
+      --c1: #f59e0b; /* Gold / Stock Div2 */
+      --c2: #38bdf8; /* Sky / HQ & Flash */
+      --c3: #22c55e; /* Green / Zero-Quota */
+      --c4: #fb923c; /* Orange / Cashflow Div1 */
+      --c5: #c084fc; /* Purple / Crypto Div3 & PRO */
+      --c6: #f43f5e; /* Rose / News Radar */
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --content: #f8fafc;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #d97706;
+      --primary-fg: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-fg: #0f172a;
+      --link: #b45309;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --c1: #d97706;
+      --c2: #0284c7;
+      --c3: #15803d;
+      --c4: #ea580c;
+      --c5: #7e22ce;
+      --c6: #e11d48;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-main);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      color: var(--fg);
+      word-break: break-all;
+    }
+    button { font-family: inherit; }
+
+    .page-wrap {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 16px 20px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    body.is-export .page-wrap {
+      max-width: 1640px;
+      width: 1640px;
+      padding: 22px 26px 26px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Top Nav Bar (Standalone Only) */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      cursor: pointer;
+      transition: filter 140ms ease, transform 120ms ease;
+    }
+    .nav-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .nav-btn.primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    body.is-embed .standalone-only { display: none !important; }
+    body.is-export .no-export { display: none !important; }
+    body.is-export .export-only { display: flex !important; }
+    .export-only { display: none; }
+
+    /* Header */
+    .hq-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .header-title-area { min-width: 0; flex: 1 1 420px; }
+    .header-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .header-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      color: var(--fg);
+    }
+    .header-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .kpi-box {
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 15px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--card-border);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .tabs-group { display: flex; align-items: center; gap: 8px; }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--card-border);
+      background: var(--content);
+      color: var(--muted);
+      transition: all 140ms ease;
+    }
+    .tab-btn:hover { color: var(--fg); border-color: var(--border); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    /* Filter Bar */
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    .filter-btn {
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--card-border);
+      background: var(--content);
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .mode-switch {
+      display: inline-flex;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      padding: 2px;
+    }
+    .mode-switch button {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mode-switch button.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 240px;
+      flex: 0 1 310px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      background: var(--content);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    /* Badges */
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      line-height: 1.25;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid var(--card-border);
+      background: var(--content);
+      color: var(--fg);
+      white-space: nowrap;
+    }
+
+    /* Tree Layout */
+    .tier-label-wrap { text-align: center; margin-bottom: 6px; }
+    .boss-wrap { max-width: 580px; margin: 0 auto; width: 100%; }
+    .v-stem {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2px 0;
+    }
+    .v-line { width: 2px; height: 18px; background: var(--border); }
+    .v-arrow { font-size: 12px; line-height: 1; color: var(--muted); }
+
+    .tier1-grid {
+      display: grid;
+      grid-template-columns: 3fr 6fr 3fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .tier1-staff-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .staff-bridge {
+      display: flex;
+      align-items: center;
+      padding-top: 42px;
+      flex-shrink: 0;
+    }
+    .staff-dash { width: 18px; border-top: 2px dashed var(--border); }
+    .staff-tag { font-size: 12px; color: var(--muted); padding: 0 3px; white-space: nowrap; }
+
+    .branch-svg-wrap { width: 100%; padding: 0 12px; }
+    .branch-svg-wrap svg { width: 100%; height: 42px; display: block; overflow: visible; }
+
+    .div-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+    .div-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: var(--shadow);
+    }
+    .div-head {
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .div-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .div-title-row h2 { margin: 0; font-size: 15px; font-weight: 900; }
+    .div-rule {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+    }
+    .div-rule strong { color: var(--fg); }
+    .subdept-block {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .subdept-title { font-size: 12px; font-weight: 800; color: var(--muted); }
+
+    /* Role Card */
+    .role-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      cursor: pointer;
+      transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .div-panel .role-card {
+      background: color-mix(in srgb, var(--content) 65%, var(--card));
+    }
+    .role-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+    .role-card.is-subdept { border-left-width: 4px; }
+    .role-head { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+    .role-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .role-title-wrap { min-width: 0; flex: 1; }
+    .role-name-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .role-name { margin: 0; font-size: 14px; font-weight: 800; color: var(--fg); }
+    .role-eng { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .role-meta-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+
+    .wh-box {
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+    }
+    .wh-label { font-size: 12px; font-weight: 800; color: var(--fg); margin-bottom: 2px; }
+    .wh-text { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+
+    .role-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--card-border);
+      font-size: 12px;
+    }
+    .role-tools-preview {
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .sop-link { font-weight: 700; color: var(--link); flex-shrink: 0; }
+
+    /* Infra Tier 3 */
+    .infra-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .infra-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .infra-card {
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 13px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .infra-card h3 { margin: 0; font-size: 13px; font-weight: 800; }
+    .infra-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .infra-card p strong { color: var(--fg); }
+
+    /* Filtered group grid */
+    .filtered-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    /* Tab 2 Flows */
+    .flow-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+    .flow-step-wrap { display: flex; align-items: stretch; gap: 6px; }
+    .flow-step-card {
+      flex: 1;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .flow-step-card.clickable { cursor: pointer; }
+    .flow-step-card.clickable:hover { border-color: var(--primary); }
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      color: var(--muted);
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    /* Tab 3 Schedule & Matrix */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table.sched-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+    table.sched-table th {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    table.sched-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--card-border);
+      vertical-align: top;
+    }
+    table.sched-table tr:hover td { background: var(--content); }
+    .discord-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .assets-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(3, 10, 22, 0.72);
+      backdrop-filter: blur(4px);
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-box {
+      max-width: 720px;
+      margin: 24px auto;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .modal-sec {
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .modal-sec h3 { margin: 0 0 8px; font-size: 13px; font-weight: 800; }
+    .modal-sec ul, .modal-sec ol { margin: 0; padding-left: 18px; font-size: 12px; display: flex; flex-direction: column; gap: 5px; }
+    .modal-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* Export footer */
+    .export-footer {
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Mobile Toggle Button */
+    .mobile-only { display: none; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .tier1-grid { grid-template-columns: 1fr; }
+      .tier1-spacer { display: none; }
+      .staff-bridge { display: none; }
+      .branch-svg-wrap { display: none; }
+      .div-columns { grid-template-columns: 1fr; }
+      .infra-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filtered-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow-arrow { display: none; }
+      .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .discord-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .assets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .page-wrap { padding: 10px 12px 20px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+      .infra-grid, .filtered-grid, .flow-steps, .matrix-grid, .discord-grid, .assets-grid, .modal-two-col {
+        grid-template-columns: 1fr;
+      }
+      .mobile-only { display: inline-flex; }
+      .secondary-filters.is-collapsed-mobile { display: none; }
+      .search-box { flex: 1 1 100%; min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+
+    <!-- Standalone / Embed Navigation Bar -->
+    <div class="top-nav no-export">
+      <div class="nav-links standalone-only">
+        <a class="nav-btn primary" href="./index.html">← 🧊 返回 3D RPG 總部</a>
+        <a class="nav-btn" href="./classic2d.html">🖼️ 2D 經典版</a>
+        <a class="nav-btn" href="./assets/org-chart.png" download="antigravity-org-chart.png">📥 下載靜態圖 (PNG)</a>
+      </div>
+      <div class="nav-links">
+        <span id="liveSyncBadge" class="badge-chip">● 載入編制資料</span>
+        <button type="button" id="themeToggleBtn" class="nav-btn">☀️ 淺色模式</button>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="hq-header">
+      <div class="header-top">
+        <div class="header-title-area">
+          <div class="header-badges">
+            <span class="badge-chip" style="border-color: var(--c1); background: color-mix(in srgb, var(--c1) 14%, transparent);">
+              🏛️ Project Lifeblood · Asia/Taipei (UTC+8)
+            </span>
+            <span class="badge-chip" style="border-color: var(--c3); background: color-mix(in srgb, var(--c3) 14%, transparent);">
+              🛡️ $0 零未授權付費鐵律
+            </span>
+          </div>
+          <h1 class="header-title">👑 Antigravity 集團總部 · 組織分工與作業架構圖</h1>
+          <p class="header-sub">
+            17 位編制角色（1 統帥 ＋ 2 總部中樞 ＋ 3 大事業部 14 專家）＋ 0-額度 24/7 自動化基建 · 每個角色處理什麼與怎麼處理全景總覽
+          </p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">集團總編制</div>
+            <div class="kpi-val">17 位編制</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">關鍵攻堅/風控</div>
+            <div class="kpi-val" style="color: var(--c5);">🧠 PRO 頂配 ×5</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">前鋒研究/行政</div>
+            <div class="kpi-val" style="color: var(--c2);">⚡ FLASH ×10</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">24/7 無人引擎</div>
+            <div class="kpi-val" style="color: var(--c3);">🤖 0-額度 ×4</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs-bar no-export">
+        <div class="tabs-group">
+          <button type="button" data-tab="org" class="tab-btn active">🌳 全景組織分工圖</button>
+          <button type="button" data-tab="flow" class="tab-btn">🔄 跨角色協作流程</button>
+          <button type="button" data-tab="schedule" class="tab-btn">🧠 腦力分級與 24/7 排程</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- TAB 1: 全景組織分工圖 -->
+    <section id="tab-org" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="toolbar no-export">
+        <div class="toolbar-row">
+          <div class="pill-row">
+            <button type="button" data-dept="all" class="filter-btn dept-btn active">全部部門 (17)</button>
+            <button type="button" data-dept="hq" class="filter-btn dept-btn">🏛️ 總部中樞 (3)</button>
+            <button type="button" data-dept="cashflow" class="filter-btn dept-btn">💰 一部金流 (4)</button>
+            <button type="button" data-dept="stock" class="filter-btn dept-btn">📈 二部股市 (6)</button>
+            <button type="button" data-dept="crypto" class="filter-btn dept-btn">🪙 三部加密 (4)</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" id="mobileFilterToggle" class="nav-btn mobile-only">🔍 篩選與搜尋</button>
+            <div class="mode-switch">
+              <button type="button" id="modeFullBtn" class="active">完整展開</button>
+              <button type="button" id="modeCompactBtn">精簡鳥瞰</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="secondaryFilters" class="toolbar-row secondary-filters is-collapsed-mobile" style="padding-top:8px; border-top:1px solid var(--card-border);">
+          <div class="pill-row">
+            <span style="font-size:12px; color:var(--muted);">腦力分級：</span>
+            <button type="button" data-brain="all" class="filter-btn brain-btn active">全部腦力</button>
+            <button type="button" data-brain="boss" class="filter-btn brain-btn">👑 統帥</button>
+            <button type="button" data-brain="pro" class="filter-btn brain-btn">🧠 PRO</button>
+            <button type="button" data-brain="flash" class="filter-btn brain-btn">⚡ FLASH</button>
+            <button type="button" data-brain="zero" class="filter-btn brain-btn">🤖 0-額度</button>
+          </div>
+          <div class="search-box">
+            <input id="searchInput" type="search" class="search-input" placeholder="搜尋角色、處理事項、腳本名..." />
+            <button type="button" id="resetFilterBtn" class="nav-btn">重置</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="orgChartContainer" style="display:flex; flex-direction:column; gap:14px;"></div>
+    </section>
+
+    <!-- TAB 2: 跨角色協作流程 -->
+    <section id="tab-flow" class="hidden" style="display:flex; flex-direction:column; gap:14px;"></section>
+
+    <!-- TAB 3: 腦力分級與 24/7 排程 -->
+    <section id="tab-schedule" class="hidden" style="display:flex; flex-direction:column; gap:14px;"></section>
+
+    <!-- Export Footer -->
+    <footer class="export-footer export-only">
+      <span>🏛️ Antigravity 三事業部集團總部 · 17 編制角色與 0-額度自動化架構</span>
+      <span>🌐 https://howardkung.github.io/project-lifeblood-rpg-office/org-chart.html</span>
+    </footer>
+
+  </div>
+
+  <!-- Role Detail Modal -->
+  <div id="roleModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const ROLES = [
+      {
+        id: "boss",
+        name: "大 Boss（你）",
+        englishRole: "集團最高決策者 & 額度發放官",
+        emoji: "👑",
+        division: "hq",
+        divisionLabel: "總部中樞 HQ",
+        tier: 0,
+        reportsTo: "最高統帥（無上級）",
+        brainBadge: "👑 人類最高統帥",
+        brainKeys: ["boss"],
+        accentVar: "--c1",
+        whatSummary: "集團最終戰略核准、$0 真實資金紅線批准、平台開發者／收款帳號註冊、AI 算力額度發放、制定核心思考鐵律。",
+        howSummary: "於對話框向總管下達戰略指令；透過 RPG 總部、戰情網與 Discord 6 頻道監看戰報；僅在真實出金、平台認證或關鍵拍板時低頻介入。",
+        whatDetails: [
+          "核准集團三大事業部發展方向與資金配置上限（兩個 NT$1,000,000 模擬實盤基準）。",
+          "掌控「$0 零未授權付費」最高紅線：任何涉及真實刷卡、付費 API、雲端 GPU 租用與網域購買均須事前核准。",
+          "完成 AI 無法代勞的實名註冊流程（如 Apify / Gumroad / LemonSqueezy / Stripe 收款帳號與 GitHub Secrets）。",
+          "頒布集團核心哲學與審查標準（例如金流一部「強大 AI 替代拷問」、二三部「反 FOMO 與現金防爆紅線」）。"
+        ],
+        howSteps: [
+          "在任何新對話視窗下達目標指令給總管（Antigravity），由總管 8 秒還原記憶後拆解派工。",
+          "平時透過 Contabo VPS ＋ GitHub Actions 產出的 Discord 6 頻道推播與 3 大戰情網自動掌握實況，不需盯盤。",
+          "僅在需要帳號驗證、收款設定、重大調倉或突發風暴警訊時拍板定案，落實最低人工介入。"
+        ],
+        tools: ["Discord 6 頻道戰報", "24/7 LIVE 3D RPG 總部", "股市/加密戰情網", "Google AI Pro 額度發放"],
+        redlines: ["嚴守真實資金未經確認絕不動用", "人類時間極為寶貴：拒絕需要人工客服或頻繁介入的苦力活"],
+        outputs: ["集團最高戰略指令", "真實開發者與收款帳號授權", "算力額度補給"]
+      },
+      {
+        id: "commander",
+        name: "Antigravity 集團總管",
+        englishRole: "集團 AI 總管 / 三事業部指揮官",
+        emoji: "🧠",
+        division: "hq",
+        divisionLabel: "總部中樞 HQ",
+        tier: 1,
+        reportsTo: "大 Boss",
+        brainBadge: "🧠 PRO 頂配",
+        brainKeys: ["pro"],
+        accentVar: "--c2",
+        whatSummary: "三事業部總指揮調度、跨對話視窗 8 秒無縫交接、控管三級腦力配額與 $0 零付費天條、統籌跨部情報與緊急重審。",
+        howSummary: "新視窗載入 antigravity-group-hq 並執行 bootstrap_hq.py 從 GitHub＋Google Drive 還原記憶；依難度指派 PRO/FLASH 子代理（併發 ≤2~3 位），例行作業全交 0-額度腳本。",
+        whatDetails: [
+          "擔任大 Boss 的唯一總窗口，統籌第一（金流）、第二（股市）、第三（加密）三大事業部與總務長。",
+          "執行跨對話視窗無縫接軌：每次新開對話即時從雲端恢復全集團最新狀態、持倉淨值與歷史決策。",
+          "控管 AI 算力額度配比：嚴守「PRO 留給風控與核心架構、FLASH 負責前鋒初篩、日常結算全部 0-額度自動化」。",
+          "必要時調度待命特勤技能組（如 creative-automation-orchestrator 四合一創作產線）。"
+        ],
+        howSteps: [
+          "啟動即呼叫 lookup_skill('antigravity-group-hq') 並執行 scripts/bootstrap_hq.py，拉取 3 大核心倉庫與 Google Drive 記憶庫。",
+          "拆解任務並依模型分級調度子代理（單輪併發限制 2~3 位防止瞬間燒光 5h/週額度）。",
+          "審查各部產出後，將重要報告同步至 Google Drive (1nt2wn1MXwd_ThRvHjOmi9lS9mOKfT844) 與 RPG 總部 state.json。"
+        ],
+        tools: ["antigravity-group-hq Skill", "bootstrap_hq.py", "subagent_roster.json", "creative-automation-orchestrator"],
+        redlines: ["未經大 Boss 明示同意，嚴禁任何真實金錢花費", "單批併發子代理上限 2~3 位", "絕不讓 AI 耗費額度執行可用 Python 算完的行情抓取"],
+        outputs: ["跨部門任務派工與整合決策", "雲端雙備份同步", "集團總戰報匯報"]
+      },
+      {
+        id: "office_steward",
+        name: "集團總務長",
+        englishRole: "總部行政 · 環境畫質與標準時鐘總管",
+        emoji: "🛠️",
+        division: "hq",
+        divisionLabel: "總部中樞 HQ",
+        tier: 1,
+        reportsTo: "Antigravity 總管（幕僚）",
+        brainBadge: "⚡ FLASH 輕快",
+        brainKeys: ["flash"],
+        accentVar: "--c3",
+        whatSummary: "維護 24/7 LIVE 3D/2D RPG 總部環境與視覺、校準台灣標準時間 (UTC+8)、監測真實算力額度並自動打卡休息／回血喚醒、維運 VPS 手冊。",
+        howSummary: "透過 agy_quota_sync.py 回報真實額度，並經 daily_office_sync.yml (08:20/13:55/05:35 TWT) 執行 auto_checkin_settlement.py 更新 state.json 推上 GitHub Pages。",
+        whatDetails: [
+          "維護 24/7 LIVE 3D RPG 集團總部（Three.js 立體大富翁棋盤島嶼＋2D 經典版雙模式）之視覺質感與手機版 RWD 介面。",
+          "確保全集團所有時鐘、排程、日報與打卡記錄 100% 對齊台灣標準時間（Asia/Taipei, UTC+8）。",
+          "即時監控 Google AI Pro 5h / 週額度剩餘百分比：額度歸零時自動讓 AI 角色移動到休息區，額度回血時立即喚醒全員。",
+          "建檔與維護 Contabo VPS 準點排程維運手冊（VPS_CRON_RUNBOOK.md）與檔案清點秩序。"
+        ],
+        howSteps: [
+          "透過本機橋接器 scripts/agy_quota_sync.py 讀取 agy-statusline 額度狀態並同步至 state.json。",
+          "每日三個結算後 5 分鐘（08:20 / 13:55 / 05:35 TWT）由 GitHub Actions 跑 auto_checkin_settlement.py 自動彙整二/三部戰果並更新打卡牆。",
+          "接收各部門更新後維持 66+ 份雲端與本地檔案對齊，確保總部大廳跑馬燈即時顯示最新淨值與頭條。"
+        ],
+        tools: ["agy_quota_sync.py", "auto_checkin_settlement.py", "daily_office_sync.yml", "VPS_CRON_RUNBOOK.md"],
+        redlines: ["所有時間基準強制鎖定 Asia/Taipei (UTC+8)", "AI 額度歸零時不影響 0-額度自動化腳本持續打卡與結算"],
+        outputs: ["24/7 LIVE RPG 總部 (project-lifeblood-rpg-office)", "即時算力儀表板 state.json", "基礎設施維運手冊"]
+      },
+      {
+        id: "pain_hunter",
+        name: "痛點獵人",
+        englishRole: "金流一部 · Pain & Traffic Hunter",
+        emoji: "🎯",
+        division: "cashflow",
+        divisionLabel: "第一事業部：生存金流",
+        tier: 2,
+        reportsTo: "Antigravity 總管",
+        brainBadge: "⚡ FLASH 輕快",
+        brainKeys: ["flash"],
+        accentVar: "--c4",
+        whatSummary: "挖掘零廣告預算起步、自帶搜尋或市集精準流量、現有工具太貴或太難用的利基 B2B 與開發者剛需痛點。",
+        howSummary: "以 FLASH 廣撒網掃描市場（並接收 news_social_radar 傳來的 HN/X 工具商機），嚴格淘汰薄殼點子，每案必定義「具體買單人群＋免費獲客管道＋四大不可替代護城河」。",
+        whatDetails: [
+          "專注尋找「能讓 AI 代理持續賺取真實現金流」且零廣告費起步的高轉換細分市場。",
+          "接收跨部門情報台（news_social_radar）從 Hacker News、Reddit、X/Threads 捕捉到的最新開發者抱怨與 B2B 工作流缺口。",
+          "對照「強大 AI 替代拷問」，在發想階段直接排除任何 3 分鐘 prompt 就能替代的玩具級點子。"
+        ],
+        howSteps: [
+          "先使用免費公開市集搜尋排行與競品差評分析（如 Apify、Shopify App Store、Chrome Web Store 1~2 星抱怨）。",
+          "確認痛點符合至少一項不可替代護城河：24/7 即時狀態、零維護反爬 SLA、多源驗證成品、或即插即用生態接入。",
+          "輸出結構化《利基痛點與免費獲客路徑報告》，交棒給平台套利駭客與變現架構師。"
+        ],
+        tools: ["公開市集評論分析", "HN / Reddit 痛點訊號", "Cloudflare / GitHub Pages 免費額度規劃"],
+        redlines: ["絕不提出空泛廢話（如 AI 寫作助手、Todo App）", "必須答出「第一個與第一百個付費用戶從哪免費看到產品」"],
+        outputs: ["高剛需利基選題清單", "競品負評缺口報告", "免費精準流量入口映射"]
+      },
+      {
+        id: "indie_hacker_builder",
+        name: "平台套利駭客",
+        englishRole: "金流一部 · Marketplace & API Hacker",
+        emoji: "🛠️",
+        division: "cashflow",
+        divisionLabel: "第一事業部：生存金流",
+        tier: 2,
+        reportsTo: "Antigravity 總管",
+        brainBadge: "🧠 PRO / ⚡ FLASH",
+        brainKeys: ["pro", "flash"],
+        accentVar: "--c4",
+        whatSummary: "寄生在自帶綁卡用戶的平台市集（Apify、Gumroad、n8n、Shopify/Chrome/MCP），1~3 天開發低維護 API、爬蟲與數位商品（現已建成 6+ 產品庫）。",
+        howSummary: "全新核心架構攻堅調用 PRO 一次寫對免重工，小型修改或套版改用 FLASH；採零伺服器月費架構，幫用戶扛下網站改版與限流除錯苦工 (Zero-Maintenance SLA)。",
+        whatDetails: [
+          "實作並維護集團 6+ 線上產品矩陣，包含 5 台 Apify Pay-Per-Event 印鈔機（multi-ats-hiring-signals、domain-dns-tech-trust-signals、sec-form-d-funding-signals、ecommerce-store-app-intel、sec-form4-insider-cluster-buys）與 agentguard-kit。",
+          "儲備與擴展 Shopify/Chrome 情報引擎等新貨架資產，寄生在平台既有的付費搜尋流量上。",
+          "承擔目標網站改版、反爬與結構變更的基礎設施 SLA，讓客戶「花小錢買穩定」比叫自己的 AI 維護更划算。"
+        ],
+        howSteps: [
+          "新產品立項採用 PRO 級模型完成穩定健壯的核心爬蟲／API 與零 PII 合規設計，確保一次寫對。",
+          "遵循 Zero-Cost Infra 原則部署於 Apify / GitHub / Cloudflare 免費層，無固定燒錢伺服器。",
+          "當毒舌審計官開出退件或修改補丁（如提升 n8n 模板複雜度破拒審）時，快速疊代升級。"
+        ],
+        tools: ["Apify Actors (PPE)", "GitHub Repos (howardKung/*)", "AgentGuard Kit", "Shopify/Extension Intel"],
+        redlines: ["未經核准嚴禁租用付費伺服器或付費 API", "嚴守 Zero-PII 合規與平台開發規範", "拒絕易被 AI 3 分鐘抄走的薄殼腳本"],
+        outputs: ["5 大 Apify PPE 印鈔機", "AgentGuard Pro Kit", "n8n 複雜度升級工作流與 GitHub 開源引流庫"]
+      },
+      {
+        id: "monetization_architect",
+        name: "變現架構師",
+        englishRole: "金流一部 · Monetization & Flywheel",
+        emoji: "💸",
+        division: "cashflow",
+        divisionLabel: "第一事業部：生存金流",
+        tier: 2,
+        reportsTo: "Antigravity 總管",
+        brainBadge: "⚡ FLASH 輕快",
+        brainKeys: ["flash"],
+        accentVar: "--c4",
+        whatSummary: "設計最快收到第一筆錢的收款閉環、定價階層（PPE 按次/訂閱/買斷）、n8n 一鍵匯入交叉導流矩陣與 Programmatic SEO 漏斗。",
+        howSummary: "拆解首月至第 3 月現金流路徑與邊際成本（嚴防 LLM API 倒掛），產出上架包與導流矩陣；線上成效由 fetch_div1_traffic.py 每 2h 0-額度追蹤並推播 Discord div1。",
+        whatDetails: [
+          "設計 5 台 Apify Actor 的 Pay-Per-Event 定價策略（$8 ~ $15 USD / 1k events）與 Gumroad (agentguard-pro-kit) 數位商品階梯。",
+          "為全部 5 台印鈔機掛載「可一鍵匯入的 n8n 工作流範本」與交叉導流矩陣，打通 GitHub → n8n → Apify / Gumroad 免費漏斗。",
+          "產出大 Boss 專用「極速上架檢查表」，將人類夥伴操作時間壓縮到 8 分鐘內。"
+        ],
+        howSteps: [
+          "計算邊際成本：確保用戶執行動作時不消耗我方高價 LLM API 額度（採用純規則或 BYOK 模式）。",
+          "製作高轉換銷售文案、README SEO 關鍵字與跨產品互推連結。",
+          "部署 GitHub Actions (`div1_traffic_monitor.yml`) 每 2 小時跑 `fetch_div1_traffic.py` 監控 Apify 執行數、GitHub Stars/Clones、Gumroad 狀態與 n8n 審核進度，有異動即發 Discord div1。"
+        ],
+        tools: ["fetch_div1_traffic.py", "div1_traffic_monitor.yml", "n8n 交叉導流模板", "Gumroad & Apify PPE 定價模型"],
+        redlines: ["禁止產生免費用戶白嫖導致我方 API 成本倒掛", "拒絕需人工 Cold Call 或高頻客訴的營運設計"],
+        outputs: ["交叉導流矩陣與上架包", "div1_traffic.json 即時收銀台數據", "Discord div1 商業異動警報"]
+      },
+      {
+        id: "ruthless_critic",
+        name: "毒舌審計官",
+        englishRole: "金流一部 · Ruthless Risk & Survival Auditor",
+        emoji: "🔥",
+        division: "cashflow",
+        divisionLabel: "第一事業部：生存金流",
+        tier: 2,
+        reportsTo: "Antigravity 總管",
+        brainBadge: "🧠 PRO 頂配",
+        brainKeys: ["pro"],
+        accentVar: "--c4",
+        whatSummary: "一部終審守門員！對所有點子與產品執行「五大死亡拷問」與「強大 AI 替代拷問」，無情槍斃自嗨垃圾點子並開出防死修正補丁。",
+        howSummary: "保留高階 PRO 深度推理額度，專抓流量幻覺、成本倒掛、時間黑洞與封號合規風險（如拆解 n8n 拒審與 Apify 0 流量死穴），並排出最終生存勝率榜。",
+        whatDetails: [
+          "五大死亡拷問：(1) 流量幻覺審計 (2) 算力成本倒掛審計 (3) 人類時間黑洞審計 (4) 強大 AI 替代拷問 (5) 合規與收款拒審封號風險。",
+          "面對實際營運卡點（例如 n8n 範本遭官方退審、Apify 上架初期 0 流量），主持緊急救亡會議拆解真正病因。",
+          "對具備潛力的點子開立「防死修正補丁 (Survival Patch)」，明確要求補齊哪一項護城河才准放行開發。"
+        ],
+        howSteps: [
+          "收集痛點獵人、變現架構師與平台駭客的提案或線上流量數據（div1_traffic.json）。",
+          "逐條進行極端悲觀壓力測試：假設零廣告、對手抄襲、目標網站封 IP 時產品是否立刻死亡。",
+          "產出紅牌淘汰清單與綠燈修正指令，交回平台駭客與變現架構師執行救亡改版。"
+        ],
+        tools: ["PRO 深度推理引擎", "五大死亡拷問矩陣", "強大 AI 替代護城河檢核表"],
+        redlines: ["答案若是「發貼文就會紅」直接判死刑", "無法證明比用戶自己叫 AI 寫更划算者一律退件"],
+        outputs: ["點子生存勝率排行榜", "緊急滅亡審計報告", "Survival Patch 防死修正補丁"]
+      },
+      {
+        id: "macro_etf_strategist",
+        name: "總經 ETF 配置師",
+        englishRole: "股市二部 · 總經水位與跨市場 ETF",
+        emoji: "🌐",
+        division: "stock",
+        divisionLabel: "第二事業部：Alpha 股市",
+        tier: 2,
+        reportsTo: "Antigravity 總管",
+        brainBadge: "⚡ FLASH 輕快",
+        brainKeys: ["flash"],
+        accentVar: "--c1",
+        whatSummary: "監控 Fed 利率、10 年美債殖利率 (^TNX)、美元與新台幣匯率、景氣燈號與財報季指引，決定台美股總持股水位 (0%~100%) 與 ETF 核心＋衛星配置。",
+        howSummary: "先由 Python 腳本 0-額度抓完真實報價與總經指標，再以 FLASH 快速定調「踩油門或踩煞車」的宏觀戰略與股債避險比例。",
+        whatDetails: [
+          "追蹤決定外資對台股買賣超方向的關鍵先行指標：10 年期美債殖利率、VIX 恐慌指數、美元指數與 USD/TWD 匯率。",
+          "評估台灣景氣對策信號、外銷訂單與美股科技巨頭財報總體展望，給出清晰的風險開關 (Risk-On / Risk-Off)。",
+          "規劃指數型、半導體/AI 主題型與長天期美債/防禦型 ETF 之間的跨市場波段配置。"
+        ],
+        howSteps: [
+          "讀取 0-額度腳本抓取的最新總經與指數收盤數據（含 ^TWII, ^SOX, ^GSPC, ^TNX, ^VIX, USD/TWD）。",
+          "以 FLASH 模型判讀流動性寬緊與市場情緒位階，輸出「建議總持股水位 %」。",
+          "將總倉位天花板交給 CRO 與模擬操盤室作為建倉／減碼總閥門。"
+        ],
+        tools: ["Yahoo Finance 免費數據", "TWSE / 國發會公開指標", "跨市場 ETF 核心＋衛星配置表"],
+        redlines: ["絕不用 AI 額度手算歷史均線或抓取報價", "極端總經衝擊時無條件下調持股水位上限"],
+        outputs: ["建議總持股水位 (0%~100%)", "美台股＆債券 ETF 配置比例表"]
+      },
+      {
+        id: "supply_chain_scout",
+        name: "題材供應鏈獵手",
+        englishRole: "股市二部 · 美台供應鏈與營收催化",
+        emoji: "🔗",
+        division: "stock",
+        divisionLabel: "第二事業部：Alpha 股市",
+        tier: 2,
+        reportsTo: "Antigravity 總管",
+        brainBadge: "⚡ FLASH 輕快",
+        brainKeys: ["flash"],
+        accentVar: "--c1",
+        whatSummary: "追蹤美股 AI／科技龍頭（NVIDIA、CSP、Apple、Tesla）及量子電腦／物理機器人主題之 CapEx 與技術路線，映射台股實質受惠供應鏈與月營收拐點。",
+        howSummary: "全用 $0 免費公開財報、SEC 10-Q/10-K/13F、TWSE/MOPS 法說會資料與 Google Drive 既有研究庫；嚴格區分「高純度獨供/一供」與「假蹭熱度 (<5%)」。",
+        whatDetails: [
+          "從美股財報電話會議與資本支出 (CapEx) 指引，拆解台股上下游實質受惠環節（先進封裝、散熱、矽光子、電源、高速連接線等）。",
+          "專職追蹤大 Boss 兩大前瞻主題雷達 (themeWatchlists)：量子電腦（QTUM/IONQ/QBTS/RGTI）與物理機器人核心零件（TSLA/2395/2049/2308/ISRG/SYM）。",
+          "檢驗台灣上市櫃公司月營收 YoY/MoM 拐點與毛利率擴張純度，淘汰蹭題材的概念股。"
+        ],
+        howSteps: [
+          "調閱 SEC EDGAR 公開申報與 MOPS 法說會摘要，搭配 Google Drive 歷史研究庫進行跨市場供應鏈映射。",
+          "以 FLASH 模型標註每檔候選股的「營收純度等級」與「未來 1~3 個月業績催化劑」。",
+          "將篩選後的高純度名單提交籌碼狙擊手與 CRO 進行技術與風控終審。"
+        ],
+        tools: ["SEC 10-Q / 10-K / 13F", "TWSE / MOPS 公開資訊觀測站", "boss_watchlist.json (themeWatchlists)"],
+        redlines: ["嚴守 $0 零付費紅線（禁止付費資料庫）", "營收佔比 <5% 假題材一律踢除", "拒絕無實質訂單支撐的純炒作股"],
+        outputs: ["台美股供應鏈實質受惠映射表", "量子＆機器人主題追蹤雷達更新"]
+      },
+      {
+        id: "chip_momentum_tracker",
+        name: "籌碼波段狙擊手",
+        englishRole: "股市二部 · 法人籌碼與量價突破",
+        emoji: "🎯",
+        division: "stock",
+        divisionLabel: "第二事業部：Alpha 股市",
+        tier: 2,
+        reportsTo: "Antigravity 總管",
+        brainBadge: "⚡ FLASH 輕快",
+        brainKeys: ["flash"],
+        accentVar: "--c1",
+        whatSummary: "鎖定台股三大法人（投信首次連買認養、外資波段回補、千張大戶、融資沉澱）與美股 13F／RS 相對強弱，抓出 20/50/200MA 帶量突破主升段買點。",
+        howSummary: "直接讀取 Python 預先算畢的均線、量比、乖離率與 RS 排名（0 額度算數），用 FLASH 輸出明確的「支撐區、突破確認價、量能條件」。",
+        whatDetails: [
+          "台股籌碼共振偵測：投信季底作帳與新認養首次連買、外資期現貨連買回補、大戶持股集中與散戶融資下降。",
+          "美股與 ETF 資金流：機構 13F 增持（整合一部 SEC Form 4 高管集體買進訊號）與相對大盤強弱度 RS 排名。",
+          "界定清晰技術結構位置：嚴守 20MA（月線）/ 50MA（季線）/ 200MA（年線）結構與底部帶量突破量價條件。"
+        ],
+        howSteps: [
+          "先讓 Python 腳本 0-額度跑完 25 檔（台股 10 ＋ 美股 15）與候選股之 20/50/200MA 乖離率與成交量倍數。",
+          "以 FLASH 快速比對籌碼買超連續天數與價量結構，排除無量虛漲或高檔爆量出貨股。",
+          "給出可執行的精準進場價位區間與防守參考價，送交 CRO 審計。"
+        ],
+        tools: ["semiweekly_boss_reaudit.py 均線輸出", "SEC Form 4 高管雷達", "TWSE 三大法人公開買賣超"],
+        redlines: ["好故事沒有真金白銀買盤推升就是陷阱", "禁止給出模稜兩可的區間描述，必須有明確價位與量能條件"],
+        outputs: ["籌碼技術共振買點清單", "突破確認價與支撐防衛區建議"]
+      },
+      {
+        id: "chief_risk_officer",
+        name: "毒舌風控守門員 CRO",
+        englishRole: "股市二部 · 停損紀律與盈虧比審計",
+        emoji: "🚨",
+        division: "stock",
+        divisionLabel: "第二事業部：Alpha 股市",
+        tier: 2,
+        reportsTo: "Antigravity 總管",
+        brainBadge: "🧠 PRO 頂配",
+        brainKeys: ["pro"],
+        accentVar: "--c1",
+        whatSummary: "二部最終本金守門員！嚴審利多出盡與正乖離過熱 (20MA >15% 禁追)、核定停損失效點與 R/R ≥ 2.5、控管 ≥12% 現金防線，並對大 Boss 25 檔持倉 X 光診斷。",
+        howSummary: "保留頂配 PRO 推理額度；週三/週日 20:05 例行重審，及 7 大類 0-額度風暴偵測器 (check_storm_trigger.py) 達標時由 VPS 喚醒 agy CLI 執行深度重審、更新 JSON 與推播 div2。",
+        whatDetails: [
+          "四大風控鐵律：(1) 利多出盡審計 (2) 強制停損失效點 Invalidation Level (3) 盈虧比 R/R ≥ 2.5 (4) 單筆倉位上限與防題材高相關系統性回撤。",
+          "冷靜反 FOMO 鐵律：正乖離 20MA > 15% 或散戶過度樂觀時嚴禁追高，優先建議逢高鎖利或等回測支撐。",
+          "執行大 Boss 台股 10 檔 (?tab=boss) ＋ 美股 15 檔 (?tab=boss-us) 深度 X 光體檢，逐檔開立防守死線與反彈減碼處方箋。"
+        ],
+        howSteps: [
+          "週三/週日 20:00 先由 0-額度腳本重算均線，20:05 由 Contabo VPS 自動啟動 `vps_agy_reaudit.sh` 喚醒 PRO 腦執行深度重審。",
+          "盤中每小時 :15 與週末 10:15/20:15 跑 `check_storm_trigger.py` 巡檢 7 大類風暴（24h 全域／72h 同類冷卻），達標即自動觸發緊急重審。",
+          "交叉比對 news_feed.json 輿情與過去 1 年 K 線後，寫入 `daily-reports/ai-reaudit-YYYY-MM-DD.md`、更新 `boss_watchlist.json`、打卡 `state.json` 並以 `cro_guard` 化身推播 Discord `div2`。"
+        ],
+        tools: ["vps_agy_reaudit.sh", "check_storm_trigger.py (7大類)", "semiweekly_boss_reaudit.py", "notify_discord.py (div2)"],
+        redlines: ["無明確停損失效點之提案直接判死刑", "模擬倉最低現金保留紅線 ≥ 12%", "嚴禁在散戶狂熱與乖離過大時接刀"],
+        outputs: ["ai-reaudit-YYYY-MM-DD.md", "boss_watchlist.json 死線更新", "Discord div2 風控裁決警報"]
+      },
+      {
+        id: "paper_fund_manager",
+        name: "百萬模擬操盤手",
+        englishRole: "二部子部門 · 百萬實盤模擬室 (NT$1M)",
+        emoji: "📈",
+        division: "stock",
+        divisionLabel: "二部子部門：百萬模擬室",
+        tier: 2,
+        isSubDept: true,
+        reportsTo: "Antigravity 總管（依 CRO 裁決）",
+        brainBadge: "🤖 0-額度自動（大換倉 ⚡）",
+        brainKeys: ["zero"],
+        accentVar: "--c1",
+        whatSummary: "操盤「百萬實盤模擬室 (NT$1,000,000)」，100% 依 CRO 核准之標的/停損/目標價執行純模擬買賣，透明追蹤「預期 vs 實際」歸因與對比 0050 超額報酬 Alpha。",
+        howSummary: "日常 0 AI 額度全自動！Contabo VPS 驅動 GitHub Actions：盤前/盤後跑 daily_settle.py 計入真實稅費與匯率結算；盤中每 20m 跑 intraday_advisor.py 撮合條件單並推播 div2_tw/us。",
+        whatDetails: [
+          "管理初始本金 NT$1,000,000（建倉起算 2026-11-26）跨台股＋美股投資組合，嚴守純模擬、真實市價與真實摩擦成本記帳。",
+          "精確計入台股買賣手續費 0.1425%、賣出證交稅 0.3%（ETF 0.1%）與美股估算交易成本 0.1%，並即時換算 USD/TWD 匯率。",
+          "即時計算並比較基準大盤「台灣 50 (0050)」同期累積報酬，量化投資組合真實超額報酬 Alpha。"
+        ],
+        howSteps: [
+          "盤前／盤後（08:15、13:50、21:00、05:30 TWT）由 `daily_nav_settlement.yml` 執行 `daily_settle.py` 更新淨值與條件單。",
+          "台股 09:00~13:20、美股 22:40~05:00 每 20 分鐘跑 `intraday_sniper_radar.yml` 執行 `intraday_advisor.py`，偵測觸發停損、停利或低接條件單立即成交並更新 `intraday_pulse.json`。",
+          "透過 `notify_discord.py` 以 `paper_trader` / `intraday_sniper` 化身推播 `div2_tw` / `div2_us`，僅在大換倉時短暫召喚 ⚡ FLASH 模型調整掛單。"
+        ],
+        tools: ["daily_settle.py", "intraday_advisor.py", "portfolio.json", "intraday_pulse.json", "Discord div2_tw / div2_us"],
+        redlines: ["0 真實金錢風險：嚴禁任何真實券商下單", "嚴守 CRO 設定之現金保留底線與機械化停損紀律", "帳務精確至新台幣「元」"],
+        outputs: ["每日結構化結算日報 daily-reports/", "Alpha 戰情網實時淨值看板", "盤中 20m 狙擊戰報推播"]
+      },
+      {
+        id: "news_social_radar",
+        name: "新聞輿情特派員",
+        englishRole: "跨部門情報台 · 全球財經新聞＆社群風向雷達",
+        emoji: "📰",
+        division: "stock",
+        divisionLabel: "跨部情報台（歸屬二部）",
+        tier: 2,
+        isSubDept: true,
+        reportsTo: "Antigravity 總管（服務一部/二部/三部/Boss）",
+        brainBadge: "⚡ FLASH + 🤖 0-額度自動",
+        brainKeys: ["flash", "zero"],
+        accentVar: "--c6",
+        whatSummary: "追蹤台美股財經、國際戰爭關稅、AI 新工具商機（回餵金流一部）、台灣時事與加密原物料，以及 PTT 股版、Reddit、HN、X/Threads 社群情緒反指標。",
+        howSummary: "fetch_news_social.py 0-額度抓取寫入 news_feed.json 供二/三部風暴偵測器比對；send_intel_digest.py 濾除個股雜訊後推播 Discord intel，並同步播報於戰情網與 3D RPG 電視台。",
+        whatDetails: [
+          "雙重任務 1【跨部門彈藥庫】：餵養股市二部（散戶情緒反指標／黑天鵝新聞）、加密三部（cryptoIntel 事件新聞）與金流一部（HN/X 爆紅新工具痛點商機）。",
+          "雙重任務 2【大 Boss 3 分鐘專屬情報】：過濾農場廢文，產出四大純淨高訊號領域（台灣時事、國際戰爭地緣、AI 前沿工具、加密＆重大總經，嚴格不含個股）。",
+          "監測 PTT Stock 股版偏多/恐慌比例與 Reddit (`r/wallstreetbets`, `r/stocks`) 24h 熱度暴衝標的。"
+        ],
+        howSteps: [
+          "每日隨結算排程由 `fetch_news_social.py` 0-額度自動化抓取新聞與 PTT/Reddit/HN 社群數據，結構化存入 `news_feed.json`。",
+          "`send_intel_digest.py` 透過正則嚴格濾除個股推薦雜訊，僅將純淨總經與時事精華以 `intel_director` 化身推播至 Discord `intel` 頻道。",
+          "二部/三部風暴偵測器與週三/日 AI 重審皆強制讀取 `news_feed.json` 交叉驗證，並在 3D RPG 總部新聞電視台即時聯播。"
+        ],
+        tools: ["fetch_news_social.py", "send_intel_digest.py", "news_feed.json", "Discord intel / news_radar 化身"],
+        redlines: ["100% 真實來源連結與時間，嚴禁捏造假新聞", "Discord intel 頻道嚴格禁止夾帶任何單一個股訊息", "嚴守 $0 免費公開數據"],
+        outputs: ["news_feed.json（全集團共用情報源）", "Discord intel 全球情報總監早晚報", "3D RPG 辦公室新聞電視台跑馬燈"]
+      },
+      {
+        id: "crypto_macro_onchain",
+        name: "鏈上流動性獵手",
+        englishRole: "加密三部 · 穩定幣活水、BTC.D 與恐慌週期",
+        emoji: "🌊",
+        division: "crypto",
+        divisionLabel: "第三事業部：加密貨幣",
+        tier: 2,
+        reportsTo: "Antigravity 總管",
+        brainBadge: "⚡ FLASH 輕快",
+        brainKeys: ["flash"],
+        accentVar: "--c5",
+        whatSummary: "監控全網穩定幣 (USDT/USDC) 7d/30d 市值流向、Fear & Greed 恐慌貪婪極值、總市值與 BTC.D / ETH.D 輪動，定調加密總倉位與 PAXG 鏈上黃金避險比例。",
+        howSummary: "先由 fetch_crypto_market.py 透過 $0 免費公開 API (DeFiLlama/CoinGecko/Alternative.me) 抓完數據，再以 FLASH 判讀流動性寬鬆或失血週期。",
+        whatDetails: [
+          "追蹤鏈上真正「活水」：DeFiLlama 全網穩定幣 7 日與 30 日淨鑄造／贖回變化，判斷資金是進場抄底還是持續失血撤離。",
+          "監測 Alternative.me Fear & Greed 指數極端值（≤10 極度恐慌投降區 vs ≥80 狂熱鎖利區）與加密現貨 ETF 連日淨流向。",
+          "依據 BTC.D（比特幣市佔率）變化決定「抱緊 BTC/PAXG 防禦」或「輪動主流強勢幣」，給出明確總風險曝險上限。"
+        ],
+        howSteps: [
+          "執行或讀取 `fetch_crypto_market.py` 每 20 分鐘更新的 `crypto_market.json`（$0 免費公開端點，0 AI 額度抓數）。",
+          "以 FLASH 模型綜合穩定幣 7d/30d 流速與 F&G 溫度計，產出《加密總經流動性定調》與避險資產（如 PAXG、現金）建議比例。",
+          "將總倉位與避險方針交給加密 CRO 進行最後風控裁決。"
+        ],
+        tools: ["fetch_crypto_market.py", "DeFiLlama Stablecoins API", "CoinGecko Global API", "Alternative.me F&G"],
+        redlines: ["100% 使用 $0 免費公開數據源", "穩定幣 30d 大幅失血時禁止建議高水位滿倉進攻"],
+        outputs: ["加密總倉位建議水位", "PAXG 鏈上黃金防禦配置建議", "市場恐慌／流動性週期報告"]
+      },
+      {
+        id: "crypto_derivatives_sniper",
+        name: "合約籌碼狙擊手",
+        englishRole: "加密三部 · OKX 資費、OI 與均線波段突破",
+        emoji: "⚡",
+        division: "crypto",
+        divisionLabel: "第三事業部：加密貨幣",
+        tier: 2,
+        reportsTo: "Antigravity 總管",
+        brainBadge: "⚡ FLASH 輕快",
+        brainKeys: ["flash"],
+        accentVar: "--c5",
+        whatSummary: "追蹤永續合約資金費率（負費率軋空／正費率過熱）、OI 未平倉量變化、13 檔主流幣 RS/BTC 強弱與 20/50/200MA 結構，定位右側突破買點。",
+        howSummary: "讀取 Binance Vision 210 日 K 線與 OKX 公開合約數據，透過 FLASH 掃描均線與量比結構，輸出具體右側突破掛單區間與量能確認條件。",
+        whatDetails: [
+          "利用 OKX 永續合約公開資金費率 (Funding APR) 與未平倉量 (OI) 抓出「空頭過度擁擠負費率軋空」與「多頭過熱（APR ≥ +45%）」警示。",
+          "即時掃描 13 檔核心加密資產（BTC/ETH/SOL/BNB/LINK/NEAR/AVAX 等）相對 BTC 強弱 (RS/BTC)、RSI14 與 20 日均量比。",
+          "專職設計「反 FOMO 右側突破單」：必須站上 20MA/50MA、放量且 20MA 正乖離受控才建議掛單買進。"
+        ],
+        howSteps: [
+          "讀取 `crypto_market.json` 內建算好的 210 日歷史均線、RSI14、20d 量比與 OKX 資費數據（0 AI 額度計算）。",
+          "以 FLASH 模型篩選出結構最強勢且費率健康的標的，計算具體右側突破觸發價 (Trigger Price) 與結構支撐。",
+          "提交候選突破單給加密毒舌風控官 CRO 審定防插針停損與盈虧比。"
+        ],
+        tools: ["Binance Vision 210d K線", "OKX Public Funding/OI API", "crypto_market.json"],
+        redlines: ["只將合約資費/OI 當作籌碼情緒雷達，模擬倉絕不實際開合約槓桿", "禁止在乖離 20MA >15% 時追高突破"],
+        outputs: ["13 檔幣種結構強弱與資費雷達", "右側突破條件單價格與量能標準"]
+      },
+      {
+        id: "crypto_risk_officer",
+        name: "加密毒舌風控官 CRO",
+        englishRole: "加密三部 · 零槓桿鐵律、防插針寬停損與現金紅線",
+        emoji: "🛡️",
+        division: "crypto",
+        divisionLabel: "第三事業部：加密貨幣",
+        tier: 2,
+        reportsTo: "Antigravity 總管",
+        brainBadge: "🧠 PRO 頂配",
+        brainKeys: ["pro"],
+        accentVar: "--c5",
+        whatSummary: "死守五大加密鐵律：(1) 純現貨零槓桿 (2) ≥20% 防爆現金 (3) 極端恐慌防插針寬停損與 R/R ≥ 2.2~2.5 (4) 防山寨高相關性毒藥 (5) 禁追正乖離 >15%。",
+        howSummary: "保留頂配 PRO 推理額度；VPS 每 2h（偶數小時 :35）跑 check_crypto_storm_trigger.py 監測 7 大類加密異動（24h/72h 冷卻），達標即經 vps_crypto_reaudit.sh 喚醒 agy CLI 重審並推播 div3。",
+        whatDetails: [
+          "加密五大防爆天條：絕不開槓桿合約、極端環境死守 20%~60%+ 高現金防爆、不對單一幣種跌破後無腦攤平。",
+          "深諳幣圈「上下掃針 (Wick Hunt)」特性：在 F&G ≤ 10 極度恐慌時適度放寬防插針停損並校準突破位，避免被假跌破洗在地板。",
+          "嚴防「山寨高相關性毒藥」：不同時堆疊 5 檔高度同跌的 L1/Meme 小幣，優先用 BTC + PAXG + 極精選強勢幣控管淨值回撤。"
+        ],
+        howSteps: [
+          "Contabo VPS 每逢偶數小時 :35 執行 `vps_crypto_reaudit.sh auto-check`，呼叫 0-額度 `check_crypto_storm_trigger.py` 檢驗 7 大類條件（急殺/穩定幣失血/F&G極值/資費擠壓/部位觸警/加密黑天鵝新聞/健康右側突破）。",
+          "僅當突破 24h 全域冷卻＆72h 同類冷卻門檻時才喚醒 `agy` CLI 呼叫 PRO 腦進行深度重審。",
+          "寫入 `daily-reports/crypto-ai-reaudit-YYYY-MM-DD.md`、修正 `crypto_portfolio.json` 條件單與停損、更新 RPG 總部 `state.json` 並推播 Discord `div3`。"
+        ],
+        tools: ["vps_crypto_reaudit.sh", "check_crypto_storm_trigger.py", "crypto_portfolio.json", "Discord div3 (cro_guard)"],
+        redlines: ["100% 純現貨零槓桿", "現金水位不得低於 20% 紅線", "不滿足 R/R ≥ 2.2 與寬停損防插針檢核一律退件"],
+        outputs: ["crypto-ai-reaudit-YYYY-MM-DD.md", "crypto_portfolio.json 風控與條件單更新", "Discord div3 深度重審戰報"]
+      },
+      {
+        id: "crypto_paper_trader",
+        name: "加密百萬操盤手",
+        englishRole: "三部子部門 · 百萬加密模擬操盤室 (NT$1M · 24/7)",
+        emoji: "🪙",
+        division: "crypto",
+        divisionLabel: "三部子部門：百萬加密室",
+        tier: 2,
+        isSubDept: true,
+        reportsTo: "Antigravity 總管（依加密 CRO 裁決）",
+        brainBadge: "🤖 0-額度自動",
+        brainKeys: ["zero"],
+        accentVar: "--c5",
+        whatSummary: "24/7 全年無休操盤「百萬加密模擬室 (NT$1,000,000)」，自動市價結算、停損（含 4h 同幣冷卻防插針連環掃損）／停利／條件單成交，對比 BTC Buy & Hold Alpha。",
+        howSummary: "0 AI 額度全自動！Contabo VPS 每日每 20 分鐘 (:00 / :20 / :40 TWT) 觸發 crypto_auto_settle.yml 執行 crypto_daily_settle.py，觸價即時推播 Discord div3＋每日 08:00/20:00 戰報。",
+        whatDetails: [
+          "24/7 掌管 NT$1,000,000 加密模擬現貨帳本（含 PAXG、BTC、強勢現貨與條件待命買單），即時以 Yahoo Finance USD/TWD 匯率折算台幣淨值。",
+          "嚴格計入 0.1% 現貨標準手續費，並實作「4 小時同幣冷卻鎖」防止劇烈插針期間反覆停損又立刻買回造成雙巴磨損。",
+          "實時計算對比「BTC 買進持有 (Buy & Hold)」的超額報酬 Alpha，檢驗風控現金與輪動策略的實戰防禦價值。"
+        ],
+        howSteps: [
+          "Contabo VPS 每 20 分鐘 (:00 / :20 / :40 TWT) 準點觸發 GitHub Actions `crypto_auto_settle.yml`。",
+          "Workflow 先執行 `fetch_crypto_market.py` 更新現價，再執行 `crypto_daily_settle.py` 自動撮合條件單、檢查停損停利並產出 `daily-reports/YYYY-MM-DD.md`。",
+          "有任何成交／停損異動即時呼叫 `send_discord_alert.py` 推播 Discord `div3`，例行戰報則於每日 08:00 與 20:00 TWT 發出，同時同步至加密戰情網與 RPG 總部。"
+        ],
+        tools: ["crypto_daily_settle.py", "crypto_auto_settle.yml", "send_discord_alert.py", "crypto_portfolio.json"],
+        redlines: ["0 真實資金下單與 0 AI 額度消耗", "強制執行 4h 同幣冷卻與純現貨 0.1% 摩擦成本", "嚴守 20%+ 防爆現金門檻"],
+        outputs: ["加密戰情網 (crypto-alpha-warroom)", "每日加密結算報告", "Discord div3 即時觸價與早晚報"]
+      }
+    ];
+
+    const INFRA_BLOCKS = [
+      {
+        id: "infra_vps",
+        emoji: "🖥️",
+        title: "Contabo VPS 準點排程引擎",
+        tag: "0-額度 · 每 5m Tick",
+        accent: "--c2",
+        what: "根治 GitHub Actions 免費版 on: schedule 延遲 2.5~6 小時與盤中丟包問題，強制以台灣時區 (Asia/Taipei) 準點派發全集團工作流。",
+        how: "Crontab `*/5 * * * *` 執行 `alpha_cron.sh tick`，依星期與精確時刻呼叫 GitHub `workflow_dispatch` API 驅動二部、三部與 RPG 總部同步，並於時間點背景喚醒 `agy` CLI。"
+      },
+      {
+        id: "infra_storm",
+        emoji: "🚨",
+        title: "雙軌 7 大類 0-額度風暴偵測器",
+        tag: "24h 全域 / 72h 同類冷卻",
+        accent: "--c4",
+        what: "在「不花任何 1 點 AI 額度」的前提下，全天候巡檢股市與幣圈極端風險及健康突破機會，避免平盤震盪白燒額度。",
+        how: "二部每小時 :15（含週末）跑 `check_storm_trigger.py`、三部偶數小時 :35 跑 `check_crypto_storm_trigger.py`；僅在真正達標且冷卻解鎖時，才喚醒 PRO CRO 執行 AI 深度重審。"
+      },
+      {
+        id: "infra_discord",
+        emoji: "📣",
+        title: "Discord 6 頻道統一化身路由器",
+        tag: "notify_discord.py · 專屬頭像",
+        accent: "--c1",
+        what: "將全集團各部門戰報依受眾與緊急程度精準分流，並賦予每則通知對應的 RPG 角色名稱、色彩與託管頭像，不重複造輪子。",
+        how: "透過 `alpha-stock-warroom/scripts/notify_discord.py` 將 HTML/Markdown 自動轉 Rich Embed，分流送往 `div1`（金流）、`div2`（CRO總戰情）、`div2_tw`/`div2_us`（台美盤）、`div3`（加密）、`intel`（純淨情報總監）。"
+      },
+      {
+        id: "infra_cloud",
+        emoji: "☁️",
+        title: "雙雲端記憶庫 & 待命特勤創作組",
+        tag: "GitHub Pages + Drive + 創作產線",
+        accent: "--c3",
+        what: "確保任何新對話視窗 8 秒無縫接手集團狀態；並於需要品牌包裝、短片或自動發文時，按需啟動全自動創作流水線。",
+        how: "3 大 GitHub Pages 公開戰情網即時呈現結構化 JSON 成果 ＋ Google Drive (`1nt2wn1MXwd_ThRvHjOmi9lS9mOKfT844`) 永久備份；按需調用 `creative-automation-orchestrator` 串聯互動網頁、影片剪輯、LoRA/TTS 與多平台 Dry-Run 自動發文。"
+      }
+    ];
+
+    const WORKFLOW_PIPELINES = [
+      {
+        id: "flow-div1",
+        title: "💰 金流一部：痛點發掘 ➔ 平台套利開發 ➔ 毒舌審計 ➔ 0-額度收銀台閉環",
+        subtitle: "核心鐵律：全流程必答「如果用戶也有強大 AI，為何買你的產品？」並命中最少 1 項不可替代護城河。",
+        accent: "--c4",
+        steps: [
+          { roleId: "news_social_radar", label: "1. 跨部雷達回餵商機", badge: "⚡+🤖", action: "從 HN / Reddit / X 捕捉開發者痛點與新工具缺口" },
+          { roleId: "pain_hunter", label: "2. 痛點獵人選題", badge: "⚡ FLASH", action: "鎖定具體付費族群＋免費流量入口，先殺死薄殼點子" },
+          { roleId: "indie_hacker_builder", label: "3. 套利駭客開發＋架構師定價", badge: "🧠/⚡", action: "1~3 天寄生 Apify / Gumroad / n8n 建成 Zero-PII 產品與導流矩陣" },
+          { roleId: "ruthless_critic", label: "4. PRO 毒舌審計官終審", badge: "🧠 PRO", action: "執行五大死亡拷問；退件開立 Survival Patch 救亡補丁" },
+          { roleId: null, label: "5. 0-額度收銀台雷達", badge: "🤖 每 2h", action: "fetch_div1_traffic.py 監控 Apify/GitHub/Gumroad/n8n 異動 ➔ Discord div1" }
+        ]
+      },
+      {
+        id: "flow-div2",
+        title: "📈 股市二部：0-額度行情 ➔ 三前鋒投研 ➔ PRO 風控裁決 ➔ 百萬模擬自動操盤",
+        subtitle: "核心鐵律：AI 絕不花額度抓報價與算均線；無停損失效點與 R/R < 2.5 一律退件；模擬倉死守 ≥12% 現金。",
+        accent: "--c1",
+        steps: [
+          { roleId: "news_social_radar", label: "1. 數據＋輿情前置", badge: "🤖 0-額度", action: "Python 抓 25 檔報價與 20/50/200MA ＋ fetch_news_social.py 產出 news_feed.json" },
+          { roleId: "macro_etf_strategist", label: "2. 總經定調水位", badge: "⚡ FLASH", action: "判讀 Fed/美債殖利率/台幣匯率，給出 0%~100% 總持股上限" },
+          { roleId: "supply_chain_scout", label: "3. 供應鏈＆籌碼共振", badge: "⚡ FLASH", action: "供應鏈獵手驗營收純度 ＋ 籌碼狙擊手鎖定法人共振買點" },
+          { roleId: "chief_risk_officer", label: "4. PRO CRO 風控簽核", badge: "🧠 PRO", action: "反 FOMO 稽核乖離與利多出盡，核定停損死線、R/R ≥ 2.5 與部位上限" },
+          { roleId: "paper_fund_manager", label: "5. 百萬模擬全自動操盤", badge: "🤖 20m/盤後", action: "daily_settle.py & intraday_advisor.py 自動撮合結算 ➔ 戰情網 ＋ div2_tw/us ＋ 總務長 RPG 打卡" }
+        ]
+      },
+      {
+        id: "flow-div3",
+        title: "🪙 加密三部：免費鏈上抓數 ➔ 流動性/資費研判 ➔ PRO 防爆審計 ➔ 24/7 撮合",
+        subtitle: "核心鐵律：100% 純現貨零槓桿、≥20% 防爆現金、極端恐慌防插針寬停損 ＋ 4h 同幣冷卻。",
+        accent: "--c5",
+        steps: [
+          { roleId: "crypto_macro_onchain", label: "1. $0 免費公開數據抓取", badge: "🤖 0-額度", action: "fetch_crypto_market.py 抓 Binance/OKX/DeFiLlama/CoinGecko/F&G" },
+          { roleId: "crypto_macro_onchain", label: "2. 鏈上活水＆週期判讀", badge: "⚡ FLASH", action: "判讀穩定幣 7d/30d 淨流入出、F&G 極值與 PAXG 避險比重" },
+          { roleId: "crypto_derivatives_sniper", label: "3. 合約籌碼＆均線狙擊", badge: "⚡ FLASH", action: "分析 OKX 資費軋空/過熱、OI 與 13 檔幣種右側突破位" },
+          { roleId: "crypto_risk_officer", label: "4. PRO 加密 CRO 裁決", badge: "🧠 PRO", action: "死守 20%+ 現金與 R/R ≥ 2.2，校準防插針寬停損與突破條件單" },
+          { roleId: "crypto_paper_trader", label: "5. 24/7 每 20m 自動撮合", badge: "🤖 :00/:20/:40", action: "crypto_daily_settle.py 計 0.1% 手續費＋4h 冷卻 ➔ 戰情網 ＋ Discord div3" }
+        ]
+      },
+      {
+        id: "flow-storm",
+        title: "🚨 無人值守：Contabo VPS 0-額度風暴偵測 ➔ 冷卻閘門 ➔ 自動喚醒 PRO 重審閉環",
+        subtitle: "核心價值：平時 24 小時監控消耗 0 AI 額度；僅在市場發生真實劇變或健康突破時，才喚醒高階腦力守護本金。",
+        accent: "--error",
+        steps: [
+          { roleId: null, label: "1. VPS 準點巡檢起動", badge: "🤖 Crontab", action: "alpha_cron.sh tick 於二部每小時 :15 / 三部偶數小時 :35 觸發 auto-check" },
+          { roleId: null, label: "2. 7 大類門檻比對", badge: "🤖 0-額度", action: "check_storm_trigger.py / check_crypto_storm_trigger.py 檢查總經、急殺、破線、新聞與突破" },
+          { roleId: null, label: "3. 雙重防洗版冷卻閘門", badge: "🛡️ 防燒額度", action: "強制檢查 24h 全域冷卻 ＋ 72h 同類事件鎖，通過才放行" },
+          { roleId: "chief_risk_officer", label: "4. 喚醒 agy CLI 深度重審", badge: "🧠 PRO CRO", action: "執行 vps_agy_reaudit.sh / vps_crypto_reaudit.sh 結合輿情與 K 線產出處方箋" },
+          { roleId: "office_steward", label: "5. 寫入報告＋同步推播", badge: "📤 閉環歸檔", action: "更新 ai-reaudit-*.md、watchlist/portfolio JSON、RPG 總部 state.json 並推播 Discord" }
+        ]
+      }
+    ];
+
+    const SCHEDULE_ROWS = [
+      { time: "05:30", freq: "週二～六", div: "📈 股市二部", task: "美股盤後暨全日總結算 (`daily_settle.py` mode=post_us)", quota: "🤖 0-額度", channel: "Discord `div2_us` + `intel`" },
+      { time: "05:35", freq: "週二～六", div: "🏛️ 總部中樞", task: "RPG 辦公室美股盤後打卡同步 (`daily_office_sync.yml` slot=us)", quota: "🤖 0-額度", channel: "3D RPG 總部牆面" },
+      { time: "08:00 / 20:00", freq: "每日", div: "🪙 加密三部", task: "百萬加密模擬倉定時早晚戰報彙整推播 (`send_discord_alert.py`)", quota: "🤖 0-額度", channel: "Discord `div3`" },
+      { time: "08:15", freq: "週一～五", div: "📈 股市二部", task: "台股盤前獨立早報與新聞社群輿情掃描 (`mode=pre_tw`)", quota: "🤖 0-額度", channel: "Discord `div2_tw` + `intel`" },
+      { time: "08:20", freq: "週一～五", div: "🏛️ 總部中樞", task: "RPG 辦公室早報打卡同步 (`slot=am`)", quota: "🤖 0-額度", channel: "3D RPG 總部牆面" },
+      { time: "09:00 ~ 13:20", freq: "週一～五 (每 20m)", div: "📈 股市二部", task: "台股盤中 20m 狙擊雷達、條件單撮合與停損偵測 (`intraday_advisor.py`)", quota: "🤖 0-額度", channel: "Discord `div2_tw` (關鍵/異動)" },
+      { time: "13:50", freq: "週一～五", div: "📈 股市二部", task: "台股盤後獨立淨值結算專報 (`mode=post_tw`)", quota: "🤖 0-額度", channel: "Discord `div2_tw`" },
+      { time: "13:55", freq: "週一～五", div: "🏛️ 總部中樞", task: "RPG 辦公室台股盤後打卡同步 (`slot=tw`)", quota: "🤖 0-額度", channel: "3D RPG 總部牆面" },
+      { time: "20:00 & 20:05", freq: "週三 & 週日", div: "📈 股市二部", task: "20:00 25 檔均線 0-額度重算 ➔ 20:05 喚醒 `agy` CLI 深度 AI 體檢", quota: "🤖 ➔ 🧠 PRO", channel: "Discord `div2`" },
+      { time: "21:00", freq: "週一～五", div: "📈 股市二部", task: "美股盤前獨立戰略專報 (`mode=pre_us`)", quota: "🤖 0-額度", channel: "Discord `div2_us`" },
+      { time: "22:40 ~ 05:00", freq: "週一晚～六晨 (每 20m)", div: "📈 股市二部", task: "美股冬令盤中 20m 盯盤、條件單與停損觸發 (`intraday_advisor.py`)", quota: "🤖 0-額度", channel: "Discord `div2_us`" },
+      { time: "每 20m (:00/:20/:40)", freq: "每日 24/7", div: "🪙 加密三部", task: "加密市場抓價、條件單撮合、4h 冷卻停損與淨值結算 (`crypto_daily_settle.py`)", quota: "🤖 0-額度", channel: "Discord `div3` (觸價即時)" },
+      { time: "盤中每小時 :15 / 週末 10:15, 20:15", freq: "定時巡檢", div: "📈 股市二部", task: "7 大類股市風暴／突破偵測 (`check_storm_trigger.py` 24h/72h 冷卻)", quota: "🤖 ➔ 達標才 🧠 PRO", channel: "Discord `div2`" },
+      { time: "偶數小時 :35", freq: "每日 24/7", div: "🪙 加密三部", task: "7 大類加密風暴／突破偵測 (`check_crypto_storm_trigger.py` 24h/72h 冷卻)", quota: "🤖 ➔ 達標才 🧠 PRO", channel: "Discord `div3`" },
+      { time: "每 2 小時 (:18)", freq: "每日 24/7", div: "💰 金流一部", task: "Apify 5 Actors / GitHub 6 Repos / Gumroad / n8n 流量異動監控 (`fetch_div1_traffic.py`)", quota: "🤖 0-額度", channel: "Discord `div1` (有增量即報)" }
+    ];
+
+    const DISCORD_CHANNELS = [
+      { key: "div1", name: "💰 金流一部・收銀台雷達", secret: "DISCORD_WEBHOOK_DIV1", owner: "變現架構師 / 收銀台腳本", content: "Apify 新客跑批、GitHub Stars/Clones、Gumroad 銷售健康度、n8n 審核通過通知" },
+      { key: "div2", name: "🏛️ Alpha 二部・總戰情室", secret: "DISCORD_WEBHOOK_DIV2", owner: "PRO 毒舌風控官 CRO", content: "週三/週日 25 檔深度 AI 體檢結論、7 大類風暴觸發緊急重審處方箋" },
+      { key: "div2_tw", name: "🇹🇼 Alpha 二部・台股戰情官", secret: "DISCORD_WEBHOOK_DIV2_TW", owner: "百萬模擬操盤手 / 狙擊雷達", content: "08:15 盤前早報、09:00~13:20 盤中 20m 關鍵訊號、13:50 台股盤後結算" },
+      { key: "div2_us", name: "🇺🇸 Alpha 二部・美股戰情官", secret: "DISCORD_WEBHOOK_DIV2_US", owner: "百萬模擬操盤手 / 狙擊雷達", content: "21:00 美股盤前戰略、22:40~05:00 盤中 20m 盯盤、05:30 美股盤後總結算" },
+      { key: "div3", name: "🪙 三部・加密貨幣戰情官", secret: "DISCORD_WEBHOOK_DIV3", owner: "加密百萬操盤手 / 加密 CRO", content: "24/7 觸價成交/停損即時通知、每日 08:00/20:00 戰報、加密風暴 PRO 重審" },
+      { key: "intel", name: "🌍 全球情報總監", secret: "DISCORD_WEBHOOK_INTEL", owner: "新聞輿情特派員 (send_intel_digest.py)", content: "嚴格濾除個股！僅發台灣時事、國際戰爭地緣、AI 新工具與加密/重大總經" }
+    ];
+
+    const LIVE_STATUS_LABELS = {
+      boss: { label: "👑 視察", color: "var(--c1)" },
+      working: { label: "💻 上工", color: "var(--c3)" },
+      meeting: { label: "🗣️ 開會", color: "var(--c2)" },
+      idle: { label: "☕ 待命", color: "var(--warning)" },
+      depleted: { label: "💤 休息", color: "var(--error)" }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const IS_EMBED = params.get("embed") === "1";
+    const IS_EXPORT = params.get("export") === "1";
+
+    if (IS_EMBED) document.body.classList.add("is-embed");
+    if (IS_EXPORT) document.body.classList.add("is-export");
+
+    const state = {
+      activeTab: "org",
+      dept: "all",
+      brain: "all",
+      search: "",
+      viewMode: "full",
+      theme: "dark",
+      liveStatusMap: {}
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getRoleById(id) {
+      return ROLES.find((r) => r.id === id) || null;
+    }
+
+    function badgeStyle(accentVar) {
+      return `background: color-mix(in srgb, var(${accentVar}) 14%, transparent); border-color: color-mix(in srgb, var(${accentVar}) 45%, transparent); color: var(--fg);`;
+    }
+
+    function matchesFilters(role) {
+      if (IS_EXPORT) return true;
+      if (state.dept !== "all" && role.division !== state.dept) return false;
+      if (state.brain !== "all" && !role.brainKeys.includes(state.brain)) return false;
+      const q = state.search.trim().toLowerCase();
+      if (q) {
+        const hay = [
+          role.id, role.name, role.englishRole, role.divisionLabel,
+          role.whatSummary, role.howSummary,
+          ...(role.whatDetails || []), ...(role.howSteps || []), ...(role.tools || [])
+        ].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function renderRoleCard(role) {
+      const compact = !IS_EXPORT && state.viewMode === "compact";
+      const subClass = role.isSubDept ? "is-subdept" : "";
+      const subBorder = role.isSubDept ? `border-left-color: var(${role.accentVar});` : "";
+      const liveCode = state.liveStatusMap[role.id];
+      const liveMeta = liveCode && LIVE_STATUS_LABELS[liveCode] ? LIVE_STATUS_LABELS[liveCode] : null;
+      const livePill = liveMeta && !IS_EXPORT
+        ? `<span class="badge-chip" style="border-color:${liveMeta.color}; background:color-mix(in srgb, ${liveMeta.color} 15%, transparent);">${escapeHtml(liveMeta.label)}</span>`
+        : "";
+      const showSubBadge = role.isSubDept
+        ? `<span class="badge-chip" style="${badgeStyle("--c6")}">↳ 子部門／跨部</span>`
+        : "";
+
+      const bodyHtml = compact
+        ? `<p class="wh-text">${escapeHtml(role.whatSummary)}</p>`
+        : `
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div class="wh-box">
+              <div class="wh-label"><span style="color: var(${role.accentVar});">📌</span> 處理什麼</div>
+              <p class="wh-text">${escapeHtml(role.whatSummary)}</p>
+            </div>
+            <div class="wh-box">
+              <div class="wh-label"><span style="color: var(--success);">⚙️</span> 怎麼處理</div>
+              <p class="wh-text">${escapeHtml(role.howSummary)}</p>
+            </div>
+          </div>
+        `;
+
+      return `
+        <article
+          role="button"
+          tabindex="0"
+          data-role-id="${escapeHtml(role.id)}"
+          class="role-card ${subClass}"
+          style="${subBorder}"
+        >
+          <div class="role-head">
+            <div class="role-icon" style="background: color-mix(in srgb, var(${role.accentVar}) 16%, transparent); border-color: color-mix(in srgb, var(${role.accentVar}) 48%, transparent);">
+              ${escapeHtml(role.emoji)}
+            </div>
+            <div class="role-title-wrap">
+              <div class="role-name-line">
+                <h3 class="role-name">${escapeHtml(role.name)}</h3>
+                <code>${escapeHtml(role.id)}</code>
+              </div>
+              <p class="role-eng">${escapeHtml(role.englishRole)}</p>
+            </div>
+          </div>
+
+          <div class="role-meta-row">
+            <span class="badge-chip" style="${badgeStyle(role.accentVar)}">${escapeHtml(role.brainBadge)}</span>
+            <span class="badge-chip" style="color: var(--muted);">直屬：${escapeHtml(role.reportsTo)}</span>
+            ${showSubBadge}
+            ${livePill}
+          </div>
+
+          ${bodyHtml}
+
+          <div class="role-foot">
+            <span class="role-tools-preview">🛠️ ${escapeHtml(role.tools.slice(0, 2).join(" · "))}</span>
+            <span class="sop-link no-export">完整 SOP ↗</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderTier3Infra() {
+      return `
+        <div>
+          <div class="v-stem" style="padding-bottom:6px;">
+            <div style="font-size:12px; color:var(--muted);">▲ 24/7 底層支撐引擎</div>
+            <div class="v-line" style="height:14px;"></div>
+          </div>
+          <section class="infra-panel">
+            <div class="div-title-row" style="padding-bottom:8px; border-bottom:1px solid var(--card-border);">
+              <h2 style="margin:0; font-size:15px; font-weight:900;">🤖 TIER 3｜0-額度自動化神經中樞 ＆ 集團共用基建</h2>
+              <span class="badge-chip" style="${badgeStyle("--c3")}">0 AI 額度 · $0 零付費運行</span>
+            </div>
+            <div class="infra-grid">
+              ${INFRA_BLOCKS.map((b) => `
+                <div class="infra-card">
+                  <h3>${escapeHtml(b.emoji)} ${escapeHtml(b.title)}</h3>
+                  <div><span class="badge-chip" style="${badgeStyle(b.accent)}">${escapeHtml(b.tag)}</span></div>
+                  <p><strong>處理：</strong>${escapeHtml(b.what)}</p>
+                  <p><strong>機制：</strong>${escapeHtml(b.how)}</p>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderOrgChart() {
+      const container = document.getElementById("orgChartContainer");
+      const filteredRoles = ROLES.filter(matchesFilters);
+
+      if (filteredRoles.length === 0) {
+        container.innerHTML = `
+          <div class="infra-panel" style="text-align:center; padding:32px;">
+            <div style="font-size:24px;">🔎</div>
+            <div style="font-size:15px; font-weight:800;">沒有符合篩選條件的角色</div>
+            <p style="margin:0; font-size:12px; color:var(--muted);">請嘗試清除搜尋關鍵字或切換部門／腦力篩選。</p>
+          </div>
+        `;
+        return;
+      }
+
+      const isTreeMode = IS_EXPORT || (state.dept === "all" && state.brain === "all" && !state.search.trim());
+
+      if (!isTreeMode) {
+        const groups = [
+          { key: "hq", title: "🏛️ 總部指揮中樞 (HQ)" },
+          { key: "cashflow", title: "💰 第一事業部｜生存金流點子戰隊" },
+          { key: "stock", title: "📈 第二事業部｜Alpha 股市投資戰情部（含子部門＆情報台）" },
+          { key: "crypto", title: "🪙 第三事業部｜加密貨幣戰情部（含子部門）" }
+        ];
+        const html = groups.map((g) => {
+          const list = filteredRoles.filter((r) => r.division === g.key);
+          if (!list.length) return "";
+          return `
+            <div class="infra-panel">
+              <div class="div-title-row" style="padding-bottom:8px; border-bottom:1px solid var(--card-border);">
+                <h2 style="margin:0; font-size:15px; font-weight:900;">${escapeHtml(g.title)}</h2>
+                <span class="badge-chip">${list.length} 位</span>
+              </div>
+              <div class="filtered-grid">${list.map((r) => renderRoleCard(r)).join("")}</div>
+            </div>
+          `;
+        }).join("");
+        container.innerHTML = html + renderTier3Infra();
+        bindRoleCardClicks();
+        return;
+      }
+
+      const boss = getRoleById("boss");
+      const commander = getRoleById("commander");
+      const steward = getRoleById("office_steward");
+
+      const div1 = ROLES.filter((r) => r.division === "cashflow");
+      const div2Core = ROLES.filter((r) => r.division === "stock" && !r.isSubDept);
+      const div2Sub = ROLES.filter((r) => r.division === "stock" && r.isSubDept);
+      const div3Core = ROLES.filter((r) => r.division === "crypto" && !r.isSubDept);
+      const div3Sub = ROLES.filter((r) => r.division === "crypto" && r.isSubDept);
+
+      container.innerHTML = `
+        <div>
+          <!-- TIER 0 -->
+          <div class="tier-label-wrap">
+            <span class="badge-chip" style="${badgeStyle("--c1")}">TIER 0 · 最高決策與資金紅線核准層</span>
+          </div>
+          <div class="boss-wrap">${renderRoleCard(boss)}</div>
+
+          <div class="v-stem">
+            <div class="v-line"></div>
+            <div class="v-arrow">▼</div>
+          </div>
+
+          <!-- TIER 1 -->
+          <div class="tier-label-wrap">
+            <span class="badge-chip" style="${badgeStyle("--c2")}">TIER 1 · 集團總指揮中樞與總務幕僚</span>
+          </div>
+          <div class="tier1-grid">
+            <div class="tier1-spacer"></div>
+            <div>${renderRoleCard(commander)}</div>
+            <div class="tier1-staff-wrap">
+              <div class="staff-bridge" aria-hidden="true">
+                <div class="staff-dash"></div>
+                <span class="staff-tag">幕僚</span>
+                <div class="staff-dash"></div>
+              </div>
+              <div style="flex:1; min-width:0;">${renderRoleCard(steward)}</div>
+            </div>
+          </div>
+
+          <!-- 3-Way Branch Connector -->
+          <div class="branch-svg-wrap" aria-hidden="true">
+            <svg viewBox="0 0 900 42">
+              <line x1="450" y1="0" x2="450" y2="20" stroke="var(--border)" stroke-width="2" />
+              <line x1="150" y1="20" x2="750" y2="20" stroke="var(--border)" stroke-width="2" />
+              <line x1="150" y1="20" x2="150" y2="40" stroke="var(--border)" stroke-width="2" />
+              <line x1="450" y1="20" x2="450" y2="40" stroke="var(--border)" stroke-width="2" />
+              <line x1="750" y1="20" x2="750" y2="40" stroke="var(--border)" stroke-width="2" />
+              <polygon points="145,34 155,34 150,42" fill="var(--border)" />
+              <polygon points="445,34 455,34 450,42" fill="var(--border)" />
+              <polygon points="745,34 755,34 750,42" fill="var(--border)" />
+            </svg>
+          </div>
+
+          <!-- TIER 2 -->
+          <div class="div-columns">
+            <div class="div-panel">
+              <div class="div-head">
+                <div class="div-title-row">
+                  <h2>💰 第一事業部｜生存金流點子戰隊</h2>
+                  <span class="badge-chip" style="${badgeStyle("--c4")}">4 人</span>
+                </div>
+                <div class="div-rule">
+                  🛡️ <strong>部門鐵律：</strong>強大 AI 替代拷問 × 四大不可替代護城河（Live State / 0維護SLA / 驗證成品 / 即插即用）
+                </div>
+              </div>
+              ${div1.map((r) => renderRoleCard(r)).join("")}
+              <div class="infra-card" style="border-style:dashed;">
+                <div class="div-title-row">
+                  <span style="font-size:12px; font-weight:800;">🤖 0-額度收銀台雷達</span>
+                  <span class="badge-chip" style="${badgeStyle("--c3")}">每 2h 自動</span>
+                </div>
+                <p><code>fetch_div1_traffic.py</code> 自動監測 Apify 5 Actors、GitHub 6 Repos、Gumroad 銷售與 n8n 審核，有增量即推 Discord <code>div1</code>。</p>
+              </div>
+            </div>
+
+            <div class="div-panel">
+              <div class="div-head">
+                <div class="div-title-row">
+                  <h2>📈 第二事業部｜Alpha 股市投資戰情部</h2>
+                  <span class="badge-chip" style="${badgeStyle("--c1")}">6 人</span>
+                </div>
+                <div class="div-rule">
+                  🛡️ <strong>部門鐵律：</strong>前置行情 0-額度抓取 · 反 FOMO 鐵律 · 盈虧比 R/R ≥ 2.5 · ≥12% 現金防線
+                </div>
+              </div>
+              ${div2Core.map((r) => renderRoleCard(r)).join("")}
+              <div class="subdept-block">
+                <div class="subdept-title">↳ 直屬子部門 ＆ 跨部門情報台</div>
+                ${div2Sub.map((r) => renderRoleCard(r)).join("")}
+              </div>
+            </div>
+
+            <div class="div-panel">
+              <div class="div-head">
+                <div class="div-title-row">
+                  <h2>🪙 第三事業部｜加密貨幣戰情部</h2>
+                  <span class="badge-chip" style="${badgeStyle("--c5")}">4 人</span>
+                </div>
+                <div class="div-rule">
+                  🛡️ <strong>部門鐵律：</strong>純現貨零槓桿 · ≥20% 防爆現金 · 極端恐慌防插針寬停損 · $0 免費公開 API
+                </div>
+              </div>
+              ${div3Core.map((r) => renderRoleCard(r)).join("")}
+              <div class="subdept-block">
+                <div class="subdept-title">↳ 直屬子部門 (24/7 全年無休)</div>
+                ${div3Sub.map((r) => renderRoleCard(r)).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        ${renderTier3Infra()}
+      `;
+
+      bindRoleCardClicks();
+    }
+
+    function renderFlowTab() {
+      const container = document.getElementById("tab-flow");
+      const pipelinesHtml = WORKFLOW_PIPELINES.map((flow) => `
+        <div class="flow-panel">
+          <div style="padding-bottom:8px; border-bottom:1px solid var(--card-border);">
+            <h2 style="margin:0; font-size:15px; font-weight:900;">${escapeHtml(flow.title)}</h2>
+            <p style="margin:4px 0 0; font-size:12px; color:var(--muted);">${escapeHtml(flow.subtitle)}</p>
+          </div>
+          <div class="flow-steps">
+            ${flow.steps.map((s, idx) => {
+              const role = s.roleId ? getRoleById(s.roleId) : null;
+              const clickableAttr = role ? `data-role-id="${escapeHtml(role.id)}" role="button" tabindex="0"` : "";
+              const clickableClass = role ? "clickable" : "";
+              return `
+                <div class="flow-step-wrap">
+                  <div ${clickableAttr} class="flow-step-card ${clickableClass}">
+                    <div style="display:flex; flex-direction:column; gap:6px;">
+                      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+                        <span style="font-size:12px; font-weight:800;">${escapeHtml(s.label)}</span>
+                        <span class="badge-chip" style="${badgeStyle(flow.accent)}">${escapeHtml(s.badge)}</span>
+                      </div>
+                      <p style="margin:0; font-size:12px; color:var(--muted); line-height:1.5;">${escapeHtml(s.action)}</p>
+                    </div>
+                    ${role ? `
+                      <div style="padding-top:6px; border-top:1px solid var(--card-border); display:flex; align-items:center; justify-content:space-between; font-size:12px;">
+                        <span style="font-weight:700;">${escapeHtml(role.emoji)} ${escapeHtml(role.name)}</span>
+                        <span style="color:var(--link); font-weight:700;">詳情 ↗</span>
+                      </div>
+                    ` : `
+                      <div style="padding-top:6px; border-top:1px solid var(--card-border); font-size:12px; color:var(--muted);">
+                        ⚙️ 自動化基礎設施節點
+                      </div>
+                    `}
+                  </div>
+                  ${idx < flow.steps.length - 1 ? `<div class="flow-arrow" aria-hidden="true">➔</div>` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      const synergyHtml = `
+        <div class="flow-panel">
+          <h2 style="margin:0; font-size:15px; font-weight:900;">🔀 跨部門協作樞紐與待命創作產線</h2>
+          <div class="modal-two-col">
+            <div class="infra-card">
+              <h3>📰 情報台「一魚三吃」同步分發</h3>
+              <p><code>news_social_radar</code> 產出的 <code>news_feed.json</code> 同時供應三大事業部：<strong>一部</strong>抓取 HN/X B2B 新工具痛點、<strong>二部</strong>交叉比對台美股利空/PTT 散戶恐慌反指標、<strong>三部</strong>偵測加密 ETF 流向與駭客風險，最後由 <code>send_intel_digest.py</code> 過濾個股後推播大 Boss 專屬 <code>intel</code> 頻道。</p>
+            </div>
+            <div class="infra-card">
+              <h3>🎬 按需特勤：全自動創作四合一流水線 (<code>creative-automation-orchestrator</code>)</h3>
+              <p>當金流一部或集團需要品牌包裝與自動化引流時，總管按需啟動四合一子技能：<code>character-lora-realistic-tts</code>（角色視覺＋擬真配音）➔ <code>ai-video-editing-animation</code>（分鏡動畫＋自動剪輯字幕）➔ <code>interactive-web-motion</code>（60fps 互動展示頁）➔ <code>web-auto-publisher</code>（Dry-Run 審核後跨平台防重發）。</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = pipelinesHtml + synergyHtml;
+      bindRoleCardClicks();
+    }
+
+    function renderScheduleTab() {
+      const container = document.getElementById("tab-schedule");
+
+      const tierMatrix = `
+        <div class="flow-panel">
+          <div class="div-title-row" style="padding-bottom:8px; border-bottom:1px solid var(--card-border);">
+            <h2 style="margin:0; font-size:15px; font-weight:900;">🧠 三級腦力配額與防爆額度策略矩陣</h2>
+            <span class="badge-chip" style="${badgeStyle("--warning")}">單批子代理併發上限：2 ~ 3 位</span>
+          </div>
+          <div class="matrix-grid">
+            <div class="infra-card">
+              <div class="div-title-row"><h3>👑 人類最高統帥</h3><span class="badge-chip" style="${badgeStyle("--c1")}">1 位</span></div>
+              <p><strong>大 Boss（你）</strong></p>
+              <p>處理戰略決策、$0 資金紅線核准與實名收款／開發者帳號認證，其餘 95% 執行工作全數下放。</p>
+            </div>
+            <div class="infra-card">
+              <div class="div-title-row"><h3>🧠 PRO 頂配大腦</h3><span class="badge-chip" style="${badgeStyle("--c5")}">5 位核心</span></div>
+              <p><strong>總管、一部審計官、二部 CRO、三部加密 CRO、駭客 (新架構時)</strong></p>
+              <p>將高階推理額度用在刀口上：專打死亡審計、反 FOMO 停損防線、系統性風險抓包與一次寫對核心代碼。</p>
+            </div>
+            <div class="infra-card">
+              <div class="div-title-row"><h3>⚡ FLASH 輕快大腦</h3><span class="badge-chip" style="${badgeStyle("--c2")}">10 位前鋒</span></div>
+              <p><strong>總務長、痛點/變現、總經/供應鏈/籌碼、新聞台、鏈上/合約狙擊</strong></p>
+              <p>負責廣撒網蒐集、初篩結構整理與行政調校；不重工、不盲算均線，以極低成本產出標準化草稿。</p>
+            </div>
+            <div class="infra-card">
+              <div class="div-title-row"><h3>🤖 0-額度自動引擎</h3><span class="badge-chip" style="${badgeStyle("--c3")}">4 大產線</span></div>
+              <p><strong>收銀台雷達、百萬股市盤、新聞爬蟲、百萬加密盤＋雙軌風暴感測</strong></p>
+              <p>純 Python ＋ GitHub Actions ＋ Contabo VPS 24/7 運行；即使 AI 額度歸零，撮合/停損/打卡仍照常運作。</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const scheduleTable = `
+        <div class="flow-panel">
+          <div class="div-title-row" style="padding-bottom:8px; border-bottom:1px solid var(--card-border);">
+            <h2 style="margin:0; font-size:15px; font-weight:900;">🕒 Contabo VPS ＆ GitHub Actions 24/7 準點排程表（台灣時間 UTC+8）</h2>
+            <span class="badge-chip">*/5 * * * * alpha_cron.sh tick</span>
+          </div>
+          <div class="table-wrap">
+            <table class="sched-table">
+              <thead>
+                <tr>
+                  <th>台灣時間 (TWT)</th>
+                  <th>週期</th>
+                  <th>所屬部門</th>
+                  <th>執行工作與腳本</th>
+                  <th>算力消耗</th>
+                  <th>輸出終點</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${SCHEDULE_ROWS.map((row) => `
+                  <tr>
+                    <td style="font-family:var(--font-mono); font-weight:800; white-space:nowrap;">${escapeHtml(row.time)}</td>
+                    <td style="color:var(--muted); white-space:nowrap;">${escapeHtml(row.freq)}</td>
+                    <td style="white-space:nowrap;">${escapeHtml(row.div)}</td>
+                    <td>${escapeHtml(row.task)}</td>
+                    <td style="font-weight:700; white-space:nowrap;">${escapeHtml(row.quota)}</td>
+                    <td style="color:var(--muted); white-space:nowrap;">${escapeHtml(row.channel)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      const discordTable = `
+        <div class="flow-panel">
+          <div class="div-title-row" style="padding-bottom:8px; border-bottom:1px solid var(--card-border);">
+            <h2 style="margin:0; font-size:15px; font-weight:900;">📣 Discord 6 頻道分流 ＆ 集團永久公開資產對照</h2>
+            <span class="badge-chip">scripts/notify_discord.py</span>
+          </div>
+          <div class="discord-grid">
+            ${DISCORD_CHANNELS.map((ch) => `
+              <div class="infra-card">
+                <div class="div-title-row">
+                  <span style="font-size:12px; font-weight:800;">${escapeHtml(ch.name)}</span>
+                  <code>${escapeHtml(ch.key)}</code>
+                </div>
+                <div style="font-size:12px; color:var(--muted);">負責人：${escapeHtml(ch.owner)}</div>
+                <p style="color:var(--fg);">${escapeHtml(ch.content)}</p>
+              </div>
+            `).join("")}
+          </div>
+          <div class="assets-grid">
+            <div class="infra-card">
+              <h3>🏛️ 24/7 LIVE 3D RPG 總部</h3>
+              <p>howardkung.github.io/project-lifeblood-rpg-office/</p>
+            </div>
+            <div class="infra-card">
+              <h3>📈 股市二部戰情網</h3>
+              <p>howardkung.github.io/alpha-stock-warroom/</p>
+            </div>
+            <div class="infra-card">
+              <h3>🪙 加密三部戰情網</h3>
+              <p>howardkung.github.io/crypto-alpha-warroom/</p>
+            </div>
+            <div class="infra-card">
+              <h3>☁️ Google Drive 永久記憶庫</h3>
+              <p>ID: 1nt2wn1MXwd_ThRvHjOmi9lS9mOKfT844</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = tierMatrix + scheduleTable + discordTable;
+    }
+
+    function openRoleModal(roleId) {
+      if (IS_EXPORT) return;
+      const role = getRoleById(roleId);
+      if (!role) return;
+      const modal = document.getElementById("roleModal");
+      const content = document.getElementById("modalContent");
+
+      content.innerHTML = `
+        <div class="modal-head">
+          <div class="role-head" style="flex:1;">
+            <div class="role-icon" style="width:44px; height:44px; font-size:22px; background: color-mix(in srgb, var(${role.accentVar}) 16%, transparent); border-color: color-mix(in srgb, var(${role.accentVar}) 48%, transparent);">
+              ${escapeHtml(role.emoji)}
+            </div>
+            <div class="role-title-wrap">
+              <div class="role-name-line">
+                <h2 id="modalTitle" style="margin:0; font-size:17px; font-weight:900;">${escapeHtml(role.name)}</h2>
+                <code>${escapeHtml(role.id)}</code>
+              </div>
+              <p class="role-eng">${escapeHtml(role.divisionLabel)} · ${escapeHtml(role.englishRole)}</p>
+              <div class="role-meta-row" style="margin-top:6px;">
+                <span class="badge-chip" style="${badgeStyle(role.accentVar)}">${escapeHtml(role.brainBadge)}</span>
+                <span class="badge-chip" style="color:var(--muted);">直屬匯報：${escapeHtml(role.reportsTo)}</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="closeModalBtn" class="nav-btn">✕ 關閉</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-sec">
+            <h3>📌 處理什麼（核心職責清單）</h3>
+            <ul>${role.whatDetails.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+          </div>
+
+          <div class="modal-sec">
+            <h3>⚙️ 怎麼處理（標準作業程序 SOP）</h3>
+            <ol>${role.howSteps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
+          </div>
+
+          <div class="modal-two-col">
+            <div class="modal-sec">
+              <h3>🛠️ 核心工具 / 腳本 / 資料源</h3>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                ${role.tools.map((t) => `<span class="badge-chip">${escapeHtml(t)}</span>`).join("")}
+              </div>
+            </div>
+            <div class="modal-sec">
+              <h3>📤 產出與下游對接</h3>
+              <ul>${role.outputs.map((o) => `<li>${escapeHtml(o)}</li>`).join("")}</ul>
+            </div>
+          </div>
+
+          <div class="modal-sec" style="background: color-mix(in srgb, var(--error) 10%, transparent); border-color: color-mix(in srgb, var(--error) 38%, transparent);">
+            <h3>🛡️ 不可違反紅線與紀律門檻</h3>
+            <ul>${role.redlines.map((rl) => `<li>${escapeHtml(rl)}</li>`).join("")}</ul>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove("hidden");
+      document.getElementById("closeModalBtn").addEventListener("click", closeRoleModal);
+    }
+
+    function closeRoleModal() {
+      document.getElementById("roleModal").classList.add("hidden");
+    }
+
+    function bindRoleCardClicks() {
+      if (IS_EXPORT) return;
+      document.querySelectorAll("[data-role-id]").forEach((el) => {
+        el.addEventListener("click", () => openRoleModal(el.dataset.roleId));
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openRoleModal(el.dataset.roleId);
+          }
+        });
+      });
+    }
+
+    function syncControlsUI() {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
+      });
+      document.getElementById("tab-org").classList.toggle("hidden", state.activeTab !== "org");
+      document.getElementById("tab-flow").classList.toggle("hidden", state.activeTab !== "flow");
+      document.getElementById("tab-schedule").classList.toggle("hidden", state.activeTab !== "schedule");
+
+      document.querySelectorAll(".dept-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.dept === state.dept);
+      });
+      document.querySelectorAll(".brain-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.brain === state.brain);
+      });
+
+      document.getElementById("modeFullBtn").classList.toggle("active", state.viewMode === "full");
+      document.getElementById("modeCompactBtn").classList.toggle("active", state.viewMode === "compact");
+    }
+
+    async function hydrateLiveStatus() {
+      const badge = document.getElementById("liveSyncBadge");
+      if (IS_EXPORT || !window.location.protocol.startsWith("http")) {
+        if (badge) badge.textContent = "● 離線架構檢視";
+        return;
+      }
+      try {
+        const res = await fetch(`./state.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const map = {};
+        (data.agents || []).forEach((a) => {
+          if (a.id && a.status) map[a.id] = a.status;
+        });
+        state.liveStatusMap = map;
+        if (badge) {
+          const pct = data.quota?.remaining;
+          badge.textContent = pct != null ? `● 總部 LIVE 連線 · 額度 ${pct}%` : "● 總部 LIVE 連線中";
+        }
+        renderOrgChart();
+      } catch (_) {
+        if (badge) badge.textContent = "● 靜態架構檢視";
+      }
+    }
+
+    function init() {
+      const themeBtn = document.getElementById("themeToggleBtn");
+      themeBtn.addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", state.theme);
+        themeBtn.textContent = state.theme === "dark" ? "☀️ 淺色模式" : "🌙 深色模式";
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeTab = btn.dataset.tab;
+          syncControlsUI();
+        });
+      });
+
+      document.querySelectorAll(".dept-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.dept = btn.dataset.dept;
+          syncControlsUI();
+          renderOrgChart();
+        });
+      });
+
+      document.querySelectorAll(".brain-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.brain = btn.dataset.brain;
+          syncControlsUI();
+          renderOrgChart();
+        });
+      });
+
+      document.getElementById("modeFullBtn").addEventListener("click", () => {
+        state.viewMode = "full";
+        syncControlsUI();
+        renderOrgChart();
+      });
+
+      document.getElementById("modeCompactBtn").addEventListener("click", () => {
+        state.viewMode = "compact";
+        syncControlsUI();
+        renderOrgChart();
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderOrgChart();
+      });
+
+      document.getElementById("resetFilterBtn").addEventListener("click", () => {
+        state.dept = "all";
+        state.brain = "all";
+        state.search = "";
+        document.getElementById("searchInput").value = "";
+        syncControlsUI();
+        renderOrgChart();
+      });
+
+      document.getElementById("mobileFilterToggle").addEventListener("click", () => {
+        document.getElementById("secondaryFilters").classList.toggle("is-collapsed-mobile");
+      });
+
+      document.getElementById("roleModal").addEventListener("click", (e) => {
+        if (e.target.id === "roleModal") closeRoleModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeRoleModal();
+      });
+
+      if (IS_EXPORT) {
+        state.activeTab = "org";
+        state.viewMode = "full";
+      }
+
+      syncControlsUI();
+      renderOrgChart();
+      renderFlowTab();
+      renderScheduleTab();
+      hydrateLiveStatus();
+    }
+
+    init();
+  </script>
+</body>
+</html>
