@@ -357,13 +357,13 @@
       "tier": 2,
       "reportsTo": "commander",
       "conversationId": "crypto-div-cro",
-      "status": "idle",
+      "status": "working",
       "isBoss": false,
       "quota": 54,
       "maxQuota": 100,
-      "tasksCompleted": 1,
-      "currentTask": "創部首審退件 SOL/TAO/AVAX，核定 48% 現貨(含22% PAXG避險)＋52% 現金防爆",
-      "lastUpdate": "2026-12-03 14:36:29",
+      "tasksCompleted": 2,
+      "currentTask": "完成 2026-12-05 事件觸發重審：放寬 ETH($1,260)/NEAR($2.68) 防插針停損、校準 LINK/BNB 突破位，死守 61.3% 現金",
+      "lastUpdate": "2026-12-05 08:35:00",
       "color": "#f59e0b",
       "shirt": "#b45309",
       "hair": "#18181b",
@@ -391,6 +391,16 @@
     }
   ],
   "reports": [
+    {
+      "id": "crypto-ai-reaudit-2026-12-05",
+      "time": "2026-12-05 08:35:00",
+      "agentId": "crypto_risk_officer",
+      "agentName": "加密毒舌風控官 CRO",
+      "status": "working",
+      "cost": 0,
+      "pinned": true,
+      "summary": "🪙🚨【三部事件觸發深度風控重審｜BTC $45,234 (-14.1%) × F&G=9 × ETH ETF 連13日撤資】嚴守 61.3% 防爆現金(NT$596,263)絕不逆勢攤平！依極度恐慌防插針鐵律，放寬 ETH 停損 $1,390→$1,260(避開 $1,300 掃針, R/R=2.26)、NEAR 停損 $2.81→$2.68(避開 $2.70 低點, R/R=2.29)、PAXG 目標 $3,960(R/R=2.25)；校準右側突破單 LINK($8.90) 與 BNB($550) 貼合最新 20MA。NAV NT$973,313 (🏆 vs BTC +18.31%)。(詳見 crypto-ai-reaudit-2026-12-05.md)"
+    },
     {
       "id": "auto-news-2026-12-05-us",
       "time": "2026-12-05 05:35:10",
