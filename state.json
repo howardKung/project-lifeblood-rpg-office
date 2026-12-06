@@ -13,8 +13,8 @@
       "planTier": "Google AI Pro",
       "activeModel": "Gemini 4 Hydrogen (Low)",
       "primaryResetTime": "2026-12-05T04:59:50Z",
-      "syncedAt": "2026-12-06 23:39:13",
-      "syncedAtUtc": "2026-12-06T15:39:13Z",
+      "syncedAt": "2026-12-06 23:39:01",
+      "syncedAtUtc": "2026-12-06T15:39:01Z",
       "buckets": {
         "gemini5h": {
           "label": "Gemini 5h",
@@ -28,7 +28,7 @@
           "pct": 54,
           "remainingFraction": 0.5353,
           "resetTime": "2026-12-08T08:37:48Z",
-          "resetInSeconds": 147515
+          "resetInSeconds": 147528
         },
         "thirdParty5h": {
           "label": "Claude/GPT 5h",
