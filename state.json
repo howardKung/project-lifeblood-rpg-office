@@ -361,9 +361,9 @@
       "isBoss": false,
       "quota": 54,
       "maxQuota": 100,
-      "tasksCompleted": 2,
-      "currentTask": "完成 2026-12-05 事件觸發重審：放寬 ETH($1,260)/NEAR($2.68) 防插針停損、校準 LINK/BNB 突破位，死守 61.3% 現金",
-      "lastUpdate": "2026-12-05 08:35:00",
+      "tasksCompleted": 3,
+      "currentTask": "完成 2026-12-06 事件觸發重審(SOL -24.4% APR 軋空前兆)：嚴守 68.8% 現金，校準 LINK($8.80)/BNB($542) 突破位並新增 SOL($70.0) 右側觸發單",
+      "lastUpdate": "2026-12-06 12:35:25",
       "color": "#f59e0b",
       "shirt": "#b45309",
       "hair": "#18181b",
@@ -392,6 +392,16 @@
   ],
   "reports": [
     {
+      "id": "crypto-ai-reaudit-2026-12-06",
+      "time": "2026-12-06 12:35:25",
+      "agentId": "crypto_risk_officer",
+      "agentName": "加密毒舌風控官 CRO",
+      "status": "working",
+      "cost": 0,
+      "pinned": true,
+      "summary": "🪙🚨【三部事件觸發深度風控重審｜SOL -24.4% APR 極端負費率軋空前兆】① F&G=8 疊加穩定幣 30d 失血 -4.48%、BTC 資費仍正(+4.8% APR)，嚴守 68.8% 防爆現金(NT$664,964) 絕不左側接刀！② SOL(-24.4% APR / OI $150.8M)、AAVE(-22.0%)、TAO(-21.5%) 與 ETH 轉負(-7.9% APR) 雖具空頭擁擠條件，但全數仍處三線之下；③ 持倉 PAXG(+2.90%) 與 ETH($1,260 寬停損不移動亦不攤平) 續抱；④ 右側突破單貼合 20MA 校準 LINK($8.80)/BNB($542)，新增 SOL($70.0, 停損$64.5, 目標$83.0, R/R=2.36) 僅站穩 20MA 後追擊。NAV NT$965,959 (🏆 vs BTC +19.28%)。(詳見 crypto-ai-reaudit-2026-12-06.md)"
+    },
+    {
       "id": "ai-reaudit-2026-12-06",
       "time": "2026-12-06 10:15:00",
       "agentId": "cro_guard",
@@ -418,7 +428,7 @@
       "agentName": "加密毒舌風控官 CRO",
       "status": "working",
       "cost": 0,
-      "pinned": true,
+      "pinned": false,
       "summary": "🪙🚨【三部事件觸發深度風控重審｜BTC $45,234 (-14.1%) × F&G=9 × ETH ETF 連13日撤資】嚴守 61.3% 防爆現金(NT$596,263)絕不逆勢攤平！依極度恐慌防插針鐵律，放寬 ETH 停損 $1,390→$1,260(避開 $1,300 掃針, R/R=2.26)、NEAR 停損 $2.81→$2.68(避開 $2.70 低點, R/R=2.29)、PAXG 目標 $3,960(R/R=2.25)；校準右側突破單 LINK($8.90) 與 BNB($550) 貼合最新 20MA。NAV NT$973,313 (🏆 vs BTC +18.31%)。(詳見 crypto-ai-reaudit-2026-12-05.md)"
     },
     {
