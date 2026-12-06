@@ -392,6 +392,16 @@
   ],
   "reports": [
     {
+      "id": "us-23x5-arch-upgrade-2026-12-06",
+      "time": "2026-12-06 22:45:00",
+      "agentId": "chief_risk_officer",
+      "agentName": "毒舌風控守門員",
+      "status": "working",
+      "cost": 0,
+      "pinned": false,
+      "summary": "🛡️🇺🇸【二部美股 23/5 延長交易 ＆ 全自動夏冬令架構升級完成】① 雙軌隔離(us_market_clock.py)：模擬倉停損／條件單／NAV 嚴格鎖定美股正規盤，盤前/盤後/夜盤獨立顯示與預警，杜絕薄量插針誤殺；② 新增 07:30(18:30 ET) 盤後異動靜音哨 ＋ 17:15(04:15 ET) 元大盤前速覽(us_extended_watch.py)，平常 0 打擾、僅跳空或破防才報警；③ pre_us/post_us 附上延長盤漲跌標籤與元大提醒，台股盤中附掛美股夜盤風向；④ 風暴感測器擴充第 8 類延長盤極端預警，且 VPS alpha_cron.sh 已整合 America/New_York 全自動夏冬令切換。"
+    },
+    {
       "id": "weekly-ai-reaudit-2026-12-06",
       "time": "2026-12-06 20:05:25",
       "agentId": "cro_guard",
@@ -878,13 +888,15 @@
       "scheduleTWT": {
         "twPreMarket": "Mon-Fri 08:15 -> alpha-stock-warroom/daily_nav_settlement.yml (mode=pre_tw)",
         "officeMorning": "Mon-Fri 08:20 -> project-lifeblood-rpg-office/daily_office_sync.yml (slot=am)",
-        "twIntraday20m": "Mon-Fri 09:00~13:20 (every 20m) -> alpha-stock-warroom/intraday_sniper_radar.yml (auto_20m)",
+        "twIntraday20m": "Mon-Fri 09:00~13:20 (every 20m) -> alpha-stock-warroom/intraday_sniper_radar.yml (mode=normal, auto_20m)",
         "twPostMarket": "Mon-Fri 13:50 -> alpha-stock-warroom/daily_nav_settlement.yml (mode=post_tw)",
         "officeTwClose": "Mon-Fri 13:55 -> project-lifeblood-rpg-office/daily_office_sync.yml (slot=tw)",
-        "usPreMarket": "Mon-Fri 21:00 -> alpha-stock-warroom/daily_nav_settlement.yml (mode=pre_us)",
-        "usIntraday20mWinter": "Mon-Fri 22:40~23:40 & Tue-Sat 00:00~05:00 (every 20m) -> alpha-stock-warroom/intraday_sniper_radar.yml (auto_20m)",
-        "usPostMarket": "Tue-Sat 05:30 -> alpha-stock-warroom/daily_nav_settlement.yml (mode=post_us)",
-        "officeUsClose": "Tue-Sat 05:35 -> project-lifeblood-rpg-office/daily_office_sync.yml (slot=us)"
+        "usYuantaPreWatch": "ET Mon-Fri 04:15 (冬17:15/夏16:15 TWT) -> alpha-stock-warroom/intraday_sniper_radar.yml (mode=us_pre_yuanta)",
+        "usPreMarket": "ET Mon-Fri 08:00 (冬21:00/夏20:00 TWT) -> alpha-stock-warroom/daily_nav_settlement.yml (mode=pre_us)",
+        "usIntraday20mAutoDst": "ET Mon-Fri 09:40~16:00 (冬22:40~05:00/夏21:40~04:00 TWT, every 20m) -> alpha-stock-warroom/intraday_sniper_radar.yml (mode=normal, auto_20m)",
+        "usPostMarket": "ET Mon-Fri 16:30 (冬05:30/夏04:30 TWT) -> alpha-stock-warroom/daily_nav_settlement.yml (mode=post_us)",
+        "officeUsClose": "ET Mon-Fri 16:35 (冬05:35/夏04:35 TWT) -> project-lifeblood-rpg-office/daily_office_sync.yml (slot=us)",
+        "usPostShockWatch": "ET Mon-Fri 18:30 (冬07:30/夏06:30 TWT) -> alpha-stock-warroom/intraday_sniper_radar.yml (mode=us_post_watch)"
       },
       "quickCommands": {
         "checkPat": "~/alpha-cron/alpha_cron.sh check",
@@ -894,6 +906,21 @@
     }
   },
   "calendar": [
+    {
+      "time": "07:30 (夏06:30)",
+      "days": [
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "daysLabel": "週二～六 (18:30 ET)",
+      "title": "🚨 美股盤後異動靜音哨",
+      "engine": "Contabo VPS · 0額度偵測",
+      "division": "二部股市",
+      "desc": "平常靜音！僅於 Boss 美股 15 檔或模擬倉美股盤後跳空 >=±5%／破防守或 QQQ>=±2% 時推 Discord，趁元大盤後 09:00 收單前即時因應"
+    },
     {
       "time": "08:15",
       "days": [
@@ -907,7 +934,7 @@
       "title": "🌅 台股盤前獨立早報",
       "engine": "Contabo VPS",
       "division": "二部股市",
-      "desc": "全球財經新聞、PTT 股版情緒、台股 10 檔盤前重點價位推播 TG"
+      "desc": "全球財經新聞、PTT 股版情緒、台股 10 檔盤前重點價位推播 Discord"
     },
     {
       "time": "08:20",
@@ -937,7 +964,7 @@
       "title": "⚡ 台股盤中 20m 即時盯盤",
       "engine": "Contabo VPS",
       "division": "二部股市",
-      "desc": "每 20 分鐘巡檢台股 10 檔＋模擬倉；09:20/11:20/13:20 必推 TG，其餘觸價即推"
+      "desc": "每 20 分鐘巡檢台股 10 檔＋模擬倉；09:20/11:20/13:20 必推並附美股官方夜盤風向，其餘觸價即推"
     },
     {
       "time": "13:50",
@@ -952,7 +979,7 @@
       "title": "📊 台股盤後結算專報",
       "engine": "Contabo VPS",
       "division": "二部股市",
-      "desc": "百萬模擬倉 vs 0050 收盤結算 ＋ 台股 10 檔收盤強弱快篩推播 TG"
+      "desc": "百萬模擬倉 vs 0050 收盤結算 ＋ 台股 10 檔收盤強弱快篩"
     },
     {
       "time": "13:55",
@@ -970,6 +997,21 @@
       "desc": "將台股收盤損益寫入辦公室打卡紀錄"
     },
     {
+      "time": "17:15 (夏16:15)",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri"
+      ],
+      "daysLabel": "週一～五 (04:15 ET)",
+      "title": "🌅 元大美股盤前開跑速覽",
+      "engine": "Contabo VPS · 0額度偵測",
+      "division": "二部股市",
+      "desc": "配合元大 17:00 盤前開盤；僅於單股跳空 >=±3%／破線或 QQQ>=±1.5% 時推 Discord 提醒，限價單參考"
+    },
+    {
       "time": "20:00",
       "days": [
         "Wed",
@@ -979,7 +1021,7 @@
       "title": "📋 台美股 25 檔深度均線體檢",
       "engine": "Contabo VPS",
       "division": "二部深度",
-      "desc": "自動重抓 1 年 K 線重算 25 檔 20/50/200MA、更新戰情網並推播 TG 健檢報告"
+      "desc": "自動重抓 1 年 K 線重算 25 檔 20/50/200MA、更新戰情網並推播健檢報告"
     },
     {
       "time": "20:05",
@@ -991,10 +1033,10 @@
       "title": "🧠 二部深度 AI 財報／籌碼／選股重審（耗 AI 額度）",
       "engine": "Contabo VPS · agy CLI",
       "division": "二部深度",
-      "desc": "接續 20:00 均線重算後，由 VPS 自動喚醒 agy --remote-agent 執行 PRO 風控官深度重審、更新防守/減碼價與戰情網並推播 TG（含 flock 防重入、25m 逾時、自動重試）"
+      "desc": "接續 20:00 均線重算後，由 VPS 自動喚醒 agy CLI 執行 PRO 風控官深度重審、更新防守/減碼價與戰情網並推播 Discord"
     },
     {
-      "time": "21:00",
+      "time": "21:00 (夏20:00)",
       "days": [
         "Mon",
         "Tue",
@@ -1002,14 +1044,14 @@
         "Thu",
         "Fri"
       ],
-      "daysLabel": "週一～五",
+      "daysLabel": "週一～五 (08:00 ET)",
       "title": "🌆 美股盤前獨立專報",
-      "engine": "Contabo VPS",
+      "engine": "Contabo VPS · 自動夏冬令",
       "division": "二部股市",
-      "desc": "美股新聞、Reddit 熱議 ＋ 大 Boss 美股 15 檔即時損益與價位推播 TG"
+      "desc": "美股新聞、Reddit 熱議 ＋ 大 Boss 美股 15 檔雙軌即時報價（附盤前跳空標籤＋元大限價提醒）"
     },
     {
-      "time": "22:40~05:00",
+      "time": "22:40~05:00 (夏21:40~04:00)",
       "days": [
         "Mon",
         "Tue",
@@ -1018,14 +1060,14 @@
         "Fri",
         "Sat"
       ],
-      "daysLabel": "週一晚～週六晨 (每20m)",
-      "title": "⚡ 美股冬令 20m 即時盯盤",
-      "engine": "Contabo VPS",
+      "daysLabel": "美東週一～五 (每20m)",
+      "title": "⚡ 美股正規盤 20m 即時盯盤",
+      "engine": "Contabo VPS · 自動夏冬令",
       "division": "二部股市",
-      "desc": "每 20 分鐘巡檢美股 15 檔＋模擬倉；23:20/04:40 必推 TG，破防守或觸減碼即推"
+      "desc": "每 20 分鐘巡檢美股 15 檔＋模擬倉（停損與撮合嚴格僅限正規盤，防夜盤插針）；10:20/15:40 ET 必推"
     },
     {
-      "time": "05:30",
+      "time": "05:30 (夏04:30)",
       "days": [
         "Tue",
         "Wed",
@@ -1033,14 +1075,14 @@
         "Fri",
         "Sat"
       ],
-      "daysLabel": "週二～六",
+      "daysLabel": "週二～六 (16:30 ET)",
       "title": "🇺🇸 美股盤後暨全日總結算",
-      "engine": "Contabo VPS",
+      "engine": "Contabo VPS · 自動夏冬令",
       "division": "二部股市",
-      "desc": "全日總淨值結算 ＋ 大 Boss 美股 15 檔收盤損益快篩推播 TG"
+      "desc": "以正規收盤價完成全日總淨值結算，並附大 Boss 美股 15 檔最新盤後跳空標籤"
     },
     {
-      "time": "05:35",
+      "time": "05:35 (夏04:35)",
       "days": [
         "Tue",
         "Wed",
@@ -1048,9 +1090,9 @@
         "Fri",
         "Sat"
       ],
-      "daysLabel": "週二～六",
+      "daysLabel": "週二～六 (16:35 ET)",
       "title": "🏛️ 辦公室美股盤後同步",
-      "engine": "Contabo VPS",
+      "engine": "Contabo VPS · 自動夏冬令",
       "division": "總部辦公",
       "desc": "將美股全日結算寫入辦公室打卡紀錄"
     },
@@ -1069,23 +1111,24 @@
       "title": "💰 金流一部 6 座收銀台監控",
       "engine": "GitHub Actions",
       "division": "一部金流",
-      "desc": "監控 Apify 5 機、GitHub、Gumroad 與 n8n 流量，有新增即時推播 TG"
+      "desc": "監控 Apify 5 機、GitHub、Gumroad 與 n8n 流量，有新增即時推播 Discord"
     },
     {
-      "time": "盤中每小時 :15",
+      "time": "盤中 :15 ＋ 延長 04:20/18:35 ET",
       "days": [
         "Mon",
         "Tue",
         "Wed",
         "Thu",
         "Fri",
-        "Sat"
+        "Sat",
+        "Sun"
       ],
       "daysLabel": "事件觸發 (24h冷卻)",
-      "title": "🚨 二部黑天鵝／事件型風暴自動重審",
+      "title": "🚨 二部 8 大類風暴／延長盤異動自動重審",
       "engine": "Contabo VPS · 0額度偵測 ➔ agy AI",
       "division": "二部深度",
-      "desc": "平時 0 額度巡檢；僅於美債破5%、VIX>=25、大盤/費半急殺或核心股暴跌>6%時，自動喚醒 agy 深度風控重審並推 Discord 二部（24h 最多 1 次）"
+      "desc": "平時 0 額度巡檢；除美債破5%、VIX>=25、大盤/費半急殺與黑天鵝新聞外，新增第 8 類延長／夜盤高門檻預警（NVDA <=-6% 或催化下 <=-3.5% / QQQ <=-2.5%）"
     },
     {
       "time": "偶數小時 :35 (24/7)",

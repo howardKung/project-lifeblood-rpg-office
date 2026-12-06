@@ -20,19 +20,21 @@
 
 ## 2. 完整準點觸發時刻表（台灣時間 UTC+8）
 
-| 台灣時間 | 星期 | 目標倉庫 / Workflow | 傳入參數 | 說明 |
-| :--- | :--- | :--- | :--- | :--- |
-| **08:15** | 週一～週五 | `alpha-stock-warroom` / `daily_nav_settlement.yml` | `mode=pre_tw`, `trigger_source=external_cron` | 台股盤前獨立早報 |
-| **08:20** | 週一～週五 | `project-lifeblood-rpg-office` / `daily_office_sync.yml` | `slot=am`, `trigger_source=external_cron` | RPG 辦公室早報打卡同步 |
-| **09:00～13:20（每 20m）** | 週一～週五 | `alpha-stock-warroom` / `intraday_sniper_radar.yml` | `trigger_source=auto_20m` | 台股盤中 20m 撮合與雷達 |
-| **13:50** | 週一～週五 | `alpha-stock-warroom` / `daily_nav_settlement.yml` | `mode=post_tw`, `trigger_source=external_cron` | 台股盤後獨立結算專報 |
-| **13:55** | 週一～週五 | `project-lifeblood-rpg-office` / `daily_office_sync.yml` | `slot=tw`, `trigger_source=external_cron` | RPG 辦公室台股盤後同步 |
-| **21:00** | 週一～週五 | `alpha-stock-warroom` / `daily_nav_settlement.yml` | `mode=pre_us`, `trigger_source=external_cron` | 美股盤前獨立戰略專報 |
-| **22:40～05:00（每 20m）** | 週一晚～週六晨 | `alpha-stock-warroom` / `intraday_sniper_radar.yml` | `trigger_source=auto_20m` | 美股冬令盤中 20m 盯盤 |
-| **05:30** | 週二～週六 | `alpha-stock-warroom` / `daily_nav_settlement.yml` | `mode=post_us`, `trigger_source=external_cron` | 美股盤後暨全日總結算 |
-| **05:35** | 週二～週六 | `project-lifeblood-rpg-office` / `daily_office_sync.yml` | `slot=us`, `trigger_source=external_cron` | RPG 辦公室美股盤後同步 |
-| **20:00** | **週三 ＆ 週日** | `alpha-stock-warroom` / `boss_semiweekly_reaudit.yml` | `trigger_source=external_cron` | 二部台美股 25 檔均線重算與深度體檢 |
-| **每 20 分鐘 (:00/:20/:40)** | **每日 24/7** | `crypto-alpha-warroom` / `crypto_auto_settle.yml` | — | 三部百萬加密模擬倉撮合、停損與淨值結算 |
+| **台灣時間** | **美東基準 (自動夏冬令)** | 星期 | 目標倉庫 / Workflow | 傳入參數 | 說明 |
+| :--- | :---: | :--- | :--- | :--- | :--- |
+| **07:30** *(夏 06:30)* | `18:30 ET` | 週二～六 | `alpha-stock-warroom` / `intraday_sniper_radar.yml` | `mode=us_post_watch` | 🆕 美股盤後財報／公告異動靜音哨（僅異動觸發） |
+| **08:15** | 固定台灣時 | 週一～週五 | `alpha-stock-warroom` / `daily_nav_settlement.yml` | `mode=pre_tw`, `trigger_source=external_cron` | 台股盤前獨立早報 |
+| **08:20** | 固定台灣時 | 週一～週五 | `project-lifeblood-rpg-office` / `daily_office_sync.yml` | `slot=am`, `trigger_source=external_cron` | RPG 辦公室早報打卡同步 |
+| **09:00～13:20（每 20m）** | 固定台灣時 | 週一～週五 | `alpha-stock-warroom` / `intraday_sniper_radar.yml` | `mode=normal`, `trigger_source=auto_20m` | 台股盤中 20m 撮合與雷達（`11:20`/`13:20` 附美股夜盤風向） |
+| **13:50** | 固定台灣時 | 週一～週五 | `alpha-stock-warroom` / `daily_nav_settlement.yml` | `mode=post_tw`, `trigger_source=external_cron` | 台股盤後獨立結算專報 |
+| **13:55** | 固定台灣時 | 週一～週五 | `project-lifeblood-rpg-office` / `daily_office_sync.yml` | `slot=tw`, `trigger_source=external_cron` | RPG 辦公室台股盤後同步 |
+| **17:15** *(夏 16:15)* | `04:15 ET` | 週一～五 | `alpha-stock-warroom` / `intraday_sniper_radar.yml` | `mode=us_pre_yuanta` | 🆕 元大美股盤前開跑速覽（僅大幅跳空／破線觸發） |
+| **21:00** *(夏 20:00)* | `08:00 ET` | 週一～週五 | `alpha-stock-warroom` / `daily_nav_settlement.yml` | `mode=pre_us`, `trigger_source=external_cron` | 美股盤前獨立戰略專報（含雙軌盤前報價＋元大提醒） |
+| **22:40～05:00（每 20m）** | `09:40~16:00 ET` | 美東週一～五 | `alpha-stock-warroom` / `intraday_sniper_radar.yml` | `mode=normal`, `trigger_source=auto_20m` | 美股正規盤 20m 盯盤（模擬倉嚴格僅限正規盤撮合） |
+| **05:30** *(夏 04:30)* | `16:30 ET` | 週二～六 | `alpha-stock-warroom` / `daily_nav_settlement.yml` | `mode=post_us`, `trigger_source=external_cron` | 美股盤後暨全日總結算（含盤後跳空異動標籤） |
+| **05:35** *(夏 04:35)* | `16:35 ET` | 週二～六 | `project-lifeblood-rpg-office` / `daily_office_sync.yml` | `slot=us`, `trigger_source=external_cron` | RPG 辦公室美股盤後同步 |
+| **20:00** | 固定台灣時 | **週三 ＆ 週日** | `alpha-stock-warroom` / `boss_semiweekly_reaudit.yml` | `trigger_source=external_cron` | 二部台美股 25 檔均線重算與深度體檢 |
+| **每 20 分鐘 (:00/:20/:40)** | 24/7 | **每日 24/7** | `crypto-alpha-warroom` / `crypto_auto_settle.yml` | — | 三部百萬加密模擬倉撮合、停損與淨值結算 |
 
 ---
 
@@ -48,21 +50,22 @@ tail -n 30 ~/alpha-cron/cron.log
 # 檢視 crontab 是否仍在運行
 crontab -l | grep alpha_cron
 
-# 從 GitHub 拉取最新版腳本（例如夏令時間調整時）
+# 從 GitHub 拉取最新版腳本（支援自動美東夏冬令與 23/5 延長盤監控）
 curl -fsSL https://raw.githubusercontent.com/howardKung/alpha-stock-warroom/main/external-cron/vps-cron/alpha_cron.sh -o ~/alpha-cron/alpha_cron.sh && chmod +x ~/alpha-cron/alpha_cron.sh
 
 # 若 Fine-Grained PAT 到期需更換
 printf 'GH_PAT=%s\n' 'NEW_GITHUB_PAT' > ~/.alpha_cron.env && chmod 600 ~/.alpha_cron.env && ~/alpha-cron/alpha_cron.sh check
 
-# 手動 0 額度測試 7 大類風暴／突破偵測器
+# 手動 0 額度測試 8 大類風暴／突破偵測器
 ~/alpha-cron/vps_agy_reaudit.sh test-storm
 ```
 
 ---
 
-## 4. 事件型風暴觸發器 ＆ Discord 分流規格（2026-12-04 定版）
+## 4. 事件型風暴觸發器 ＆ 美股 23/5 雙軌防線規格（2026-12-06 升級版）
 
-- **7 大類 0-額度自動偵測**（[`check_storm_trigger.py`](https://github.com/howardKung/alpha-stock-warroom/blob/main/scripts/check_storm_trigger.py)，盤中每小時 `:15` 與週末 `10:15`/`20:15` 巡檢；**24h 全域冷卻 ＋ 72h 同類防重複**）：
+- **美股 23/5 雙軌隔離鐵律**：[`us_market_clock.py`](https://github.com/howardKung/alpha-stock-warroom/blob/main/scripts/us_market_clock.py) 自動依 `America/New_York` 切換夏冬令，並將「正規盤價 (`regularMarketPrice` ＋ 正規高低點)」與「盤前／盤後／夜盤 (`includePrePost=true`)」嚴格隔離——**模擬倉停損／條件單／NAV 永遠鎖定正規盤，絕不被夜盤薄量假插針洗出場**，延長盤專責提早預警與元大限價參考。
+- **8 大類 0-額度自動偵測**（[`check_storm_trigger.py`](https://github.com/howardKung/alpha-stock-warroom/blob/main/scripts/check_storm_trigger.py)，盤中 `:15`、延長盤 `04:20`/`18:35 ET` 與週末 `10:15`/`20:15` 巡檢；**24h 全域冷卻 ＋ 72h 同類防重複**）：
   1. **總經衝擊**：`^TNX >= 5.00%`（且日漲 `>= +0.8%`）或 `>= 5.15%`；`^VIX >= 25` 或 `+15%`；`S&P <= -2.2%` / `費半 <= -4.0%` / `台股 <= -2.5%`
   2. **核心權值急殺**：當盤 `NVDA` / `2449.TW` / `8112.TW` 單日 `<= -6.0%`
   3. **匯率＆戰事原物料**：`USD/TWD >= 33.20`（`+0.35%`）或 `+0.8%/日`；原油 `CL=F >= +5%`；黃金 `GC=F >= +2.5%`
@@ -70,6 +73,7 @@ printf 'GH_PAT=%s\n' 'NEW_GITHUB_PAT' > ~/.alpha_cron.env && chmod 600 ~/.alpha_
   5. **黑天鵝新聞共振**：`news_feed.json` 出現 `>= 2` 則戰爭／封鎖／熔斷／晶片禁令新聞
   6. **週末流動性金絲雀**：`BTC-USD <= -7.0%`
   7. **正向鎖利／主題突破**：`>= 3` 檔達反彈減碼區；或 **量子／機器人**（`QTUM` / `2049` / `2395` / `ISRG` / `SYM`）帶量突破且 20MA 乖離 `<= 12%`
+  8. **🆕 美股延長／夜盤高門檻預警**：`NVDA` 盤前／盤後／夜盤 `<= -6.0%`（或具黑天鵝／正盤急殺前提下 `<= -3.5%`），或 `QQQ <= -2.5%`。
 - **Discord 6 頻道分流與專屬角色頭像**（[`notify_discord.py`](https://github.com/howardKung/alpha-stock-warroom/blob/main/scripts/notify_discord.py)）：
   - `div1`（`💰 金流一部・收銀台雷達`）、`div2`（`🚨 毒舌風控官 CRO`）、`div2_tw` / `div2_us`（`📰 新聞輿情特派員`、`⚡ 盤中 20m 狙擊雷達`、`📈 百萬模擬操盤手`）、`div3`（三部加密）、`intel`（`🌍 全球情報總監`，嚴格過濾只發台灣時事／國際戰爭／AI 工具／加密與重大總經，不含個股）。
 - **主線＋主題追蹤**：台股 10 檔（`?tab=boss`）、美股 15 檔（`?tab=boss-us`）、量子電腦（`QTUM`/`IONQ`/`QBTS`/`RGTI`）＆ 物理機器人零件（`TSLA`/`2395`/`2049`/`2308`/`ISRG`/`SYM` 等）。
