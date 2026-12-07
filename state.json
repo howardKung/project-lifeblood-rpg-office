@@ -110,6 +110,26 @@
       "hair": "#334155"
     },
     {
+      "id": "strategy_calibrator",
+      "name": "策略復盤校準官",
+      "role": "跨二三部獨立幕僚 · 每日復盤對答案＆規則誤差審計（只記帳提案不改單）",
+      "division": "hq",
+      "tier": 1,
+      "reportsTo": "commander",
+      "conversationId": "hq-strategy-calibrator",
+      "status": "working",
+      "isBoss": false,
+      "quota": 54,
+      "maxQuota": 100,
+      "tasksCompleted": 1,
+      "currentTask": "跨二部(台美股)＆三部(加密)正式建檔上線：每日 0-額度對答案，只記帳與提案，有誤差警報才推 Discord！",
+      "lastUpdate": "2026-12-07 09:30:11",
+      "color": "#14b8a6",
+      "shirt": "#0f766e",
+      "hair": "#0f172a",
+      "brainTier": "🧭 0-額度校準＋雙週AI反思"
+    },
+    {
       "id": "pain_hunter",
       "name": "痛點獵人",
       "role": "金流一部 · Pain & Traffic Hunter",
@@ -391,6 +411,16 @@
     }
   ],
   "reports": [
+    {
+      "id": "calibrator-onboard-2026-12-07",
+      "time": "2026-12-07 09:30:11",
+      "agentId": "strategy_calibrator",
+      "agentName": "策略復盤校準官",
+      "status": "working",
+      "cost": 0,
+      "pinned": false,
+      "summary": "🧭【新職務報到｜跨二三部策略復盤校準官正式上工】每日 08:05（三部加密）與 08:25（二部台美股）執行 0-額度事後復盤對答案，週日 09:00/09:05 彙整雙部週復盤成績單，並將誤差帳本同步併入週三/日 20:05 現有 AI 深度重審；遵守三權分立鐵律「只記帳提案、絕不擅自改規則」，異常警報與提案將主動推播至專屬 Discord 頻道。"
+    },
     {
       "id": "div2-arch-hardening-2026-12-07",
       "time": "2026-12-07 09:00:00",
@@ -749,22 +779,6 @@
       "status": "idle",
       "cost": 4,
       "summary": "【PRO 實戰健檢完成】已完成大 Boss 台股 10 檔持倉 X 光診斷（抓出二線封測雙胞胎重疊病灶，開立逐檔防守死線與月線反彈減碼處方箋），私密報告已歸檔 Google Drive！"
-    },
-    {
-      "time": "2026-11-27 08:30:55",
-      "agentId": "paper_fund_manager",
-      "agentName": "百萬模擬操盤手",
-      "status": "working",
-      "cost": 2,
-      "summary": "【0050 對照組＆TG 推播上線】今日台股 0050 重挫 -2.89%，本基金靠 32% 現金與美債對沖僅微跌 -0.35%，單日大贏大盤 +2.54% Alpha！"
-    },
-    {
-      "time": "2026-11-27 08:30:54",
-      "agentId": "monetization_architect",
-      "agentName": "變現架構師",
-      "status": "idle",
-      "cost": 2,
-      "summary": "【金流一部導流包完工】已為全部 5 台 Apify 印鈔機掛上可一鍵匯入的 n8n 工作流範本與交叉導流矩陣，並產出大 Boss 8 分鐘極速上架表！"
     }
   ],
   "directives": [],
@@ -860,7 +874,10 @@
         "usPostMarket": "ET Mon-Fri 16:30 (冬05:30/夏04:30 TWT) -> alpha-stock-warroom/daily_nav_settlement.yml (mode=post_us)",
         "officeUsClose": "ET Mon-Fri 16:35 (冬05:35/夏04:35 TWT) -> project-lifeblood-rpg-office/daily_office_sync.yml (slot=us)",
         "usPostShockWatch": "ET Mon-Fri 18:30 (冬07:30/夏06:30 TWT) -> alpha-stock-warroom/intraday_sniper_radar.yml (mode=us_post_watch)",
-        "semiweeklyMaReaudit": "Wed/Sun 19:45 -> alpha-stock-warroom/boss_semiweekly_reaudit.yml (提前避開 20:05 衝突＋主題均線重算)"
+        "semiweeklyMaReaudit": "Wed/Sun 19:45 -> alpha-stock-warroom/boss_semiweekly_reaudit.yml (提前避開 20:05 衝突＋主題均線重算)",
+        "div3DailyCalibration": "Mon-Sat 08:05 -> crypto-alpha-warroom/crypto_calibration.yml (mode=daily)",
+        "div2DailyCalibration": "Tue-Sat 08:25 -> alpha-stock-warroom/daily_calibration.yml (mode=daily)",
+        "weeklyCalibrationScorecard": "Sun 09:00/09:05 -> 二部 & 三部週復盤成績單 (mode=weekly)"
       },
       "quickCommands": {
         "checkPat": "~/alpha-cron/alpha_cron.sh check",
@@ -1110,6 +1127,48 @@
       "engine": "Contabo VPS · 0額度偵測 ➔ agy AI",
       "division": "三部深度",
       "desc": "平時 0 額度讀取 crypto_market.json + cryptoIntel 新聞；僅於大盤急殺、穩定幣失血/湧入、F&G極值、資金費率過熱/軋空、持倉逼近停損、加密黑天鵝新聞或健康右側突破時，才喚醒 agy 深度重審並推 Discord 三部（24h全域/72h同類冷卻）"
+    },
+    {
+      "time": "08:05",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "daysLabel": "週一～六",
+      "title": "🧭 三部加密每日復盤校準",
+      "engine": "Contabo VPS · 0額度對答案",
+      "division": "三部深度",
+      "desc": "每日檢驗昨日加密停損洗盤、新進場回撤、待命單 MA20 偏離與負資費軋空命中率；平時靜音記帳，達紅色警報或重複失真提案才推 Discord"
+    },
+    {
+      "time": "08:25",
+      "days": [
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "daysLabel": "週二～六",
+      "title": "🧭 二部台美股每日復盤校準",
+      "engine": "Contabo VPS · 0額度對答案",
+      "division": "二部深度",
+      "desc": "緊接美股盤後結算檢驗停損/停利事後走勢、CRO 濾網反事實、Boss 25 檔象限與盤中訊號在線率；只記帳與提案，絕不自動改規則"
+    },
+    {
+      "time": "09:00 / 09:05",
+      "days": [
+        "Sun"
+      ],
+      "daysLabel": "每週日",
+      "title": "🧭 二／三部週復盤成績單",
+      "engine": "Contabo VPS · 0額度週報",
+      "division": "總部辦公",
+      "desc": "每週日固定推播二部(09:00)與三部(09:05)近 7 日復盤統計＋待審規則提案總表至 Discord 校準官頻道"
     }
   ]
 }

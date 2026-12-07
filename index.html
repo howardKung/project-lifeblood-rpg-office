@@ -1143,6 +1143,7 @@
       boss:                   [ { icon: "👑", name: "財神附身卡", desc: "全軍士氣 +100%" }, { icon: "🏰", name: "帝寶地契卡", desc: "LV.5 連鎖總部" }, { icon: "💎", name: "無限統帥卡", desc: "最終裁決權" } ],
       commander:              [ { icon: "🎯", name: "雙部調度卡", desc: "精算三級大腦" }, { icon: "🧠", name: "PRO 算力卡", desc: "核心架構攻堅" }, { icon: "🔄", name: "全域同步卡", desc: "即時指令下達" } ],
       office_steward:         [ { icon: "🛵", name: "綿羊巡邏卡", desc: "全城鎮移動檢修" }, { icon: "🕒", name: "台灣校時卡", desc: "UTC+8 零誤差" }, { icon: "🧊", name: "真3D畫質卡", desc: "WebGL 立體城鎮" } ],
+      strategy_calibrator:    [ { icon: "🧭", name: "誤差校準卡", desc: "昨日處置對答案" }, { icon: "📋", name: "規則觀察簿", desc: "只記帳提案不改單" }, { icon: "⚖️", name: "三權分立卡", desc: "跨二三部獨立覆核" } ],
       pain_hunter:            [ { icon: "🎩", name: "阿土伯草帽", desc: "深耕痛點挖礦" }, { icon: "🔍", name: "流量雷達卡", desc: "Apify 導流整備" }, { icon: "⚡", name: "烏龜省電卡", desc: "待命 0 消耗" } ],
       indie_hacker_builder:   [ { icon: "🖨️", name: "印鈔機卡",   desc: "5 支 Actor 運轉" }, { icon: "📋", name: "Form4 透視卡", desc: "高管買進雷達" }, { icon: "🛠️", name: "0-Charge 卡", desc: "低耗能交付" } ],
       monetization_architect: [ { icon: "🎀", name: "小美飛輪卡", desc: "商業變現設計" }, { icon: "💰", name: "財神紅利卡", desc: "現金流複利" }, { icon: "⚡", name: "烏龜省電卡", desc: "保留關鍵算力" } ],
@@ -1164,6 +1165,7 @@
       boss:                   { desk: [-10.2, -9.8], meet: [11.6, -9.8],  lounge: [-10.2, -9.8] },
       commander:              { desk: [-1.8, -9.8],  meet: [9.0, -10.4],  lounge: [3.2, -0.2] },
       office_steward:         { desk: [2.2, -8.3],   meet: [14.0, -10.4], lounge: [6.4, -0.4] },
+      strategy_calibrator:    { desk: [5.2, -8.3],   meet: [10.6, -10.4], lounge: [5.2, 0.8] },
       // Division 1: 金流商店街 (front of shops at z = -0.3)
       pain_hunter:            { desk: [-9.2, -0.3],  meet: [9.3, -11.8],  lounge: [9.5, -0.2] },
       indie_hacker_builder:   { desk: [-6.7, -0.3],  meet: [10.8, -12.0], lounge: [3.1, 1.6] },
@@ -2948,9 +2950,9 @@
       headGroup.add(eyeR);
 
       // Auditors / CRO Glasses
-      if (a.id === "ruthless_critic" || a.id === "chief_risk_officer") {
-        const glassMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45 });
-        const rimGMat = new THREE.MeshBasicMaterial({ color: 0x0284c7 });
+      if (a.id === "ruthless_critic" || a.id === "chief_risk_officer" || a.id === "strategy_calibrator") {
+        const glassMat = new THREE.MeshBasicMaterial({ color: a.id === "strategy_calibrator" ? 0x2dd4bf : 0x38bdf8, transparent: true, opacity: 0.45 });
+        const rimGMat = new THREE.MeshBasicMaterial({ color: a.id === "strategy_calibrator" ? 0x0f766e : 0x0284c7 });
         [-0.17, 0.17].forEach(gx => {
           const lens = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 0.04), glassMat);
           lens.position.set(gx, 0.04, 0.48);

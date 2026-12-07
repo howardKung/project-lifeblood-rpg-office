@@ -326,6 +326,57 @@ def sync_crypto_paper_fund(state: dict, now_tw: datetime, ts_short: str, today_s
     )
 
 
+def sync_strategy_calibrator(state: dict, now_tw: datetime, ts_short: str, today_str: str) -> None:
+    cal2 = fetch_json_urls([
+        ("https://raw.githubusercontent.com/howardKung/alpha-stock-warroom/main/calibration_log.json", "application/json"),
+        ("https://api.github.com/repos/howardKung/alpha-stock-warroom/contents/calibration_log.json?ref=main", "application/vnd.github.raw+json"),
+    ])
+    cal3 = fetch_json_urls([
+        ("https://raw.githubusercontent.com/howardKung/crypto-alpha-warroom/main/crypto_calibration_log.json", "application/json"),
+        ("https://api.github.com/repos/howardKung/crypto-alpha-warroom/contents/crypto_calibration_log.json?ref=main", "application/vnd.github.raw+json"),
+    ])
+    if not cal2 and not cal3:
+        return
+
+    g2 = (cal2 or {}).get("latestGrade", "-")
+    g3 = (cal3 or {}).get("latestGrade", "-")
+    p2 = len([p for p in (cal2 or {}).get("ruleProposals", []) if p.get("status") == "pending_boss_review"])
+    p3 = len([p for p in (cal3 or {}).get("ruleProposals", []) if p.get("status") == "pending_boss_review"])
+    r2 = (cal2 or {}).get("rolling14d") or {}
+    r3 = (cal3 or {}).get("rolling14d") or {}
+
+    task_text = (
+        f"【0-額度跨二三部復盤】二部:{g2}(14日 🔴{r2.get('redCount', 0)}/🟡{r2.get('yellowCount', 0)} · 待審提案{p2})｜"
+        f"三部:{g3}(14日 🔴{r3.get('redCount', 0)}/🟡{r3.get('yellowCount', 0)} · 待審提案{p3})"
+    )
+    for agent in state.get("agents", []):
+        if agent.get("id") == "strategy_calibrator":
+            agent["status"] = "working"
+            agent["currentTask"] = task_text
+            agent["lastUpdate"] = ts_short
+            break
+
+    slot_tag = "am" if now_tw.hour < 12 else ("tw" if now_tw.hour < 20 else "us")
+    if slot_tag == "am":
+        upsert_report(
+            state,
+            "strategy_calibrator",
+            f"auto-calibrator-{today_str}",
+            {
+                "id": f"auto-calibrator-{today_str}",
+                "time": ts_short,
+                "agentId": "strategy_calibrator",
+                "agentName": "策略復盤校準官",
+                "status": "working",
+                "cost": 0,
+                "summary": (
+                    f"🧭【跨二三部策略復盤】二部={g2}（14日 🔴{r2.get('redCount', 0)}/🟡{r2.get('yellowCount', 0)} · 提案 {p2}）｜"
+                    f"三部={g3}（14日 🔴{r3.get('redCount', 0)}/🟡{r3.get('yellowCount', 0)} · 提案 {p3}）｜只記帳提案不自動改規則"
+                ),
+            },
+        )
+
+
 def main() -> None:
     pf = fetch_portfolio()
     news = fetch_news_feed_optional()
@@ -339,6 +390,7 @@ def main() -> None:
     sync_apify_free_quota_optional(state, ts_short)
     sync_paper_fund(state, pf, now_tw, ts_short, today_str)
     sync_crypto_paper_fund(state, now_tw, ts_short, today_str)
+    sync_strategy_calibrator(state, now_tw, ts_short, today_str)
     sync_news_social_radar(state, news, now_tw, ts_short, today_str)
 
     STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
