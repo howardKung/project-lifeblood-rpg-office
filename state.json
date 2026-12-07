@@ -9,19 +9,19 @@
     "autoClockOutOnZero": true,
     "live": {
       "enabled": true,
-      "source": "agy-statusline",
+      "source": "auto-5h-reset-recovery",
       "planTier": "Google AI Pro",
       "activeModel": "Gemini 4 Hydrogen (Low)",
-      "primaryResetTime": "2026-12-05T04:59:50Z",
-      "syncedAt": "2026-12-06 23:39:10",
+      "primaryResetTime": "2026-12-08T08:37:48Z",
+      "syncedAt": "2026-12-07 08:20:11",
       "syncedAtUtc": "2026-12-06T15:39:10Z",
       "buckets": {
         "gemini5h": {
           "label": "Gemini 5h",
           "pct": 100,
           "remainingFraction": 0.9987,
-          "resetTime": "2026-12-05T04:59:50Z",
-          "resetInSeconds": 0
+          "resetTime": null,
+          "resetInSeconds": null
         },
         "geminiWeekly": {
           "label": "Gemini 週額度",
@@ -281,9 +281,9 @@
       "isBoss": false,
       "quota": 54,
       "maxQuota": 100,
-      "tasksCompleted": 13,
-      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,076,222 (+7.62%｜🏆 vs 0050 超額報酬 +0.93%)｜現金 NT$316,314｜持倉 9 檔・條件單 1 檔",
-      "lastUpdate": "2026-12-05 05:35:10",
+      "tasksCompleted": 14,
+      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,052,612 (+5.26%｜🏆 vs 0050 超額報酬 +1.58%)｜現金 NT$316,314｜持倉 9 檔・條件單 1 檔",
+      "lastUpdate": "2026-12-07 08:20:11",
       "color": "#22c55e",
       "shirt": "#15803d",
       "hair": "#0f172a",
@@ -302,9 +302,9 @@
       "isBoss": false,
       "quota": 54,
       "maxQuota": 100,
-      "tasksCompleted": 14,
-      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：台積電再加碼千億美元！魏哲家：亞利桑那總投資擴至2650億美元｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (847 則討論 / 24h +13%)",
-      "lastUpdate": "2026-12-05 05:35:10",
+      "tasksCompleted": 15,
+      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：告別「朝九晚四」！美股開啟23小時交易時代但華爾街大型機構不捧場 流動性與夜盤考驗並行｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (266 則討論 / 24h -15%)",
+      "lastUpdate": "2026-12-07 08:20:11",
       "color": "#f43f5e",
       "shirt": "#e11d48",
       "hair": "#451a03"
@@ -381,9 +381,9 @@
       "isBoss": false,
       "quota": 54,
       "maxQuota": 100,
-      "tasksCompleted": 3,
-      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$985,754 (-1.42%｜🏆 vs BTC +13.62%)｜防爆現金 NT$676,263｜持倉 2 檔・條件單 3 檔",
-      "lastUpdate": "2026-12-05 05:35:10",
+      "tasksCompleted": 4,
+      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$969,424 (-3.06%｜🏆 vs BTC +15.84%)｜防爆現金 NT$664,964｜持倉 2 檔・條件單 3 檔",
+      "lastUpdate": "2026-12-07 08:20:11",
       "color": "#c084fc",
       "shirt": "#6b21a8",
       "hair": "#0f172a",
@@ -391,6 +391,33 @@
     }
   ],
   "reports": [
+    {
+      "id": "auto-news-2026-12-07-am",
+      "time": "2026-12-07 08:20:11",
+      "agentId": "news_social_radar",
+      "agentName": "新聞輿情特派員",
+      "status": "working",
+      "cost": 0,
+      "summary": "【📺 2026-12-07 台美股早報】頭條：告別「朝九晚四」！美股開啟23小時交易時代但華爾街大型機構不捧場 流動性與夜盤考驗並行｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[新聞] 共同社:日本央行告知政府 下週將升息至1.5%）｜Reddit 熱度領頭：$NVDA (266 則討論 / 24h -15%)"
+    },
+    {
+      "id": "auto-crypto-2026-12-07-am",
+      "time": "2026-12-07 08:20:11",
+      "agentId": "crypto_paper_trader",
+      "agentName": "加密百萬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$969,424（累計 -30,576 / -3.06%｜🏆 vs BTC +15.84%）｜防爆現金 NT$664,964 (68.6%)"
+    },
+    {
+      "id": "auto-settle-2026-12-07-us",
+      "time": "2026-12-07 08:20:11",
+      "agentId": "paper_fund_manager",
+      "agentName": "百萬模擬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "【🤖 2026-12-07 美股盤後／全日結算】總資產 NT$1,052,612 （當日 -23,610 / -2.19%｜累計 +52,612 / +5.26%｜🏆 vs 0050 超額報酬 +1.58%）｜現金 NT$316,314｜摘要：今日無觸發停損/停利或新條件單，現有 6 檔核心與對沖部位續抱追蹤中。"
+    },
     {
       "id": "us-23x5-arch-upgrade-2026-12-06",
       "time": "2026-12-06 22:45:00",
@@ -727,81 +754,6 @@
       "status": "idle",
       "cost": 2,
       "summary": "【金流一部導流包完工】已為全部 5 台 Apify 印鈔機掛上可一鍵匯入的 n8n 工作流範本與交叉導流矩陣，並產出大 Boss 8 分鐘極速上架表！"
-    },
-    {
-      "id": "auto-news-2026-11-27-am",
-      "time": "2026-11-27 08:30:53",
-      "agentId": "news_social_radar",
-      "agentName": "新聞輿情特派員",
-      "status": "working",
-      "cost": 0,
-      "summary": "【📺 2026-11-27 台美股早報】頭條：〈台股盤前要聞〉富邦006208分割投票開跑、華南金前10月獲利284億元超過去年｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[心得] 投資股票快20年，這二週最刺激）｜Reddit 熱度領頭：$NVDA (207 則討論 / 24h -64%)"
-    },
-    {
-      "id": "auto-settle-2026-11-27-us",
-      "time": "2026-11-27 08:30:53",
-      "agentId": "paper_fund_manager",
-      "agentName": "百萬模擬操盤手",
-      "status": "working",
-      "cost": 0,
-      "summary": "【🤖 2026-11-27 美股盤後／全日結算】總資產 NT$996,509 （當日 -2,731 / -0.27%｜累計 -3,491 / -0.35%｜🏆 vs 0050 超額報酬 +2.54%）｜現金 NT$321,347｜摘要：今日無觸發停損/停利或新條件單，現有 6 檔核心與對沖部位續抱追蹤中。"
-    },
-    {
-      "time": "2026-11-27 06:53:46",
-      "agentId": "news_social_radar",
-      "agentName": "新聞輿情特派員",
-      "status": "working",
-      "cost": 2,
-      "summary": "【新聞輿情特派員正式報到】已完成首份大 Boss 專屬全球情報早報與四大社群風向雷達，並於戰情網與 3D 新聞電視台同步開播！"
-    },
-    {
-      "id": "auto-settle-2026-11-26-us",
-      "time": "2026-11-26 22:51:31",
-      "agentId": "paper_fund_manager",
-      "agentName": "百萬模擬操盤手",
-      "status": "working",
-      "cost": 0,
-      "summary": "【🤖 2026-11-26 美股盤後／全日結算】總資產 NT$999,240 （當日 -881 / -0.09%｜累計 -760 / -0.08%）｜現金 NT$321,347｜摘要：【建倉】買進 3661.TW 世芯-KY 40股 @ 3,735.0 (投入 NT$149,613，目標 4,480 / 停損 3,480)"
-    },
-    {
-      "time": "2026-11-26 22:20:45",
-      "agentId": "office_steward",
-      "agentName": "集團總務長",
-      "status": "working",
-      "cost": 1,
-      "summary": "【手機版橫幅可收合優化完成】已為 3D 與 2D 辦公室雙雙換上單行 ~40px 極簡收合橫幅（手機預設自動收合，可隨時一鍵展開/收合），大幅釋放手機畫面空間！"
-    },
-    {
-      "time": "2026-11-26 22:05:08",
-      "agentId": "office_steward",
-      "agentName": "集團總務長",
-      "status": "working",
-      "cost": 3,
-      "summary": "【Three.js 真 3D 大富翁4改裝完工】已升級 WebGL 3D 立體棋盤島嶼、6 大 3D 地標、3D 擲骰子與跟拍小綿羊視角，同時保留 2D 經典版一鍵切換！"
-    },
-    {
-      "time": "2026-11-26 21:49:17",
-      "agentId": "office_steward",
-      "agentName": "集團總務長",
-      "status": "working",
-      "cost": 2,
-      "summary": "【大富翁4風格改裝完工】總部已全面換裝為經典《大富翁4》陽光棋盤城鎮、證交所紅漲綠跌大盤、黃金浮雕介面與小綿羊機車巡邏特效！"
-    },
-    {
-      "time": "2026-11-26 21:19:01",
-      "agentId": "paper_fund_manager",
-      "agentName": "百萬模擬操盤手",
-      "status": "working",
-      "cost": 0,
-      "summary": "已將 Stage 2 條件單與 SEC Form 4 美股高管雷達部署上線至戰情網，每日自動結算引擎已啟動 12% 現金紅線鎖。"
-    },
-    {
-      "time": "2026-11-26 21:18:34",
-      "agentId": "chief_risk_officer",
-      "agentName": "毒舌風控守門員",
-      "status": "idle",
-      "cost": 5,
-      "summary": "【PRO 風控終審簽核】核准 PLTR/中砂/日月光/Arista/旺矽列入條件單，直接退件光聖(-41.7%破年線)，抓包 SHMD 申報烏龍並鎖定 12% 現金保留紅線！"
     }
   ],
   "directives": [],
