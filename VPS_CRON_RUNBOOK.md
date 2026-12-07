@@ -26,14 +26,14 @@
 | **08:15** | 固定台灣時 | 週一～週五 | `alpha-stock-warroom` / `daily_nav_settlement.yml` | `mode=pre_tw`, `trigger_source=external_cron` | 台股盤前獨立早報 |
 | **08:20** | 固定台灣時 | 週一～週五 | `project-lifeblood-rpg-office` / `daily_office_sync.yml` | `slot=am`, `trigger_source=external_cron` | RPG 辦公室早報打卡同步 |
 | **09:00～13:20（每 20m）** | 固定台灣時 | 週一～週五 | `alpha-stock-warroom` / `intraday_sniper_radar.yml` | `mode=normal`, `trigger_source=auto_20m` | 台股盤中 20m 撮合與雷達（`11:20`/`13:20` 附美股夜盤風向） |
-| **13:50** | 固定台灣時 | 週一～週五 | `alpha-stock-warroom` / `daily_nav_settlement.yml` | `mode=post_tw`, `trigger_source=external_cron` | 台股盤後獨立結算專報 |
+| **13:50** | 固定台灣時 | 週一～週五 | `alpha-stock-warroom` / `daily_nav_settlement.yml` | `mode=post_tw` (`--market tw`) | 台股盤後獨立結算專報（盤前不跑結算） |
 | **13:55** | 固定台灣時 | 週一～週五 | `project-lifeblood-rpg-office` / `daily_office_sync.yml` | `slot=tw`, `trigger_source=external_cron` | RPG 辦公室台股盤後同步 |
 | **17:15** *(夏 16:15)* | `04:15 ET` | 週一～五 | `alpha-stock-warroom` / `intraday_sniper_radar.yml` | `mode=us_pre_yuanta` | 🆕 元大美股盤前開跑速覽（僅大幅跳空／破線觸發） |
+| **19:45** | 固定台灣時 | **週三 ＆ 週日** | `alpha-stock-warroom` / `boss_semiweekly_reaudit.yml` | `trigger_source=external_cron` | 二部台美 25 檔＋量子／機器人主題均線重算（避開 20:05 衝突） |
 | **21:00** *(夏 20:00)* | `08:00 ET` | 週一～週五 | `alpha-stock-warroom` / `daily_nav_settlement.yml` | `mode=pre_us`, `trigger_source=external_cron` | 美股盤前獨立戰略專報（含雙軌盤前報價＋元大提醒） |
 | **22:40～05:00（每 20m）** | `09:40~16:00 ET` | 美東週一～五 | `alpha-stock-warroom` / `intraday_sniper_radar.yml` | `mode=normal`, `trigger_source=auto_20m` | 美股正規盤 20m 盯盤（模擬倉嚴格僅限正規盤撮合） |
-| **05:30** *(夏 04:30)* | `16:30 ET` | 週二～六 | `alpha-stock-warroom` / `daily_nav_settlement.yml` | `mode=post_us`, `trigger_source=external_cron` | 美股盤後暨全日總結算（含盤後跳空異動標籤） |
+| **05:30** *(夏 04:30)* | `16:30 ET` | 週二～六 | `alpha-stock-warroom` / `daily_nav_settlement.yml` | `mode=post_us` (`--market us`) | 美股盤後暨全日總結算（美東交易日對齊＋不回滾台股） |
 | **05:35** *(夏 04:35)* | `16:35 ET` | 週二～六 | `project-lifeblood-rpg-office` / `daily_office_sync.yml` | `slot=us`, `trigger_source=external_cron` | RPG 辦公室美股盤後同步 |
-| **20:00** | 固定台灣時 | **週三 ＆ 週日** | `alpha-stock-warroom` / `boss_semiweekly_reaudit.yml` | `trigger_source=external_cron` | 二部台美股 25 檔均線重算與深度體檢 |
 | **每 20 分鐘 (:00/:20/:40)** | 24/7 | **每日 24/7** | `crypto-alpha-warroom` / `crypto_auto_settle.yml` | — | 三部百萬加密模擬倉撮合、停損與淨值結算 |
 
 ---
@@ -50,7 +50,7 @@ tail -n 30 ~/alpha-cron/cron.log
 # 檢視 crontab 是否仍在運行
 crontab -l | grep alpha_cron
 
-# 從 GitHub 拉取最新版腳本（支援自動美東夏冬令與 23/5 延長盤監控）
+# 從 GitHub 拉取最新版腳本（支援自動美東夏冬令、19:45 錯開與 23/5 延長盤監控）
 curl -fsSL https://raw.githubusercontent.com/howardKung/alpha-stock-warroom/main/external-cron/vps-cron/alpha_cron.sh -o ~/alpha-cron/alpha_cron.sh && chmod +x ~/alpha-cron/alpha_cron.sh
 
 # 若 Fine-Grained PAT 到期需更換
@@ -62,10 +62,12 @@ printf 'GH_PAT=%s\n' 'NEW_GITHUB_PAT' > ~/.alpha_cron.env && chmod 600 ~/.alpha_
 
 ---
 
-## 4. 事件型風暴觸發器 ＆ 美股 23/5 雙軌防線規格（2026-12-06 升級版）
+## 4. 事件型風暴觸發器 ＆ 美股 23/5 雙軌防線規格（2026-12-07 強化版）
 
-- **美股 23/5 雙軌隔離鐵律**：[`us_market_clock.py`](https://github.com/howardKung/alpha-stock-warroom/blob/main/scripts/us_market_clock.py) 自動依 `America/New_York` 切換夏冬令，並將「正規盤價 (`regularMarketPrice` ＋ 正規高低點)」與「盤前／盤後／夜盤 (`includePrePost=true`)」嚴格隔離——**模擬倉停損／條件單／NAV 永遠鎖定正規盤，絕不被夜盤薄量假插針洗出場**，延長盤專責提早預警與元大限價參考。
-- **8 大類 0-額度自動偵測**（[`check_storm_trigger.py`](https://github.com/howardKung/alpha-stock-warroom/blob/main/scripts/check_storm_trigger.py)，盤中 `:15`、延長盤 `04:20`/`18:35 ET` 與週末 `10:15`/`20:15` 巡檢；**24h 全域冷卻 ＋ 72h 同類防重複**）：
+- **美股 23/5 雙軌隔離與市場分帳鐵律**：
+  - [`us_market_clock.py`](https://github.com/howardKung/alpha-stock-warroom/blob/main/scripts/us_market_clock.py) 自動依 `America/New_York` 切換夏冬令，模擬倉停損／條件單／NAV 永遠鎖定正規盤。
+  - [`daily_settle.py`](https://github.com/howardKung/alpha-stock-warroom/blob/main/scripts/daily_settle.py) 嚴格只在 `post_tw` (`--market tw`) 與 `post_us` (`--market us`) 執行、`regularMarketPrice` 優先防快取回滾、且條件單同步套用大盤／VIX／FX 與 `20MA 正乖離 <= 15%` CRO 濾網。
+- **8 大類 0-額度自動偵測**（[`check_storm_trigger.py`](https://github.com/howardKung/alpha-stock-warroom/blob/main/scripts/check_storm_trigger.py)，盤中 `:15`、延長盤 `04:20`/`18:35 ET` 與週末 `10:15`/`20:15` 巡檢；**24h 全域冷卻 ＋ 72h 同類防重複**；**週末僅看 `BTC` ＋黑天鵝新聞、且週三／日例行重審前 12h 自動靜音非災難觸發**）：
   1. **總經衝擊**：`^TNX >= 5.00%`（且日漲 `>= +0.8%`）或 `>= 5.15%`；`^VIX >= 25` 或 `+15%`；`S&P <= -2.2%` / `費半 <= -4.0%` / `台股 <= -2.5%`
   2. **核心權值急殺**：當盤 `NVDA` / `2449.TW` / `8112.TW` 單日 `<= -6.0%`
   3. **匯率＆戰事原物料**：`USD/TWD >= 33.20`（`+0.35%`）或 `+0.8%/日`；原油 `CL=F >= +5%`；黃金 `GC=F >= +2.5%`

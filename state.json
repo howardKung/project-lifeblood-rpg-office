@@ -392,12 +392,23 @@
   ],
   "reports": [
     {
+      "id": "div2-arch-hardening-2026-12-07",
+      "time": "2026-12-07 09:00:00",
+      "agentId": "chief_risk_officer",
+      "agentName": "毒舌風控守門員",
+      "status": "working",
+      "cost": 0,
+      "pinned": false,
+      "summary": "【🛡️ 二部全面架構升級落地 (P0+P1+P2)】1) daily_settle.py 改為 --market tw|us|all 分市場收盤結算＋優先讀取 regularMarketPrice 杜絕台股回滾＋補齊 CRO 條件濾網，並清除 12/05 幽靈日誌與 12/07 誤結算；2) check_storm_trigger.py 週末自動略過閉市股價僅盯 BTC 與黑天鵝新聞＋週三/日例行重算前 12 小時抑制非災難喚醒；3) 週三/日 20:00 均線重算提前至 19:45 避開 20:05 衝突並同步重算主題觀察名單；4) intraday_advisor 與台股早報改為動態讀取 boss_watchlist 數據，戰情網新增延長盤 extBadge 與夜盤狀態列。"
+    },
+    {
       "id": "auto-news-2026-12-07-am",
       "time": "2026-12-07 08:20:11",
       "agentId": "news_social_radar",
       "agentName": "新聞輿情特派員",
       "status": "working",
       "cost": 0,
+      "pinned": false,
       "summary": "【📺 2026-12-07 台美股早報】頭條：告別「朝九晚四」！美股開啟23小時交易時代但華爾街大型機構不捧場 流動性與夜盤考驗並行｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[新聞] 共同社:日本央行告知政府 下週將升息至1.5%）｜Reddit 熱度領頭：$NVDA (266 則討論 / 24h -15%)"
     },
     {
@@ -848,7 +859,8 @@
         "usIntraday20mAutoDst": "ET Mon-Fri 09:40~16:00 (冬22:40~05:00/夏21:40~04:00 TWT, every 20m) -> alpha-stock-warroom/intraday_sniper_radar.yml (mode=normal, auto_20m)",
         "usPostMarket": "ET Mon-Fri 16:30 (冬05:30/夏04:30 TWT) -> alpha-stock-warroom/daily_nav_settlement.yml (mode=post_us)",
         "officeUsClose": "ET Mon-Fri 16:35 (冬05:35/夏04:35 TWT) -> project-lifeblood-rpg-office/daily_office_sync.yml (slot=us)",
-        "usPostShockWatch": "ET Mon-Fri 18:30 (冬07:30/夏06:30 TWT) -> alpha-stock-warroom/intraday_sniper_radar.yml (mode=us_post_watch)"
+        "usPostShockWatch": "ET Mon-Fri 18:30 (冬07:30/夏06:30 TWT) -> alpha-stock-warroom/intraday_sniper_radar.yml (mode=us_post_watch)",
+        "semiweeklyMaReaudit": "Wed/Sun 19:45 -> alpha-stock-warroom/boss_semiweekly_reaudit.yml (提前避開 20:05 衝突＋主題均線重算)"
       },
       "quickCommands": {
         "checkPat": "~/alpha-cron/alpha_cron.sh check",
@@ -964,16 +976,16 @@
       "desc": "配合元大 17:00 盤前開盤；僅於單股跳空 >=±3%／破線或 QQQ>=±1.5% 時推 Discord 提醒，限價單參考"
     },
     {
-      "time": "20:00",
+      "time": "19:45",
       "days": [
         "Wed",
         "Sun"
       ],
       "daysLabel": "週三 ＆ 週日",
-      "title": "📋 台美股 25 檔深度均線體檢",
+      "title": "📋 台美股 25 檔＋主題均線深度體檢",
       "engine": "Contabo VPS",
       "division": "二部深度",
-      "desc": "自動重抓 1 年 K 線重算 25 檔 20/50/200MA、更新戰情網並推播健檢報告"
+      "desc": "提前至 19:45 避開 20:05 衝突；自動重抓 1 年 K 線重算 25 檔＋主題觀察名單 20/50/200MA、更新戰情網並推播健檢報告"
     },
     {
       "time": "20:05",
@@ -1080,7 +1092,7 @@
       "title": "🚨 二部 8 大類風暴／延長盤異動自動重審",
       "engine": "Contabo VPS · 0額度偵測 ➔ agy AI",
       "division": "二部深度",
-      "desc": "平時 0 額度巡檢；除美債破5%、VIX>=25、大盤/費半急殺與黑天鵝新聞外，新增第 8 類延長／夜盤高門檻預警（NVDA <=-6% 或催化下 <=-3.5% / QQQ <=-2.5%）"
+      "desc": "平時 0 額度巡檢；除美債破5%、VIX>=25、大盤/費半急殺與黑天鵝新聞外，含第 8 類延長／夜盤高門檻預警；週末僅看 BTC 與黑天鵝新聞＋週三/日例行重算前 12h 自動抑制非災難喚醒"
     },
     {
       "time": "偶數小時 :35 (24/7)",
