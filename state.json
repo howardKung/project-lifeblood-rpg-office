@@ -412,6 +412,15 @@
   ],
   "reports": [
     {
+      "id": "ai-reaudit-2026-12-11",
+      "time": "2026-12-11 01:18:00",
+      "agentId": "cro_guard",
+      "agentName": "PRO 毒舌風控官",
+      "status": "done",
+      "cost": 0,
+      "summary": "🚨【VIX恐慌飆升(23.93, +15.4%)深度重審】美股 6 檔破防(NVDA $126.82 逼近 $125 死線 / BE $183.61 破月線 / QCOM / AXTI / OKLO / APLD)，SPCX ($139.15) 唯一紅盤守月線；台股 8422/2420 逢彈減碼，2449/00991A/2329/3037 破防汰弱；模擬倉 NAV NT$1,018,608 (+1.86%, Alpha +3.88%) 保留 53.3% 現金護城河，嚴禁左側接刀！"
+    },
+    {
       "id": "auto-news-2026-12-10-tw",
       "time": "2026-12-10 13:55:10",
       "agentId": "news_social_radar",
