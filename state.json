@@ -121,9 +121,9 @@
       "isBoss": false,
       "quota": 79,
       "maxQuota": 100,
-      "tasksCompleted": 6,
+      "tasksCompleted": 7,
       "currentTask": "【0-額度跨二三部復盤】二部:YELLOW(14日 🔴1/🟡2 · 待審提案2)｜三部:YELLOW(14日 🔴3/🟡2 · 待審提案2)",
-      "lastUpdate": "2026-12-11 13:55:09",
+      "lastUpdate": "2026-12-12 05:35:14",
       "color": "#14b8a6",
       "shirt": "#0f766e",
       "hair": "#0f172a",
@@ -301,9 +301,9 @@
       "isBoss": false,
       "quota": 79,
       "maxQuota": 100,
-      "tasksCompleted": 22,
-      "currentTask": "【0-額度自動排程】最新總淨值 NT$998,226 (-0.18%｜🏆 vs 0050 超額報酬 +7.17%)｜現金 NT$775,069｜持倉 3 檔・條件單 1 檔",
-      "lastUpdate": "2026-12-11 13:55:09",
+      "tasksCompleted": 23,
+      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,004,471 (+0.45%｜🏆 vs 0050 超額報酬 +7.80%)｜現金 NT$775,069｜持倉 3 檔・條件單 1 檔",
+      "lastUpdate": "2026-12-12 05:35:14",
       "color": "#22c55e",
       "shirt": "#15803d",
       "hair": "#0f172a",
@@ -322,9 +322,9 @@
       "isBoss": false,
       "quota": 79,
       "maxQuota": 100,
-      "tasksCompleted": 28,
-      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：仁寶量子運算技術取得新進展 邁向真實量子電腦驗證｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (1063 則討論 / 24h -10%)",
-      "lastUpdate": "2026-12-11 13:55:09",
+      "tasksCompleted": 29,
+      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：智慧創新算力中心預計2029年啟用 國科會：為台灣下階段AI發展奠定基礎｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (822 則討論 / 24h -32%)",
+      "lastUpdate": "2026-12-12 05:35:14",
       "color": "#f43f5e",
       "shirt": "#e11d48",
       "hair": "#451a03"
@@ -401,9 +401,9 @@
       "isBoss": false,
       "quota": 79,
       "maxQuota": 100,
-      "tasksCompleted": 13,
-      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$961,973 (-3.80%｜🏆 vs BTC +14.67%)｜防爆現金 NT$664,964｜持倉 2 檔・條件單 3 檔",
-      "lastUpdate": "2026-12-11 13:55:09",
+      "tasksCompleted": 14,
+      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$965,645 (-3.44%｜🏆 vs BTC +14.93%)｜防爆現金 NT$664,964｜持倉 2 檔・條件單 3 檔",
+      "lastUpdate": "2026-12-12 05:35:14",
       "color": "#c084fc",
       "shirt": "#6b21a8",
       "hair": "#0f172a",
@@ -411,6 +411,42 @@
     }
   ],
   "reports": [
+    {
+      "id": "auto-news-2026-12-12-us",
+      "time": "2026-12-12 05:35:14",
+      "agentId": "news_social_radar",
+      "agentName": "新聞輿情特派員",
+      "status": "working",
+      "cost": 0,
+      "summary": "【📺 2026-12-12 美股夜盤風向】頭條：智慧創新算力中心預計2029年啟用 國科會：為台灣下階段AI發展奠定基礎｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：Re: [請益] 大盤正2是投資還是投機）｜Reddit 熱度領頭：$NVDA (822 則討論 / 24h -32%)"
+    },
+    {
+      "id": "auto-calibrator-2026-12-12",
+      "time": "2026-12-12 05:35:14",
+      "agentId": "strategy_calibrator",
+      "agentName": "策略復盤校準官",
+      "status": "working",
+      "cost": 0,
+      "summary": "🧭【跨二三部策略復盤】二部=YELLOW（14日 🔴1/🟡2 · 提案 2）｜三部=YELLOW（14日 🔴3/🟡2 · 提案 2）｜只記帳提案不自動改規則"
+    },
+    {
+      "id": "auto-crypto-2026-12-12-am",
+      "time": "2026-12-12 05:35:14",
+      "agentId": "crypto_paper_trader",
+      "agentName": "加密百萬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$965,645（累計 -34,355 / -3.44%｜🏆 vs BTC +14.93%）｜防爆現金 NT$664,964 (68.9%)"
+    },
+    {
+      "id": "auto-settle-2026-12-11-us",
+      "time": "2026-12-12 05:35:14",
+      "agentId": "paper_fund_manager",
+      "agentName": "百萬模擬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "【🤖 2026-12-11 美股盤後／全日結算】總資產 NT$1,004,471 （當日 -11,665 / -1.15%｜累計 +4,471 / +0.45%｜🏆 vs 0050 超額報酬 +7.80%）｜現金 NT$775,069｜摘要：🛑【尾盤確認破線停損成交】賣出 8299.TWO 群聯 60股 @ 1545.0（已實現損益 NT$-5,649）"
+    },
     {
       "id": "auto-news-2026-12-11-tw",
       "time": "2026-12-11 13:55:09",
@@ -738,42 +774,6 @@
       "status": "working",
       "cost": 0,
       "summary": "🧭【跨二三部策略復盤】二部=YELLOW（14日 🔴0/🟡1 · 提案 0）｜三部=RED（14日 🔴2/🟡0 · 提案 1）｜只記帳提案不自動改規則"
-    },
-    {
-      "id": "auto-crypto-2026-12-08-am",
-      "time": "2026-12-08 08:20:12",
-      "agentId": "crypto_paper_trader",
-      "agentName": "加密百萬操盤手",
-      "status": "working",
-      "cost": 0,
-      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$968,068（累計 -31,932 / -3.19%｜🏆 vs BTC +14.13%）｜防爆現金 NT$664,964 (68.7%)"
-    },
-    {
-      "id": "auto-news-2026-12-07-tw",
-      "time": "2026-12-07 13:55:08",
-      "agentId": "news_social_radar",
-      "agentName": "新聞輿情特派員",
-      "status": "working",
-      "cost": 0,
-      "summary": "【📺 2026-12-07 盤後輿情速報】頭條：台股操盤人筆記--無差別下跌後，反彈將由獲利分出高下｜PTT 股版風向：🥶 散戶恐慌悲觀 (25% 偏多) · 往往對應短線清洗浮額低點（熱門：[閒聊] 今天台股大爆崩，散戶圖走到哪了）｜Reddit 熱度領頭：$NVDA (321 則討論 / 24h +65%)"
-    },
-    {
-      "id": "auto-crypto-2026-12-07-tw",
-      "time": "2026-12-07 13:55:08",
-      "agentId": "crypto_paper_trader",
-      "agentName": "加密百萬操盤手",
-      "status": "working",
-      "cost": 0,
-      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$969,351（累計 -30,649 / -3.06%｜🏆 vs BTC +13.72%）｜防爆現金 NT$664,964 (68.6%)"
-    },
-    {
-      "id": "auto-settle-2026-12-07-tw",
-      "time": "2026-12-07 13:55:08",
-      "agentId": "paper_fund_manager",
-      "agentName": "百萬模擬操盤手",
-      "status": "working",
-      "cost": 0,
-      "summary": "【🤖 2026-12-07 台股盤後結算】總資產 NT$1,019,372 （當日 -33,240 / -3.16%｜累計 +19,372 / +1.94%｜🏆 vs 0050 超額報酬 +3.37%）｜現金 NT$492,033｜摘要：🛑【尾盤確認破線停損成交】賣出 3017.TW 奇鋐 50股 @ 2570.0（已實現損益 NT$-12,018）"
     }
   ],
   "directives": [],
