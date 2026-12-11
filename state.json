@@ -122,8 +122,8 @@
       "quota": 79,
       "maxQuota": 100,
       "tasksCompleted": 6,
-      "currentTask": "【0-額度跨二三部復盤】二部:GREEN(14日 🔴1/🟡1 · 待審提案2)｜三部:YELLOW(14日 🔴3/🟡1 · 待審提案2)",
-      "lastUpdate": "2026-12-11 05:35:10",
+      "currentTask": "【0-額度跨二三部復盤】二部:GREEN(14日 🔴1/🟡1 · 待審提案2)｜三部:YELLOW(14日 🔴3/🟡2 · 待審提案2)",
+      "lastUpdate": "2026-12-11 08:20:12",
       "color": "#14b8a6",
       "shirt": "#0f766e",
       "hair": "#0f172a",
@@ -303,7 +303,7 @@
       "maxQuota": 100,
       "tasksCompleted": 21,
       "currentTask": "【0-額度自動排程】最新總淨值 NT$1,016,136 (+1.61%｜🏆 vs 0050 超額報酬 +3.63%)｜現金 NT$542,444｜持倉 6 檔・條件單 1 檔",
-      "lastUpdate": "2026-12-11 05:35:10",
+      "lastUpdate": "2026-12-11 08:20:12",
       "color": "#22c55e",
       "shirt": "#15803d",
       "hair": "#0f172a",
@@ -322,9 +322,9 @@
       "isBoss": false,
       "quota": 79,
       "maxQuota": 100,
-      "tasksCompleted": 26,
-      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：〈台股盤前要聞〉台積電11月營收5619億元寫同期高、技嘉回應AI伺服器轉運風波：合法合規、｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (1194 則討論 / 24h +14%)",
-      "lastUpdate": "2026-12-11 05:35:10",
+      "tasksCompleted": 27,
+      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：台積電領軍先進封裝、鴻海整機組裝！輝達CPO供應鏈名單公開｜PTT：🔥 散戶極度亢奮 (100% 偏多) · CRO｜Reddit：$NVDA (1021 則討論 / 24h -17%)",
+      "lastUpdate": "2026-12-11 08:20:12",
       "color": "#f43f5e",
       "shirt": "#e11d48",
       "hair": "#451a03"
@@ -402,8 +402,8 @@
       "quota": 79,
       "maxQuota": 100,
       "tasksCompleted": 12,
-      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$964,883 (-3.51%｜🏆 vs BTC +13.84%)｜防爆現金 NT$664,964｜持倉 2 檔・條件單 3 檔",
-      "lastUpdate": "2026-12-11 05:35:10",
+      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$962,697 (-3.73%｜🏆 vs BTC +14.31%)｜防爆現金 NT$664,964｜持倉 2 檔・條件單 3 檔",
+      "lastUpdate": "2026-12-11 08:20:12",
       "color": "#c084fc",
       "shirt": "#6b21a8",
       "hair": "#0f172a",
@@ -411,6 +411,15 @@
     }
   ],
   "reports": [
+    {
+      "id": "auto-news-2026-12-11-am",
+      "time": "2026-12-11 08:20:12",
+      "agentId": "news_social_radar",
+      "agentName": "新聞輿情特派員",
+      "status": "working",
+      "cost": 0,
+      "summary": "【📺 2026-12-11 台美股早報】頭條：台積電領軍先進封裝、鴻海整機組裝！輝達CPO供應鏈名單公開｜PTT 股版風向：🔥 散戶極度亢奮 (100% 偏多) · CRO 警示：留意追高反指標！（熱門：[新聞] 外資加速撤離 陳嘉偉:「亞洲金融風暴2.0）｜Reddit 熱度領頭：$NVDA (1021 則討論 / 24h -17%)"
+    },
     {
       "id": "auto-news-2026-12-11-us",
       "time": "2026-12-11 05:35:10",
@@ -422,25 +431,25 @@
     },
     {
       "id": "auto-calibrator-2026-12-11",
-      "time": "2026-12-11 05:35:10",
+      "time": "2026-12-11 08:20:12",
       "agentId": "strategy_calibrator",
       "agentName": "策略復盤校準官",
       "status": "working",
       "cost": 0,
-      "summary": "🧭【跨二三部策略復盤】二部=GREEN（14日 🔴1/🟡1 · 提案 2）｜三部=YELLOW（14日 🔴3/🟡1 · 提案 2）｜只記帳提案不自動改規則"
+      "summary": "🧭【跨二三部策略復盤】二部=GREEN（14日 🔴1/🟡1 · 提案 2）｜三部=YELLOW（14日 🔴3/🟡2 · 提案 2）｜只記帳提案不自動改規則"
     },
     {
       "id": "auto-crypto-2026-12-11-am",
-      "time": "2026-12-11 05:35:10",
+      "time": "2026-12-11 08:20:12",
       "agentId": "crypto_paper_trader",
       "agentName": "加密百萬操盤手",
       "status": "working",
       "cost": 0,
-      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$964,883（累計 -35,117 / -3.51%｜🏆 vs BTC +13.84%）｜防爆現金 NT$664,964 (68.9%)"
+      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$962,697（累計 -37,303 / -3.73%｜🏆 vs BTC +14.31%）｜防爆現金 NT$664,964 (69.1%)"
     },
     {
       "id": "auto-settle-2026-12-10-us",
-      "time": "2026-12-11 05:35:10",
+      "time": "2026-12-11 08:20:12",
       "agentId": "paper_fund_manager",
       "agentName": "百萬模擬操盤手",
       "status": "working",
@@ -767,16 +776,6 @@
       "cost": 0,
       "pinned": false,
       "summary": "🧭【新職務報到｜跨二三部策略復盤校準官正式上工】每日 08:05（三部加密）與 08:25（二部台美股）執行 0-額度事後復盤對答案，週日 09:00/09:05 彙整雙部週復盤成績單，並將誤差帳本同步併入週三/日 20:05 現有 AI 深度重審；遵守三權分立鐵律「只記帳提案、絕不擅自改規則」，異常警報與提案將主動推播至專屬 Discord 頻道。"
-    },
-    {
-      "id": "div2-arch-hardening-2026-12-07",
-      "time": "2026-12-07 09:00:00",
-      "agentId": "chief_risk_officer",
-      "agentName": "毒舌風控守門員",
-      "status": "working",
-      "cost": 0,
-      "pinned": false,
-      "summary": "【🛡️ 二部全面架構升級落地 (P0+P1+P2)】1) daily_settle.py 改為 --market tw|us|all 分市場收盤結算＋優先讀取 regularMarketPrice 杜絕台股回滾＋補齊 CRO 條件濾網，並清除 12/05 幽靈日誌與 12/07 誤結算；2) check_storm_trigger.py 週末自動略過閉市股價僅盯 BTC 與黑天鵝新聞＋週三/日例行重算前 12 小時抑制非災難喚醒；3) 週三/日 20:00 均線重算提前至 19:45 避開 20:05 衝突並同步重算主題觀察名單；4) intraday_advisor 與台股早報改為動態讀取 boss_watchlist 數據，戰情網新增延長盤 extBadge 與夜盤狀態列。"
     }
   ],
   "directives": [],
