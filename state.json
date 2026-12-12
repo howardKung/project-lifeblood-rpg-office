@@ -381,9 +381,9 @@
       "isBoss": false,
       "quota": 79,
       "maxQuota": 100,
-      "tasksCompleted": 5,
-      "currentTask": "完成 2026-12-11 極度恐慌(F&G=5)深度重審：嚴守 69.1% 防爆現金(Alpha +13.93%)，PAXG/ETH 續抱不攤平，微調 LINK($8.45)/SOL($66.8) 右側突破單、BNB 維持 $528",
-      "lastUpdate": "2026-12-11 10:35:00",
+      "tasksCompleted": 6,
+      "currentTask": "完成 2026-12-12 重大新聞催化(黃金不可被駭×Ledger私鑰漏洞)深度重審：校準官首見GREEN(0誤差)，嚴守68.8%防爆現金(Alpha +13.87%)，PAXG站回20MA續抱、ETH(,260寬停損)不攤平，微調LINK(.38)/SOL(6.2)右側突破單",
+      "lastUpdate": "2026-12-12 10:35:00",
       "color": "#f59e0b",
       "shirt": "#b45309",
       "hair": "#18181b",
@@ -411,6 +411,16 @@
     }
   ],
   "reports": [
+    {
+      "id": "crypto-ai-reaudit-2026-12-12",
+      "time": "2026-12-12 10:35:00",
+      "agentId": "crypto_risk_officer",
+      "agentName": "加密毒舌風控官",
+      "status": "done",
+      "cost": 0,
+      "pinned": true,
+      "summary": "🪙🚨【加密重大新聞催化/風險深度重審】黃金「無法被駭」× Ledger 7款應用私鑰漏洞共振，PAXG(,706.5, +1.71%) 率先站回 20MA 續任避險核心！F&G=7、穩定幣 30d -2.42%，0 檔正乖離>15% 嚴守 68.8% 防爆現金(NT64,964｜Alpha vs BTC +13.87%)。校準官今日首見 GREEN(0誤差)，NEAR 續跌至 .552 印證停損價值；ETH 續抱不攤平(,260寬停損)，微調 LINK(.38)/SOL(6.2) 右側突破單，BNB 維持 28 從嚴把關。"
+    },
     {
       "id": "auto-news-2026-12-12-us",
       "time": "2026-12-12 05:35:14",
@@ -653,7 +663,7 @@
       "agentName": "加密毒舌風控官 CRO",
       "status": "working",
       "cost": 0,
-      "pinned": true,
+      "pinned": false,
       "summary": "🪙🚨【三部事件觸發深度風控重審｜幣安資安風險 × F&G=5 極端恐慌】① 觸發新聞「GCSA洞察: 幣安Binance安全漏洞背後」、量子破解恐慌餘波及 GameStop 清倉 BTC，F&G 下探 5(7日均7.7)、穩定幣 30d 仍失血 -3.40%，嚴守 68.9% 防爆現金(NT$664,964) 絕不左側接刀！② 全市場 0 檔乖離 20MA >15%，11 檔加密資產壓制於三線之下；BTC($47,400) 資費微負 -0.5% APR、ETH($1,425.78) 資費歸零。③ 持倉 PAXG(+1.98%, 站上20MA) 與 ETH($1,260 寬停損不移動亦不攤平) 續抱。④ 右側突破單微調 LINK($8.55, R/R=2.23)/SOL($67.8, R/R=2.30)，BNB 因幣安資安新聞維持 $528.0(高於20MA +1.74%) 從嚴把關。NAV NT$965,517 (🏆 vs BTC +13.88%)；復盤反思 NEAR 停損洗盤與 ETH 左側進場承壓。(詳見 crypto-ai-reaudit-2026-12-09.md)"
     },
     {
