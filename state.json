@@ -412,6 +412,16 @@
   ],
   "reports": [
     {
+      "id": "ai-reaudit-2026-12-13",
+      "time": "2026-12-13 20:05:00",
+      "agentId": "cro_guard",
+      "agentName": "PRO 毒舌風控官",
+      "status": "done",
+      "cost": 0,
+      "pinned": true,
+      "summary": "🧭🚨【每週例行深度 AI 重審】^TWII 跌至 36,814(週-10.1%)，台股僅 8422(22.85) 站上月線並觸 22.8 減碼區，7 檔破防(8112/2428新破)；美股 6 檔破防(APLD/BE破極限、NVDA距$125僅2%)，MUU($13.68)逼近$14清倉線。百萬模擬倉 NAV NT$1,004,471(+0.45%)、Alpha +7.80%、77.2%防爆現金完美避險；校準官今日 GREEN(7 Good Calls)，2 案規則維持待審不擅改。"
+    },
+    {
       "id": "crypto-ai-reaudit-2026-12-12",
       "time": "2026-12-12 10:35:00",
       "agentId": "crypto_risk_officer",
