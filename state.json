@@ -121,9 +121,9 @@
       "isBoss": false,
       "quota": 79,
       "maxQuota": 100,
-      "tasksCompleted": 8,
+      "tasksCompleted": 9,
       "currentTask": "【0-額度跨二三部復盤】二部:GREEN(14日 🔴1/🟡2 · 待審提案2)｜三部:GREEN(14日 🔴3/🟡2 · 待審提案2)",
-      "lastUpdate": "2026-12-14 13:55:09",
+      "lastUpdate": "2026-12-15 05:35:09",
       "color": "#14b8a6",
       "shirt": "#0f766e",
       "hair": "#0f172a",
@@ -301,9 +301,9 @@
       "isBoss": false,
       "quota": 79,
       "maxQuota": 100,
-      "tasksCompleted": 24,
-      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,004,679 (+0.47%｜🏆 vs 0050 超額報酬 +6.85%)｜現金 NT$775,069｜持倉 3 檔・條件單 1 檔",
-      "lastUpdate": "2026-12-14 13:55:09",
+      "tasksCompleted": 25,
+      "currentTask": "【0-額度自動排程】最新總淨值 NT$998,477 (-0.15%｜🏆 vs 0050 超額報酬 +6.23%)｜現金 NT$775,069｜持倉 3 檔・條件單 1 檔",
+      "lastUpdate": "2026-12-15 05:35:09",
       "color": "#22c55e",
       "shirt": "#15803d",
       "hair": "#0f172a",
@@ -322,9 +322,9 @@
       "isBoss": false,
       "quota": 79,
       "maxQuota": 100,
-      "tasksCompleted": 31,
-      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：〈焦點股〉光通訊一片全倒慘綠 華星光、統新亮燈跌停板｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (239 則討論 / 24h +103%)",
-      "lastUpdate": "2026-12-14 13:55:09",
+      "tasksCompleted": 32,
+      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：〈台股盤前要聞〉國泰金前11月賺1184億元、友達華亞廠處理完畢、外資終止連6賣轉買249億｜PTT：⚖️ 散戶多空分歧 (50% 偏多) · 籌碼換｜Reddit：$NVDA (581 則討論 / 24h +301%)",
+      "lastUpdate": "2026-12-15 05:35:09",
       "color": "#f43f5e",
       "shirt": "#e11d48",
       "hair": "#451a03"
@@ -401,9 +401,9 @@
       "isBoss": false,
       "quota": 79,
       "maxQuota": 100,
-      "tasksCompleted": 16,
-      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$966,651 (-3.33%｜🏆 vs BTC +13.87%)｜防爆現金 NT$664,964｜持倉 2 檔・條件單 3 檔",
-      "lastUpdate": "2026-12-14 13:55:09",
+      "tasksCompleted": 17,
+      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$961,478 (-3.85%｜🏆 vs BTC +14.94%)｜防爆現金 NT$664,964｜持倉 2 檔・條件單 3 檔",
+      "lastUpdate": "2026-12-15 05:35:09",
       "color": "#c084fc",
       "shirt": "#6b21a8",
       "hair": "#0f172a",
@@ -511,6 +511,42 @@
     }
   ],
   "reports": [
+    {
+      "id": "auto-news-2026-12-15-us",
+      "time": "2026-12-15 05:35:09",
+      "agentId": "news_social_radar",
+      "agentName": "新聞輿情特派員",
+      "status": "working",
+      "cost": 0,
+      "summary": "【📺 2026-12-15 美股夜盤風向】頭條：〈台股盤前要聞〉國泰金前11月賺1184億元、友達華亞廠處理完畢、外資終止連6賣轉買249億元｜PTT 股版風向：⚖️ 散戶多空分歧 (50% 偏多) · 籌碼換手震盪期（熱門：[新聞] 中芯共同創辦人：陸廠、台積技術差 擴至5）｜Reddit 熱度領頭：$NVDA (581 則討論 / 24h +301%)"
+    },
+    {
+      "id": "auto-calibrator-2026-12-15",
+      "time": "2026-12-15 05:35:09",
+      "agentId": "strategy_calibrator",
+      "agentName": "策略復盤校準官",
+      "status": "working",
+      "cost": 0,
+      "summary": "🧭【跨二三部策略復盤】二部=GREEN（14日 🔴1/🟡2 · 提案 2）｜三部=GREEN（14日 🔴3/🟡2 · 提案 2）｜只記帳提案不自動改規則"
+    },
+    {
+      "id": "auto-crypto-2026-12-15-am",
+      "time": "2026-12-15 05:35:09",
+      "agentId": "crypto_paper_trader",
+      "agentName": "加密百萬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$961,478（累計 -38,522 / -3.85%｜🏆 vs BTC +14.94%）｜防爆現金 NT$664,964 (69.2%)"
+    },
+    {
+      "id": "auto-settle-2026-12-14-us",
+      "time": "2026-12-15 05:35:09",
+      "agentId": "paper_fund_manager",
+      "agentName": "百萬模擬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "【🤖 2026-12-14 美股盤後／全日結算】總資產 NT$998,477 （當日 -5,994 / -0.60%｜累計 -1,523 / -0.15%｜🏆 vs 0050 超額報酬 +6.23%）｜現金 NT$775,069｜摘要：今日無觸發停損/停利或新條件單，現有 3 檔核心與對沖部位續抱追蹤中。"
+    },
     {
       "id": "div4-launch-2026-12-14",
       "time": "2026-12-15 00:22:07",
@@ -840,52 +876,6 @@
       "status": "working",
       "cost": 0,
       "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$966,696（累計 -33,304 / -3.33%｜🏆 vs BTC +13.62%）｜防爆現金 NT$664,964 (68.8%)"
-    },
-    {
-      "id": "auto-settle-2026-12-09-tw",
-      "time": "2026-12-09 13:55:10",
-      "agentId": "paper_fund_manager",
-      "agentName": "百萬模擬操盤手",
-      "status": "working",
-      "cost": 0,
-      "summary": "【🤖 2026-12-09 台股盤後結算】總資產 NT$1,017,799 （當日 -2,066 / -0.20%｜累計 +17,799 / +1.78%｜🏆 vs 0050 超額報酬 +4.50%）｜現金 NT$542,444｜摘要：今日無觸發停損/停利或新條件單，現有 6 檔核心與對沖部位續抱追蹤中。"
-    },
-    {
-      "id": "crypto-ai-reaudit-2026-12-09",
-      "time": "2026-12-09 10:36:00",
-      "agentId": "crypto_risk_officer",
-      "agentName": "加密毒舌風控官 CRO",
-      "status": "working",
-      "cost": 0,
-      "pinned": false,
-      "summary": "🪙🚨【三部事件觸發深度風控重審｜幣安資安風險 × F&G=5 極端恐慌】① 觸發新聞「GCSA洞察: 幣安Binance安全漏洞背後」、量子破解恐慌餘波及 GameStop 清倉 BTC，F&G 下探 5(7日均7.7)、穩定幣 30d 仍失血 -3.40%，嚴守 68.9% 防爆現金(NT$664,964) 絕不左側接刀！② 全市場 0 檔乖離 20MA >15%，11 檔加密資產壓制於三線之下；BTC($47,400) 資費微負 -0.5% APR、ETH($1,425.78) 資費歸零。③ 持倉 PAXG(+1.98%, 站上20MA) 與 ETH($1,260 寬停損不移動亦不攤平) 續抱。④ 右側突破單微調 LINK($8.55, R/R=2.23)/SOL($67.8, R/R=2.30)，BNB 因幣安資安新聞維持 $528.0(高於20MA +1.74%) 從嚴把關。NAV NT$965,517 (🏆 vs BTC +13.88%)；復盤反思 NEAR 停損洗盤與 ETH 左側進場承壓。(詳見 crypto-ai-reaudit-2026-12-09.md)"
-    },
-    {
-      "id": "auto-news-2026-12-09-am",
-      "time": "2026-12-09 08:20:10",
-      "agentId": "news_social_radar",
-      "agentName": "新聞輿情特派員",
-      "status": "working",
-      "cost": 0,
-      "summary": "【📺 2026-12-09 台美股早報】頭條：營收速報 - 2026年12月9日台股中小型公司11月營收一覽（新增750家）｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[新聞] 主計總處：今年通膨估2.07％ 相對平穩）｜Reddit 熱度領頭：$NVDA (877 則討論 / 24h -27%)"
-    },
-    {
-      "id": "auto-news-2026-12-09-us",
-      "time": "2026-12-09 05:35:09",
-      "agentId": "news_social_radar",
-      "agentName": "新聞輿情特派員",
-      "status": "working",
-      "cost": 0,
-      "summary": "【📺 2026-12-09 美股夜盤風向】頭條：〈台股盤前要聞〉11月CPI連7月突破通膨警戒、外資連四天減碼台積電｜PTT 股版風向：🥶 散戶恐慌悲觀 (33% 偏多) · 往往對應短線清洗浮額低點（熱門：[情報] 115年12月08日信用交易統計）｜Reddit 熱度領頭：$NVDA (861 則討論 / 24h -24%)"
-    },
-    {
-      "id": "auto-calibrator-2026-12-09",
-      "time": "2026-12-09 08:20:10",
-      "agentId": "strategy_calibrator",
-      "agentName": "策略復盤校準官",
-      "status": "working",
-      "cost": 0,
-      "summary": "🧭【跨二三部策略復盤】二部=RED（14日 🔴1/🟡1 · 提案 2）｜三部=RED（14日 🔴3/🟡0 · 提案 2）｜只記帳提案不自動改規則"
     }
   ],
   "directives": [],
