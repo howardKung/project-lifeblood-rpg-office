@@ -362,9 +362,12 @@
 
     .div-columns {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
       align-items: start;
+    }
+    @media (max-width: 1220px) {
+      .div-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     .div-panel {
       background: var(--card);
@@ -737,11 +740,12 @@
       <div class="toolbar no-export">
         <div class="toolbar-row">
           <div class="pill-row">
-            <button type="button" data-dept="all" class="filter-btn dept-btn active">全部部門 (17)</button>
+            <button type="button" data-dept="all" class="filter-btn dept-btn active">全部部門 (22)</button>
             <button type="button" data-dept="hq" class="filter-btn dept-btn">🏛️ 總部中樞 (3)</button>
             <button type="button" data-dept="cashflow" class="filter-btn dept-btn">💰 一部金流 (4)</button>
             <button type="button" data-dept="stock" class="filter-btn dept-btn">📈 二部股市 (6)</button>
             <button type="button" data-dept="crypto" class="filter-btn dept-btn">🪙 三部加密 (4)</button>
+            <button type="button" data-dept="quant_lab" class="filter-btn dept-btn">🧪 四部量化 (5)</button>
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
             <button type="button" id="mobileFilterToggle" class="nav-btn mobile-only">🔍 篩選與搜尋</button>
@@ -779,7 +783,7 @@
 
     <!-- Export Footer -->
     <footer class="export-footer export-only">
-      <span>🏛️ Antigravity 三事業部集團總部 · 17 編制角色與 0-額度自動化架構</span>
+      <span>🏛️ Antigravity 四事業部集團總部 · 22 編制角色與 0-額度自動化架構</span>
       <span>🌐 https://howardkung.github.io/project-lifeblood-rpg-office/org-chart.html</span>
     </footer>
 
@@ -1275,6 +1279,143 @@
         tools: ["crypto_daily_settle.py", "crypto_auto_settle.yml", "send_discord_alert.py", "crypto_portfolio.json"],
         redlines: ["0 真實資金下單與 0 AI 額度消耗", "強制執行 4h 同幣冷卻與純現貨 0.1% 摩擦成本", "嚴守 20%+ 防爆現金門檻"],
         outputs: ["加密戰情網 (crypto-alpha-warroom)", "每日加密結算報告", "Discord div3 即時觸價與早晚報"]
+      },
+      {
+        id: "quant_alpha_architect",
+        name: "量化策略架構師",
+        englishRole: "量化四部 · 高勝率數學規則設計（台美股日線／加密4H）",
+        emoji: "🧪",
+        division: "quant_lab",
+        divisionLabel: "第四事業部：量化策略研究院",
+        tier: 2,
+        isSubDept: false,
+        reportsTo: "Antigravity 總管",
+        brainBadge: "⚡ FLASH 輕快",
+        brainKeys: ["flash"],
+        accentVar: "--c2",
+        whatSummary: "將台股／美股日線（3~15 天短波段）與加密日線／4H 之高勝率均值回歸與順勢回踩假說，轉化為 100% 無模糊空間的可編碼數學進出場規則。",
+        howSummary: "嚴守純現貨零槓桿與目標勝率 ≥ 70% ＋ PF ≥ 1.6，輸出規格給數據回測工程師進行零未來函數驗證，完全隔離於二部／三部。",
+        whatDetails: [
+          "設計天生高勝率的純現貨做多結構（長多體制超賣均值回歸、布林下軌止跌反彈、三連黑急殺回測支撐等）。",
+          "為台股（高稅費 0.635%）、美股（低摩擦 0.15%）與加密 4H（防插針）分別量身定做不同出場與停損規格。"
+        ],
+        howSteps: [
+          "提出具體可量化假說與參數範圍，嚴禁主觀模糊條件。",
+          "交付給數據回測工程師進行 IS 65% / OOS 35% 切分與參數高原測試。",
+          "依毒舌驗證官退件處方進行架構級迭代，嚴禁盲目暴力調參。"
+        ],
+        tools: ["quant-strategy-lab/strategies", "backtest_engine.py"],
+        redlines: ["與二部/三部 100% 獨立隔離絕不混用", "純現貨做多零槓桿", "必含硬停損與時間停損，嚴禁凹單刷勝率"],
+        outputs: ["高勝率可編碼策略規格書", "跨市場多週期實驗組設計"]
+      },
+      {
+        id: "cross_market_data_engineer",
+        name: "數據回測工程師",
+        englishRole: "量化四部 · 0-額度無未來函數回測與 Walk-Forward 引擎",
+        emoji: "⚙️",
+        division: "quant_lab",
+        divisionLabel: "第四事業部：量化策略研究院",
+        tier: 2,
+        isSubDept: false,
+        reportsTo: "Antigravity 總管",
+        brainBadge: "🤖 0-額度 Python ＋ ⚡ FLASH",
+        brainKeys: ["zero", "flash"],
+        accentVar: "--c2",
+        whatSummary: "使用 100% 免費公開數據（Yahoo Finance / Binance Vision）打造零外部依賴、零未來函數跨市場回測引擎，全額扣除真實稅費與滑價。",
+        howSummary: "嚴格次根開盤（t+1 open）執行進出場、同根 K 棒先判停損，自動輸出 IS vs OOS 切分、二項檢定 p-value 與 ±15% 參數高原報告。",
+        whatDetails: [
+          "整合台股日線（扣 0.635% / ETF 0.435%）、美股日線（扣 0.15%）、加密日線與 4H（扣 0.25%）。",
+          "自動計算勝率、Profit Factor、單筆期望值、最大連虧、MDD 與參數高原穩健度。"
+        ],
+        howSteps: [
+          "純 Python 標準庫抓取並快取免費公開 K 線。",
+          "以無未來函數模擬器批次跑完所有候選策略並產出 `backtest_summary.json` 與 `BASELINE_REPORT.md`。"
+        ],
+        tools: ["quant-strategy-lab/scripts/backtest_engine.py", "Yahoo Finance API", "Binance Vision API"],
+        redlines: ["$0 零付費資料源紅線", "嚴禁任何未來函數偷看", "嚴禁漏扣真實交易稅費與滑價"],
+        outputs: ["backtest_summary.json", "BASELINE_REPORT.md", "四部獨立策略儀表板數據源"]
+      },
+      {
+        id: "regime_microstructure_analyst",
+        name: "體制濾網分析師",
+        englishRole: "量化四部 · 大盤／VIX／BTC 狀態機與低勝率雜訊濾網",
+        emoji: "🚦",
+        division: "quant_lab",
+        divisionLabel: "第四事業部：量化策略研究院",
+        tier: 2,
+        isSubDept: false,
+        reportsTo: "Antigravity 總管",
+        brainBadge: "⚡ FLASH 輕快",
+        brainKeys: ["flash"],
+        accentVar: "--c4",
+        whatSummary: "專攻「何時空手不交易」：建構台股大盤、美股 VIX、加密 BTC 趨勢與波動率狀態機，砍掉低勝率爛盤雜訊，把勝率從 50~65% 推升至 70%+。",
+        howSummary: "驗證每個濾網在樣本外是否真正提升勝率並降低 MDD，同時確保保留足夠統計樣本數不致過度過濾。",
+        whatDetails: [
+          "設計跨市場領先連動與波動保護濾網（如美股費半隔夜效應濾網、ATR/Close 暴雷過濾）。",
+          "嚴格控管濾網數量避免過擬合。"
+        ],
+        howSteps: [
+          "分析回測虧損筆的共同市場環境特徵。",
+          "提出簡潔高泛化濾網並重跑 OOS 對照實驗。"
+        ],
+        tools: ["^TWII / ^GSPC / ^VIX / BTCUSDT Regime Engine"],
+        redlines: ["禁止為了湊勝率把樣本砍到低於統計門檻", "禁止事後挑日期作弊"],
+        outputs: ["多空體制狀態機規則", "濾網增益對照報告"]
+      },
+      {
+        id: "quant_devil_auditor",
+        name: "量化毒舌驗證官",
+        englishRole: "量化四部 · PRO 過擬合處刑官＆參數高原終審守門員",
+        emoji: "☠️",
+        division: "quant_lab",
+        divisionLabel: "第四事業部：量化策略研究院",
+        tier: 2,
+        isSubDept: false,
+        reportsTo: "Antigravity 總管（一票否決權）",
+        brainBadge: "🧠 PRO 頂配",
+        brainKeys: ["pro"],
+        accentVar: "--c3",
+        whatSummary: "四部唯一 PRO 頂配終審守門員！執行六大處刑審計（防凹單、零未來函數、IS/OOS 崩塌、樣本顯著性、±15% 參數高原、肥尾連虧），偽高勝率一律槍斃。",
+        howSummary: "逐項審查過關候選策略，核准者才准進入前向紙上驗證觀察期；被退件者開具具體數學修正處方。",
+        whatDetails: [
+          "獵殺一切靠不設停損或極端不對稱損益比刷出的假 70% 勝率。",
+          "確認策略在參數微調 ±15% 仍位於高勝率高原而非幸運尖峰。"
+        ],
+        howSteps: [
+          "審閱 `backtest_summary.json` 與逐筆 OOS 交易明細。",
+          "簽發 `APPROVE_FOR_PROBATION` 或 `REJECT` 並寫入修正處方。"
+        ],
+        tools: ["BASELINE_REPORT.md", "backtest_summary.json", "Parameter Plateau Auditor"],
+        redlines: ["不達標正期望值與 PF ≥ 1.6 一律死刑", "IS 高 OOS 崩盤一律判過擬合槍斃"],
+        outputs: ["PRO 過擬合終審判決書", "前向沙盒准入許可"]
+      },
+      {
+        id: "forward_paper_verifier",
+        name: "前向紙上驗證官",
+        englishRole: "量化四部 · 獨立前向驗證沙盒（0-額度實況追蹤）",
+        emoji: "📦",
+        division: "quant_lab",
+        divisionLabel: "四部子系統：獨立前向沙盒",
+        tier: 2,
+        isSubDept: true,
+        reportsTo: "Antigravity 總管（依量化驗證官核准）",
+        brainBadge: "🤖 0-額度自動",
+        brainKeys: ["zero"],
+        accentVar: "--c1",
+        whatSummary: "維護四部 100% 獨立的 `forward_sandbox/ledger.json`，每日以真實行情前向追蹤已過初審的候選策略，比對回測 vs 實戰勝率漂移（Drift）。",
+        howSummary: "0 AI 額度自動化記帳；前向實測達標（≥30 筆、勝率穩守、PF ≥ 1.6、MDD ≤ 15%）方頒發畢業證書供大 Boss 審閱，絕不干擾二部／三部百萬倉。",
+        whatDetails: [
+          "實體隔離於 `alpha-stock-warroom` 與 `crypto-alpha-warroom`。",
+          "若策略實戰表現顯著劣於歷史回測，自動觸發 `DECAY_ALERT` 凍結淘汰。"
+        ],
+        howSteps: [
+          "登錄獲准進入觀察期的策略規則。",
+          "按真實開收盤行情紀錄前向模擬進出與扣費後損益。",
+          "達標後呈報大 Boss 決定是否晉升。"
+        ],
+        tools: ["quant-strategy-lab/forward_sandbox/ledger.json"],
+        redlines: ["100% 實體隔離絕不碰二部/三部帳本", "0 真實資金下單與 0 額度消耗"],
+        outputs: ["前向驗證帳本 (ledger.json)", "策略畢業證書 / 衰退警報"]
       }
     ];
 
@@ -1572,7 +1713,8 @@
           { key: "hq", title: "🏛️ 總部指揮中樞 (HQ)" },
           { key: "cashflow", title: "💰 第一事業部｜生存金流點子戰隊" },
           { key: "stock", title: "📈 第二事業部｜Alpha 股市投資戰情部（含子部門＆情報台）" },
-          { key: "crypto", title: "🪙 第三事業部｜加密貨幣戰情部（含子部門）" }
+          { key: "crypto", title: "🪙 第三事業部｜加密貨幣戰情部（含子部門）" },
+          { key: "quant_lab", title: "🧪 第四事業部｜跨市場量化策略研究院（獨立隔離區）" }
         ];
         const html = groups.map((g) => {
           const list = filteredRoles.filter((r) => r.division === g.key);
@@ -1601,6 +1743,8 @@
       const div2Sub = ROLES.filter((r) => r.division === "stock" && r.isSubDept);
       const div3Core = ROLES.filter((r) => r.division === "crypto" && !r.isSubDept);
       const div3Sub = ROLES.filter((r) => r.division === "crypto" && r.isSubDept);
+      const div4Core = ROLES.filter((r) => r.division === "quant_lab" && !r.isSubDept);
+      const div4Sub = ROLES.filter((r) => r.division === "quant_lab" && r.isSubDept);
 
       container.innerHTML = `
         <div>
@@ -1632,17 +1776,19 @@
             </div>
           </div>
 
-          <!-- 3-Way Branch Connector -->
+          <!-- 4-Way Branch Connector -->
           <div class="branch-svg-wrap" aria-hidden="true">
-            <svg viewBox="0 0 900 42">
-              <line x1="450" y1="0" x2="450" y2="20" stroke="var(--border)" stroke-width="2" />
-              <line x1="150" y1="20" x2="750" y2="20" stroke="var(--border)" stroke-width="2" />
-              <line x1="150" y1="20" x2="150" y2="40" stroke="var(--border)" stroke-width="2" />
-              <line x1="450" y1="20" x2="450" y2="40" stroke="var(--border)" stroke-width="2" />
-              <line x1="750" y1="20" x2="750" y2="40" stroke="var(--border)" stroke-width="2" />
-              <polygon points="145,34 155,34 150,42" fill="var(--border)" />
-              <polygon points="445,34 455,34 450,42" fill="var(--border)" />
-              <polygon points="745,34 755,34 750,42" fill="var(--border)" />
+            <svg viewBox="0 0 1000 42">
+              <line x1="500" y1="0" x2="500" y2="20" stroke="var(--border)" stroke-width="2" />
+              <line x1="125" y1="20" x2="875" y2="20" stroke="var(--border)" stroke-width="2" />
+              <line x1="125" y1="20" x2="125" y2="40" stroke="var(--border)" stroke-width="2" />
+              <line x1="375" y1="20" x2="375" y2="40" stroke="var(--border)" stroke-width="2" />
+              <line x1="625" y1="20" x2="625" y2="40" stroke="var(--border)" stroke-width="2" />
+              <line x1="875" y1="20" x2="875" y2="40" stroke="var(--border)" stroke-width="2" />
+              <polygon points="120,34 130,34 125,42" fill="var(--border)" />
+              <polygon points="370,34 380,34 375,42" fill="var(--border)" />
+              <polygon points="620,34 630,34 625,42" fill="var(--border)" />
+              <polygon points="870,34 880,34 875,42" fill="var(--border)" />
             </svg>
           </div>
 
@@ -1699,6 +1845,23 @@
               <div class="subdept-block">
                 <div class="subdept-title">↳ 直屬子部門 (24/7 全年無休)</div>
                 ${div3Sub.map((r) => renderRoleCard(r)).join("")}
+              </div>
+            </div>
+
+            <div class="div-panel">
+              <div class="div-head">
+                <div class="div-title-row">
+                  <h2>🧪 第四事業部｜量化策略研究院</h2>
+                  <span class="badge-chip" style="${badgeStyle("--c2")}">5 人</span>
+                </div>
+                <div class="div-rule">
+                  🛡️ <strong>部門鐵律：</strong>與二三部完全隔離 · 純現貨零槓桿 · 不連續 3 年×50 檔嚴禁做假 · 5h留5% / 週留10%額度
+                </div>
+              </div>
+              ${div4Core.map((r) => renderRoleCard(r)).join("")}
+              <div class="subdept-block">
+                <div class="subdept-title">↳ 獨立前向驗證沙盒（0-額度）</div>
+                ${div4Sub.map((r) => renderRoleCard(r)).join("")}
               </div>
             </div>
           </div>
@@ -1871,6 +2034,10 @@
             <div class="infra-card">
               <h3>🪙 加密三部戰情網</h3>
               <p>howardkung.github.io/crypto-alpha-warroom/</p>
+            </div>
+            <div class="infra-card">
+              <h3>🧪 量化四部策略研究院</h3>
+              <p>howardkung.github.io/quant-strategy-lab/</p>
             </div>
             <div class="infra-card">
               <h3>☁️ Google Drive 永久記憶庫</h3>
