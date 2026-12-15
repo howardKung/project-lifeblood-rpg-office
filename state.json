@@ -123,7 +123,7 @@
       "maxQuota": 100,
       "tasksCompleted": 9,
       "currentTask": "【0-額度跨二三部復盤】二部:GREEN(14日 🔴1/🟡2 · 待審提案2)｜三部:GREEN(14日 🔴3/🟡2 · 待審提案2)",
-      "lastUpdate": "2026-12-15 05:35:09",
+      "lastUpdate": "2026-12-15 08:20:10",
       "color": "#14b8a6",
       "shirt": "#0f766e",
       "hair": "#0f172a",
@@ -303,7 +303,7 @@
       "maxQuota": 100,
       "tasksCompleted": 25,
       "currentTask": "【0-額度自動排程】最新總淨值 NT$998,477 (-0.15%｜🏆 vs 0050 超額報酬 +6.23%)｜現金 NT$775,069｜持倉 3 檔・條件單 1 檔",
-      "lastUpdate": "2026-12-15 05:35:09",
+      "lastUpdate": "2026-12-15 08:20:10",
       "color": "#22c55e",
       "shirt": "#15803d",
       "hair": "#0f172a",
@@ -322,9 +322,9 @@
       "isBoss": false,
       "quota": 79,
       "maxQuota": 100,
-      "tasksCompleted": 32,
-      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：〈台股盤前要聞〉國泰金前11月賺1184億元、友達華亞廠處理完畢、外資終止連6賣轉買249億｜PTT：⚖️ 散戶多空分歧 (50% 偏多) · 籌碼換｜Reddit：$NVDA (581 則討論 / 24h +301%)",
-      "lastUpdate": "2026-12-15 05:35:09",
+      "tasksCompleted": 33,
+      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：營收速報 - 2026年12月15日台股中小型公司11月營收一覽（新增594家）｜PTT：⚖️ 散戶多空分歧 (50% 偏多) · 籌碼換｜Reddit：$NVDA (617 則討論 / 24h +251%)",
+      "lastUpdate": "2026-12-15 08:20:10",
       "color": "#f43f5e",
       "shirt": "#e11d48",
       "hair": "#451a03"
@@ -402,8 +402,8 @@
       "quota": 79,
       "maxQuota": 100,
       "tasksCompleted": 17,
-      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$961,478 (-3.85%｜🏆 vs BTC +14.94%)｜防爆現金 NT$664,964｜持倉 2 檔・條件單 3 檔",
-      "lastUpdate": "2026-12-15 05:35:09",
+      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$958,993 (-4.10%｜🏆 vs BTC +16.01%)｜防爆現金 NT$664,964｜持倉 2 檔・條件單 3 檔",
+      "lastUpdate": "2026-12-15 08:20:10",
       "color": "#c084fc",
       "shirt": "#6b21a8",
       "hair": "#0f172a",
@@ -512,6 +512,15 @@
   ],
   "reports": [
     {
+      "id": "auto-news-2026-12-15-am",
+      "time": "2026-12-15 08:20:10",
+      "agentId": "news_social_radar",
+      "agentName": "新聞輿情特派員",
+      "status": "working",
+      "cost": 0,
+      "summary": "【📺 2026-12-15 台美股早報】頭條：營收速報 - 2026年12月15日台股中小型公司11月營收一覽（新增594家）｜PTT 股版風向：⚖️ 散戶多空分歧 (50% 偏多) · 籌碼換手震盪期（熱門：[新聞] 中芯共同創辦人：陸廠、台積技術差 擴至5）｜Reddit 熱度領頭：$NVDA (617 則討論 / 24h +251%)"
+    },
+    {
       "id": "auto-news-2026-12-15-us",
       "time": "2026-12-15 05:35:09",
       "agentId": "news_social_radar",
@@ -522,7 +531,7 @@
     },
     {
       "id": "auto-calibrator-2026-12-15",
-      "time": "2026-12-15 05:35:09",
+      "time": "2026-12-15 08:20:10",
       "agentId": "strategy_calibrator",
       "agentName": "策略復盤校準官",
       "status": "working",
@@ -531,16 +540,16 @@
     },
     {
       "id": "auto-crypto-2026-12-15-am",
-      "time": "2026-12-15 05:35:09",
+      "time": "2026-12-15 08:20:10",
       "agentId": "crypto_paper_trader",
       "agentName": "加密百萬操盤手",
       "status": "working",
       "cost": 0,
-      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$961,478（累計 -38,522 / -3.85%｜🏆 vs BTC +14.94%）｜防爆現金 NT$664,964 (69.2%)"
+      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$958,993（累計 -41,007 / -4.10%｜🏆 vs BTC +16.01%）｜防爆現金 NT$664,964 (69.3%)"
     },
     {
       "id": "auto-settle-2026-12-14-us",
-      "time": "2026-12-15 05:35:09",
+      "time": "2026-12-15 08:20:10",
       "agentId": "paper_fund_manager",
       "agentName": "百萬模擬操盤手",
       "status": "working",
@@ -867,15 +876,6 @@
       "status": "working",
       "cost": 0,
       "summary": "【📺 2026-12-09 盤後輿情速報】頭條：測試介面族群第四季營收開始分化旺矽、精測創高 穎崴回升｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：Re: [心得] 台股崩三天 今天第一天）｜Reddit 熱度領頭：$NVDA (940 則討論 / 24h -24%)"
-    },
-    {
-      "id": "auto-crypto-2026-12-09-tw",
-      "time": "2026-12-09 13:55:10",
-      "agentId": "crypto_paper_trader",
-      "agentName": "加密百萬操盤手",
-      "status": "working",
-      "cost": 0,
-      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$966,696（累計 -33,304 / -3.33%｜🏆 vs BTC +13.62%）｜防爆現金 NT$664,964 (68.8%)"
     }
   ],
   "directives": [],
