@@ -121,9 +121,9 @@
       "isBoss": false,
       "quota": 79,
       "maxQuota": 100,
-      "tasksCompleted": 9,
+      "tasksCompleted": 10,
       "currentTask": "【0-額度跨二三部復盤】二部:GREEN(14日 🔴1/🟡2 · 待審提案2)｜三部:GREEN(14日 🔴3/🟡2 · 待審提案2)",
-      "lastUpdate": "2026-12-15 13:55:10",
+      "lastUpdate": "2026-12-16 05:35:09",
       "color": "#14b8a6",
       "shirt": "#0f766e",
       "hair": "#0f172a",
@@ -301,9 +301,9 @@
       "isBoss": false,
       "quota": 79,
       "maxQuota": 100,
-      "tasksCompleted": 26,
-      "currentTask": "【0-額度自動排程】最新總淨值 NT$998,816 (-0.12%｜🏆 vs 0050 超額報酬 +8.46%)｜現金 NT$775,069｜持倉 3 檔・條件單 1 檔",
-      "lastUpdate": "2026-12-15 13:55:10",
+      "tasksCompleted": 27,
+      "currentTask": "【0-額度自動排程】最新總淨值 NT$999,571 (-0.04%｜🏆 vs 0050 超額報酬 +8.54%)｜現金 NT$775,069｜持倉 3 檔・條件單 1 檔",
+      "lastUpdate": "2026-12-16 05:35:09",
       "color": "#22c55e",
       "shirt": "#15803d",
       "hair": "#0f172a",
@@ -322,9 +322,9 @@
       "isBoss": false,
       "quota": 79,
       "maxQuota": 100,
-      "tasksCompleted": 34,
-      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：盤中速報 - 集中市場加權指數下跌-957.03點至36071.14點，跌幅2.58%｜PTT：⚖️ 散戶多空分歧 (50% 偏多) · 籌碼換｜Reddit：$NVDA (594 則討論 / 24h +150%)",
-      "lastUpdate": "2026-12-15 13:55:10",
+      "tasksCompleted": 35,
+      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：〈台股盤前要聞〉富邦金11月所得稅費用高獲利僅2.2億元、國泰台大估明年GDP成長5.1%｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (850 則討論 / 24h +52%)",
+      "lastUpdate": "2026-12-16 05:35:09",
       "color": "#f43f5e",
       "shirt": "#e11d48",
       "hair": "#451a03"
@@ -401,9 +401,9 @@
       "isBoss": false,
       "quota": 79,
       "maxQuota": 100,
-      "tasksCompleted": 18,
-      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$960,848 (-3.92%｜🏆 vs BTC +18.34%)｜防爆現金 NT$664,964｜持倉 2 檔・條件單 3 檔",
-      "lastUpdate": "2026-12-15 13:55:10",
+      "tasksCompleted": 19,
+      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$963,337 (-3.67%｜🏆 vs BTC +17.11%)｜防爆現金 NT$664,964｜持倉 2 檔・條件單 3 檔",
+      "lastUpdate": "2026-12-16 05:35:09",
       "color": "#c084fc",
       "shirt": "#6b21a8",
       "hair": "#0f172a",
@@ -511,6 +511,42 @@
     }
   ],
   "reports": [
+    {
+      "id": "auto-news-2026-12-16-us",
+      "time": "2026-12-16 05:35:09",
+      "agentId": "news_social_radar",
+      "agentName": "新聞輿情特派員",
+      "status": "working",
+      "cost": 0,
+      "summary": "【📺 2026-12-16 美股夜盤風向】頭條：〈台股盤前要聞〉富邦金11月所得稅費用高獲利僅2.2億元、國泰台大估明年GDP成長5.1%｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[請益] 為什麼這陣子跌這麼多都沒有畢業潮）｜Reddit 熱度領頭：$NVDA (850 則討論 / 24h +52%)"
+    },
+    {
+      "id": "auto-calibrator-2026-12-16",
+      "time": "2026-12-16 05:35:09",
+      "agentId": "strategy_calibrator",
+      "agentName": "策略復盤校準官",
+      "status": "working",
+      "cost": 0,
+      "summary": "🧭【跨二三部策略復盤】二部=GREEN（14日 🔴1/🟡2 · 提案 2）｜三部=GREEN（14日 🔴3/🟡2 · 提案 2）｜只記帳提案不自動改規則"
+    },
+    {
+      "id": "auto-crypto-2026-12-16-am",
+      "time": "2026-12-16 05:35:09",
+      "agentId": "crypto_paper_trader",
+      "agentName": "加密百萬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$963,337（累計 -36,663 / -3.67%｜🏆 vs BTC +17.11%）｜防爆現金 NT$664,964 (69.0%)"
+    },
+    {
+      "id": "auto-settle-2026-12-15-us",
+      "time": "2026-12-16 05:35:09",
+      "agentId": "paper_fund_manager",
+      "agentName": "百萬模擬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "【🤖 2026-12-15 美股盤後／全日結算】總資產 NT$999,571 （當日 +1,094 / +0.11%｜累計 -429 / -0.04%｜🏆 vs 0050 超額報酬 +8.54%）｜現金 NT$775,069｜摘要：今日無觸發停損/停利或新條件單，現有 3 檔核心與對沖部位續抱追蹤中。"
+    },
     {
       "id": "ai-reaudit-2026-12-15",
       "time": "2026-12-15 23:15:32",
@@ -840,42 +876,6 @@
       "status": "working",
       "cost": 0,
       "summary": "【📺 2026-12-10 盤後輿情速報】頭條：邁向下一個二十年 台塑生醫：以三軌能源革命迎向淨零｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[新聞] 美共和黨參議員提案全美停建AI數據中心一）｜Reddit 熱度領頭：$NVDA (1168 則討論 / 24h +25%)"
-    },
-    {
-      "id": "auto-crypto-2026-12-10-tw",
-      "time": "2026-12-10 13:55:10",
-      "agentId": "crypto_paper_trader",
-      "agentName": "加密百萬操盤手",
-      "status": "working",
-      "cost": 0,
-      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$970,735（累計 -29,265 / -2.93%｜🏆 vs BTC +12.21%）｜防爆現金 NT$664,964 (68.5%)"
-    },
-    {
-      "id": "auto-settle-2026-12-10-tw",
-      "time": "2026-12-10 13:55:10",
-      "agentId": "paper_fund_manager",
-      "agentName": "百萬模擬操盤手",
-      "status": "working",
-      "cost": 0,
-      "summary": "【🤖 2026-12-10 台股盤後結算】總資產 NT$1,021,948 （當日 +3,321 / +0.33%｜累計 +21,948 / +2.19%｜🏆 vs 0050 超額報酬 +4.21%）｜現金 NT$542,444｜摘要：今日無觸發停損/停利或新條件單，現有 6 檔核心與對沖部位續抱追蹤中。"
-    },
-    {
-      "id": "auto-news-2026-12-10-am",
-      "time": "2026-12-10 08:20:20",
-      "agentId": "news_social_radar",
-      "agentName": "新聞輿情特派員",
-      "status": "working",
-      "cost": 0,
-      "summary": "【📺 2026-12-10 台美股早報】頭條：鉅亨速報 - Factset 最新調查：新應材(4749-TW)目標價調升至950元，幅度約3.49%｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：Fw: [申請] 請辭Stock板板主）｜Reddit 熱度領頭：$NVDA (1235 則討論 / 24h +42%)"
-    },
-    {
-      "id": "auto-news-2026-12-10-us",
-      "time": "2026-12-10 05:35:10",
-      "agentId": "news_social_radar",
-      "agentName": "新聞輿情特派員",
-      "status": "working",
-      "cost": 0,
-      "summary": "【📺 2026-12-10 美股夜盤風向】頭條：〈台股盤前要聞〉台積電除息開盤預計蒸發逾55點、台達電11月營收719.59億元創同期高｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：Fw: [申請] 請辭Stock板板主）｜Reddit 熱度領頭：$NVDA (1035 則討論 / 24h +20%)"
     }
   ],
   "directives": [],
