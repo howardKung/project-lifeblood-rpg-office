@@ -512,6 +512,16 @@
   ],
   "reports": [
     {
+      "id": "ai-reaudit-2026-12-15",
+      "time": "2026-12-15 23:15:32",
+      "agentId": "cro_guard",
+      "agentName": "PRO 毒舌風控官",
+      "status": "working",
+      "cost": 0,
+      "pinned": true,
+      "summary": "【🚨 事件觸發深度重審 12/15 23:15】US 6 檔破防 (NVDA $122.65 跌穿 $125 極限 / OKLO / APLD / BE / QCOM / AXTI)，SPCX ($148.09) 觸減碼區！TW 破防擴至 8 檔 (1527 新破 26.0)，僅 8422 站月線。模擬倉 NAV NT$1,000,048 (Alpha +8.58%，現金 77.5%)，6223 跌至 3,700 驗證濾網護體！🧭 復盤校準 GREEN，未經大 Boss 批准不改規則。"
+    },
+    {
       "id": "auto-news-2026-12-15-tw",
       "time": "2026-12-15 13:55:10",
       "agentId": "news_social_radar",
@@ -866,15 +876,6 @@
       "status": "working",
       "cost": 0,
       "summary": "【📺 2026-12-10 美股夜盤風向】頭條：〈台股盤前要聞〉台積電除息開盤預計蒸發逾55點、台達電11月營收719.59億元創同期高｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：Fw: [申請] 請辭Stock板板主）｜Reddit 熱度領頭：$NVDA (1035 則討論 / 24h +20%)"
-    },
-    {
-      "id": "auto-calibrator-2026-12-10",
-      "time": "2026-12-10 08:20:20",
-      "agentId": "strategy_calibrator",
-      "agentName": "策略復盤校準官",
-      "status": "working",
-      "cost": 0,
-      "summary": "🧭【跨二三部策略復盤】二部=GREEN（14日 🔴1/🟡1 · 提案 2）｜三部=YELLOW（14日 🔴3/🟡1 · 提案 2）｜只記帳提案不自動改規則"
     }
   ],
   "directives": [],
