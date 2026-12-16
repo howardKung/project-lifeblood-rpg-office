@@ -377,13 +377,13 @@
       "tier": 2,
       "reportsTo": "commander",
       "conversationId": "crypto-div-cro",
-      "status": "working",
+      "status": "done",
       "isBoss": false,
       "quota": 88,
       "maxQuota": 100,
-      "tasksCompleted": 7,
-      "currentTask": "完成 2026-12-14 極度恐慌(F&G=6)深度風控／突破重審：校準官連2次GREEN(0誤差)，嚴守68.7%防爆現金(NAV NT$967,320｜Alpha +13.41%)，PAXG站穩20MA續抱、ETH($1,260寬停損)不攤平，貼合20MA下修LINK($8.22)/BNB($515)/SOL($65)右側突破單",
-      "lastUpdate": "2026-12-14 10:35:00",
+      "tasksCompleted": 8,
+      "currentTask": "完成 2026-12-17 PAXG 逼近停損死線($3,609.96)深度風控重審：嚴守69.7%防爆現金(NAV NT$953,731｜Alpha +20.35%)，PAXG($3,520)/ETH($1,260)硬停損不動且嚴禁攤平，貼合20MA下修LINK($7.98)/BNB($498)/SOL($63.4)右側突破單(R/R=2.25)",
+      "lastUpdate": "2026-12-17 00:35:00",
       "color": "#f59e0b",
       "shirt": "#b45309",
       "hair": "#18181b",
@@ -511,6 +511,16 @@
     }
   ],
   "reports": [
+    {
+      "id": "crypto-ai-reaudit-2026-12-17",
+      "time": "2026-12-17 00:35:00",
+      "agentId": "crypto_risk_officer",
+      "agentName": "加密毒舌風控官 CRO",
+      "status": "done",
+      "cost": 0,
+      "pinned": true,
+      "summary": "🪙🚨【三部事件觸發深度風控／突破重審 (PAXG 逼近停損死線)】PAXG@$3,609.96(距停損$3,520僅+2.56%)觸發重審！F&G續鎖6(極度恐慌)、穩定幣30d -1.98%、全市場13檔全壓三線之下(0檔>15%)。嚴守69.7%防爆現金(NAV NT$953,731｜Alpha +20.35%)、100%現貨零槓桿！PAXG續抱守$3,520、ETH(-11.59%, 資費轉正+4.3%)嚴禁攤平守$1,260；貼合20MA下修右側突破單：LINK $7.98 / BNB $498.0 / SOL $63.4 (R/R=2.25)。校準官連5日GREEN，NEAR續崩$2.164驗證停損、ETH印證BAD_ENTRY，2提案待審不擅改。"
+    },
     {
       "id": "ai-reaudit-2026-12-16",
       "time": "2026-12-16 20:05:27",
@@ -727,7 +737,7 @@
       "agentName": "加密毒舌風控官 CRO",
       "status": "done",
       "cost": 0,
-      "pinned": true,
+      "pinned": false,
       "summary": "🪙🚨【三部事件觸發深度風控／突破重審 (F&G=6)】極度恐慌續鎖 F&G=6(7日均6.0)、穩定幣 30d -1.79% 微收斂；全市場 0 檔過熱(>15%)，僅 PAXG($3,700.24, +0.36%) 與 AAVE($90.38, +0.27%, -6.5% APR) 站上 20MA。模擬倉 NAV NT$967,320(-3.27%｜🏆 Alpha vs BTC +13.41%)，嚴守 68.7% 防爆現金(NT$664,964)、100% 現貨零槓桿！PAXG 續抱、ETH(-1.16%) 嚴守 $1,260 硬停損不攤平；貼合最新 20MA 下修右側突破單：LINK $8.22 / BNB $515.0 / SOL $65.0 (R/R 2.24~2.27)。校準官續見 GREEN(0誤差)，NEAR 續探 $2.531 印證停損價值，2 項待審提案維持觀察不擅改。"
     },
     {
@@ -784,7 +794,7 @@
       "agentName": "加密毒舌風控官",
       "status": "done",
       "cost": 0,
-      "pinned": true,
+      "pinned": false,
       "summary": "🪙🚨【加密重大新聞催化/風險深度重審】黃金「無法被駭」× Ledger 7款應用私鑰漏洞共振，PAXG(,706.5, +1.71%) 率先站回 20MA 續任避險核心！F&G=7、穩定幣 30d -2.42%，0 檔正乖離>15% 嚴守 68.8% 防爆現金(NT64,964｜Alpha vs BTC +13.87%)。校準官今日首見 GREEN(0誤差)，NEAR 續跌至 .552 印證停損價值；ETH 續抱不攤平(,260寬停損)，微調 LINK(.38)/SOL(6.2) 右側突破單，BNB 維持 28 從嚴把關。"
     },
     {
@@ -857,7 +867,8 @@
       "agentName": "加密毒舌風控官",
       "status": "done",
       "cost": 0,
-      "summary": "🪙🚨【F&G=5 極度恐慌抄底監控區深度重審】F&G 連 3 日鎖死 5、穩定幣 30d -2.66%、CBOE 3x 槓桿 ETF 上線恐放大插針！嚴守 69.1% 防爆現金(NT$664,964｜Alpha vs BTC +13.93%)，0 檔正乖離>15% 絕不左側接刀。PAXG/ETH 續抱不攤平(ETH $1,260 寬停損)；微調 LINK($8.45)/SOL($66.8) 右側突破單貼合 20MA，BNB 維持 $528 從嚴把關。"
+      "summary": "🪙🚨【F&G=5 極度恐慌抄底監控區深度重審】F&G 連 3 日鎖死 5、穩定幣 30d -2.66%、CBOE 3x 槓桿 ETF 上線恐放大插針！嚴守 69.1% 防爆現金(NT$664,964｜Alpha vs BTC +13.93%)，0 檔正乖離>15% 絕不左側接刀。PAXG/ETH 續抱不攤平(ETH $1,260 寬停損)；微調 LINK($8.45)/SOL($66.8) 右側突破單貼合 20MA，BNB 維持 $528 從嚴把關。",
+      "pinned": false
     },
     {
       "id": "auto-news-2026-12-11-am",
