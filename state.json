@@ -28,7 +28,7 @@
           "pct": 88,
           "remainingFraction": 0.8795,
           "resetTime": "2026-12-20T01:38:45Z",
-          "resetInSeconds": 327443
+          "resetInSeconds": 327444
         },
         "thirdParty5h": {
           "label": "Claude/GPT 5h",
