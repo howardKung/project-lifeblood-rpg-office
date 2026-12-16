@@ -122,8 +122,8 @@
       "quota": 79,
       "maxQuota": 100,
       "tasksCompleted": 10,
-      "currentTask": "【0-額度跨二三部復盤】二部:GREEN(14日 🔴1/🟡2 · 待審提案2)｜三部:GREEN(14日 🔴3/🟡2 · 待審提案2)",
-      "lastUpdate": "2026-12-16 08:20:11",
+      "currentTask": "【0-額度跨二三部復盤】二部:YELLOW(14日 🔴1/🟡3 · 待審提案2)｜三部:GREEN(14日 🔴3/🟡2 · 待審提案2)",
+      "lastUpdate": "2026-12-16 13:55:08",
       "color": "#14b8a6",
       "shirt": "#0f766e",
       "hair": "#0f172a",
@@ -301,9 +301,9 @@
       "isBoss": false,
       "quota": 79,
       "maxQuota": 100,
-      "tasksCompleted": 27,
-      "currentTask": "【0-額度自動排程】最新總淨值 NT$999,571 (-0.04%｜🏆 vs 0050 超額報酬 +8.54%)｜現金 NT$775,069｜持倉 3 檔・條件單 1 檔",
-      "lastUpdate": "2026-12-16 08:20:11",
+      "tasksCompleted": 28,
+      "currentTask": "【0-額度自動排程】最新總淨值 NT$999,639 (-0.04%｜🏆 vs 0050 超額報酬 +6.93%)｜現金 NT$775,069｜持倉 3 檔・條件單 1 檔",
+      "lastUpdate": "2026-12-16 13:55:08",
       "color": "#22c55e",
       "shirt": "#15803d",
       "hair": "#0f172a",
@@ -322,9 +322,9 @@
       "isBoss": false,
       "quota": 79,
       "maxQuota": 100,
-      "tasksCompleted": 36,
-      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：營收速報 - 2026年12月16日台股中小型公司11月營收一覽（新增120家）｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (930 則討論 / 24h +52%)",
-      "lastUpdate": "2026-12-16 08:20:11",
+      "tasksCompleted": 37,
+      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：愛立信看6G網路2030商轉 基地台升級感知功能搶攻國防、自駕商機｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (1100 則討論 / 24h +85%)",
+      "lastUpdate": "2026-12-16 13:55:08",
       "color": "#f43f5e",
       "shirt": "#e11d48",
       "hair": "#451a03"
@@ -401,9 +401,9 @@
       "isBoss": false,
       "quota": 79,
       "maxQuota": 100,
-      "tasksCompleted": 19,
-      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$961,144 (-3.89%｜🏆 vs BTC +18.60%)｜防爆現金 NT$664,964｜持倉 2 檔・條件單 3 檔",
-      "lastUpdate": "2026-12-16 08:20:11",
+      "tasksCompleted": 20,
+      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$962,195 (-3.78%｜🏆 vs BTC +17.50%)｜防爆現金 NT$664,964｜持倉 2 檔・條件單 3 檔",
+      "lastUpdate": "2026-12-16 13:55:08",
       "color": "#c084fc",
       "shirt": "#6b21a8",
       "hair": "#0f172a",
@@ -511,6 +511,33 @@
     }
   ],
   "reports": [
+    {
+      "id": "auto-news-2026-12-16-tw",
+      "time": "2026-12-16 13:55:08",
+      "agentId": "news_social_radar",
+      "agentName": "新聞輿情特派員",
+      "status": "working",
+      "cost": 0,
+      "summary": "【📺 2026-12-16 盤後輿情速報】頭條：愛立信看6G網路2030商轉 基地台升級感知功能搶攻國防、自駕商機｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[請益] 怎麼解讀今天這大V）｜Reddit 熱度領頭：$NVDA (1100 則討論 / 24h +85%)"
+    },
+    {
+      "id": "auto-crypto-2026-12-16-tw",
+      "time": "2026-12-16 13:55:08",
+      "agentId": "crypto_paper_trader",
+      "agentName": "加密百萬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$962,195（累計 -37,805 / -3.78%｜🏆 vs BTC +17.50%）｜防爆現金 NT$664,964 (69.1%)"
+    },
+    {
+      "id": "auto-settle-2026-12-16-tw",
+      "time": "2026-12-16 13:55:08",
+      "agentId": "paper_fund_manager",
+      "agentName": "百萬模擬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "【🤖 2026-12-16 台股盤後結算】總資產 NT$999,639 （當日 +68 / +0.01%｜累計 -361 / -0.04%｜🏆 vs 0050 超額報酬 +6.93%）｜現金 NT$775,069｜摘要：今日無觸發停損/停利或新條件單，現有 3 檔核心與對沖部位續抱追蹤中。"
+    },
     {
       "id": "auto-news-2026-12-16-am",
       "time": "2026-12-16 08:20:11",
@@ -849,33 +876,6 @@
       "status": "working",
       "cost": 0,
       "summary": "🧭【跨二三部策略復盤】二部=GREEN（14日 🔴1/🟡1 · 提案 2）｜三部=YELLOW（14日 🔴3/🟡2 · 提案 2）｜只記帳提案不自動改規則"
-    },
-    {
-      "id": "auto-crypto-2026-12-11-am",
-      "time": "2026-12-11 08:20:12",
-      "agentId": "crypto_paper_trader",
-      "agentName": "加密百萬操盤手",
-      "status": "working",
-      "cost": 0,
-      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$962,697（累計 -37,303 / -3.73%｜🏆 vs BTC +14.31%）｜防爆現金 NT$664,964 (69.1%)"
-    },
-    {
-      "id": "auto-settle-2026-12-10-us",
-      "time": "2026-12-11 08:20:12",
-      "agentId": "paper_fund_manager",
-      "agentName": "百萬模擬操盤手",
-      "status": "working",
-      "cost": 0,
-      "summary": "【🤖 2026-12-10 美股盤後／全日結算】總資產 NT$1,016,136 （當日 -2,491 / -0.24%｜累計 +16,136 / +1.61%｜🏆 vs 0050 超額報酬 +3.63%）｜現金 NT$542,444｜摘要：今日無觸發停損/停利或新條件單，現有 6 檔核心與對沖部位續抱追蹤中。"
-    },
-    {
-      "id": "ai-reaudit-2026-12-11",
-      "time": "2026-12-11 01:18:00",
-      "agentId": "cro_guard",
-      "agentName": "PRO 毒舌風控官",
-      "status": "done",
-      "cost": 0,
-      "summary": "🚨【VIX恐慌飆升(23.93, +15.4%)深度重審】美股 6 檔破防(NVDA $126.82 逼近 $125 死線 / BE $183.61 破月線 / QCOM / AXTI / OKLO / APLD)，SPCX ($139.15) 唯一紅盤守月線；台股 8422/2420 逢彈減碼，2449/00991A/2329/3037 破防汰弱；模擬倉 NAV NT$1,018,608 (+1.86%, Alpha +3.88%) 保留 53.3% 現金護城河，嚴禁左側接刀！"
     }
   ],
   "directives": [],
