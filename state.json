@@ -123,7 +123,7 @@
       "maxQuota": 100,
       "tasksCompleted": 12,
       "currentTask": "【0-額度跨二三部復盤】二部:YELLOW(14日 🔴1/🟡3 · 待審提案2)｜三部:GREEN(14日 🔴3/🟡2 · 待審提案2)",
-      "lastUpdate": "2026-12-18 05:35:29",
+      "lastUpdate": "2026-12-18 08:20:27",
       "color": "#14b8a6",
       "shirt": "#0f766e",
       "hair": "#0f172a",
@@ -303,7 +303,7 @@
       "maxQuota": 100,
       "tasksCompleted": 29,
       "currentTask": "【0-額度自動排程】最新總淨值 NT$999,639 (-0.04%｜🏆 vs 0050 超額報酬 +6.93%)｜現金 NT$775,069｜持倉 3 檔・條件單 1 檔",
-      "lastUpdate": "2026-12-18 05:35:29",
+      "lastUpdate": "2026-12-18 08:20:27",
       "color": "#22c55e",
       "shirt": "#15803d",
       "hair": "#0f172a",
@@ -322,9 +322,9 @@
       "isBoss": false,
       "quota": 88,
       "maxQuota": 100,
-      "tasksCompleted": 41,
-      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：〈房產〉房市信用管制鬆綁 北市房仲公會：房市將迎來理性調整契機｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (814 則討論 / 24h -27%)",
-      "lastUpdate": "2026-12-18 05:35:29",
+      "tasksCompleted": 42,
+      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：營收速報 - 2026年12月18日台股中小型公司11月營收一覽（新增5家）｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$MU (920 則討論 / 24h +223%)",
+      "lastUpdate": "2026-12-18 08:20:27",
       "color": "#f43f5e",
       "shirt": "#e11d48",
       "hair": "#451a03"
@@ -402,8 +402,8 @@
       "quota": 88,
       "maxQuota": 100,
       "tasksCompleted": 23,
-      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$967,609 (-3.24%｜🏆 vs BTC +16.24%)｜防爆現金 NT$664,964｜持倉 2 檔・條件單 3 檔",
-      "lastUpdate": "2026-12-18 05:35:29",
+      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$964,062 (-3.59%｜🏆 vs BTC +17.92%)｜防爆現金 NT$664,964｜持倉 2 檔・條件單 3 檔",
+      "lastUpdate": "2026-12-18 08:20:27",
       "color": "#c084fc",
       "shirt": "#6b21a8",
       "hair": "#0f172a",
@@ -512,6 +512,15 @@
   ],
   "reports": [
     {
+      "id": "auto-news-2026-12-18-am",
+      "time": "2026-12-18 08:20:27",
+      "agentId": "news_social_radar",
+      "agentName": "新聞輿情特派員",
+      "status": "working",
+      "cost": 0,
+      "summary": "【📺 2026-12-18 台美股早報】頭條：營收速報 - 2026年12月18日台股中小型公司11月營收一覽（新增5家）｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[新聞] AI資料中心需求強勁 美光預估第2季營收）｜Reddit 熱度領頭：$MU (920 則討論 / 24h +223%)"
+    },
+    {
       "id": "auto-news-2026-12-18-us",
       "time": "2026-12-18 05:35:29",
       "agentId": "news_social_radar",
@@ -522,7 +531,7 @@
     },
     {
       "id": "auto-calibrator-2026-12-18",
-      "time": "2026-12-18 05:35:29",
+      "time": "2026-12-18 08:20:27",
       "agentId": "strategy_calibrator",
       "agentName": "策略復盤校準官",
       "status": "working",
@@ -531,12 +540,12 @@
     },
     {
       "id": "auto-crypto-2026-12-18-am",
-      "time": "2026-12-18 05:35:29",
+      "time": "2026-12-18 08:20:27",
       "agentId": "crypto_paper_trader",
       "agentName": "加密百萬操盤手",
       "status": "working",
       "cost": 0,
-      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$967,609（累計 -32,391 / -3.24%｜🏆 vs BTC +16.24%）｜防爆現金 NT$664,964 (68.7%)"
+      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$964,062（累計 -35,938 / -3.59%｜🏆 vs BTC +17.92%）｜防爆現金 NT$664,964 (69.0%)"
     },
     {
       "id": "crypto-ai-reaudit-2026-12-18",
@@ -614,7 +623,7 @@
     },
     {
       "id": "auto-settle-2026-12-16-us",
-      "time": "2026-12-18 05:35:29",
+      "time": "2026-12-18 08:20:27",
       "agentId": "paper_fund_manager",
       "agentName": "百萬模擬操盤手",
       "status": "working",
@@ -868,15 +877,6 @@
       "status": "working",
       "cost": 0,
       "summary": "【📺 2026-12-14 台美股早報】頭條：AI沒死，但有些股票的高點，可能是「遺照」了！｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[新聞] 美國17州遭AI網攻癱瘓政府系統！馬里蘭州）｜Reddit 熱度領頭：$NVDA (176 則討論 / 24h +64%)"
-    },
-    {
-      "id": "auto-calibrator-2026-12-14",
-      "time": "2026-12-14 08:20:11",
-      "agentId": "strategy_calibrator",
-      "agentName": "策略復盤校準官",
-      "status": "working",
-      "cost": 0,
-      "summary": "🧭【跨二三部策略復盤】二部=GREEN（14日 🔴1/🟡2 · 提案 2）｜三部=GREEN（14日 🔴3/🟡2 · 提案 2）｜只記帳提案不自動改規則"
     }
   ],
   "directives": [],
