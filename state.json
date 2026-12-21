@@ -123,7 +123,7 @@
       "maxQuota": 100,
       "tasksCompleted": 14,
       "currentTask": "【0-額度跨二三部復盤】二部:YELLOW(14日 🔴1/🟡3 · 待審提案2)｜三部:GREEN(14日 🔴2/🟡2 · 待審提案2)",
-      "lastUpdate": "2026-12-21 08:20:19",
+      "lastUpdate": "2026-12-21 13:55:12",
       "color": "#14b8a6",
       "shirt": "#0f766e",
       "hair": "#0f172a",
@@ -301,9 +301,9 @@
       "isBoss": false,
       "quota": 88,
       "maxQuota": 100,
-      "tasksCompleted": 29,
-      "currentTask": "【0-額度自動排程】最新總淨值 NT$999,639 (-0.04%｜🏆 vs 0050 超額報酬 +6.93%)｜現金 NT$775,069｜持倉 3 檔・條件單 1 檔",
-      "lastUpdate": "2026-12-21 08:20:19",
+      "tasksCompleted": 30,
+      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,027,671 (+2.77%｜🏆 vs 0050 超額報酬 +2.59%)｜現金 NT$775,069｜持倉 3 檔・條件單 1 檔",
+      "lastUpdate": "2026-12-21 13:55:12",
       "color": "#22c55e",
       "shirt": "#15803d",
       "hair": "#0f172a",
@@ -322,9 +322,9 @@
       "isBoss": false,
       "quota": 88,
       "maxQuota": 100,
-      "tasksCompleted": 45,
-      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：鉅亨速報 - Factset 最新調查：信邦(3023-TW)EPS預估上修至15.01元，｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$SPY (71 則討論 / 24h +27%)",
-      "lastUpdate": "2026-12-21 08:20:19",
+      "tasksCompleted": 46,
+      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：國泰世華網銀與智能助理「阿發」傳遭攻擊！緊急暫停部分服務、無個資外洩｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$SPY (87 則討論 / 24h +74%)",
+      "lastUpdate": "2026-12-21 13:55:12",
       "color": "#f43f5e",
       "shirt": "#e11d48",
       "hair": "#451a03"
@@ -401,9 +401,9 @@
       "isBoss": false,
       "quota": 88,
       "maxQuota": 100,
-      "tasksCompleted": 26,
-      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$966,733 (-3.33%｜🏆 vs BTC +15.44%)｜防爆現金 NT$604,964｜持倉 3 檔・條件單 2 檔",
-      "lastUpdate": "2026-12-21 08:20:19",
+      "tasksCompleted": 27,
+      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$963,035 (-3.70%｜🏆 vs BTC +16.55%)｜防爆現金 NT$604,964｜持倉 3 檔・條件單 2 檔",
+      "lastUpdate": "2026-12-21 13:55:12",
       "color": "#c084fc",
       "shirt": "#6b21a8",
       "hair": "#0f172a",
@@ -511,6 +511,33 @@
     }
   ],
   "reports": [
+    {
+      "id": "auto-news-2026-12-21-tw",
+      "time": "2026-12-21 13:55:12",
+      "agentId": "news_social_radar",
+      "agentName": "新聞輿情特派員",
+      "status": "working",
+      "cost": 0,
+      "summary": "【📺 2026-12-21 盤後輿情速報】頭條：國泰世華網銀與智能助理「阿發」傳遭攻擊！緊急暫停部分服務、無個資外洩｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[請益] 當年網路泡沫一般人有感嗎?）｜Reddit 熱度領頭：$SPY (87 則討論 / 24h +74%)"
+    },
+    {
+      "id": "auto-crypto-2026-12-21-tw",
+      "time": "2026-12-21 13:55:12",
+      "agentId": "crypto_paper_trader",
+      "agentName": "加密百萬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$963,035（累計 -36,965 / -3.70%｜🏆 vs BTC +16.55%）｜防爆現金 NT$604,964 (62.8%)"
+    },
+    {
+      "id": "auto-settle-2026-12-21-tw",
+      "time": "2026-12-21 13:55:12",
+      "agentId": "paper_fund_manager",
+      "agentName": "百萬模擬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "【🤖 2026-12-21 台股盤後結算】總資產 NT$1,027,671 （當日 +28,032 / +2.80%｜累計 +27,671 / +2.77%｜🏆 vs 0050 超額報酬 +2.59%）｜現金 NT$775,069｜摘要：今日無觸發停損/停利或新條件單，現有 3 檔核心與對沖部位續抱追蹤中。"
+    },
     {
       "id": "ai-reaudit-2026-12-21",
       "time": "2026-12-21 09:16:41",
@@ -850,33 +877,6 @@
       "status": "working",
       "cost": 0,
       "summary": "【📺 2026-12-15 盤後輿情速報】頭條：盤中速報 - 集中市場加權指數下跌-957.03點至36071.14點，跌幅2.58%｜PTT 股版風向：⚖️ 散戶多空分歧 (50% 偏多) · 籌碼換手震盪期（熱門：[請益] 請問現在要相信什麼？）｜Reddit 熱度領頭：$NVDA (594 則討論 / 24h +150%)"
-    },
-    {
-      "id": "auto-crypto-2026-12-15-tw",
-      "time": "2026-12-15 13:55:10",
-      "agentId": "crypto_paper_trader",
-      "agentName": "加密百萬操盤手",
-      "status": "working",
-      "cost": 0,
-      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$960,848（累計 -39,152 / -3.92%｜🏆 vs BTC +18.34%）｜防爆現金 NT$664,964 (69.2%)"
-    },
-    {
-      "id": "auto-settle-2026-12-15-tw",
-      "time": "2026-12-15 13:55:10",
-      "agentId": "paper_fund_manager",
-      "agentName": "百萬模擬操盤手",
-      "status": "working",
-      "cost": 0,
-      "summary": "【🤖 2026-12-15 台股盤後結算】總資產 NT$998,816 （當日 +339 / +0.03%｜累計 -1,184 / -0.12%｜🏆 vs 0050 超額報酬 +8.46%）｜現金 NT$775,069｜摘要：今日無觸發停損/停利或新條件單，現有 3 檔核心與對沖部位續抱追蹤中。"
-    },
-    {
-      "id": "auto-quota-reset-2026-12-15",
-      "time": "2026-12-15 13:55:10",
-      "agentId": "office_steward",
-      "agentName": "集團總務長",
-      "status": "working",
-      "cost": 0,
-      "summary": "🔋【5h 滾動額度自動到期回血】排程偵測到重置時間已過，Gemini 5h 額度自動回滿（有效額度 79%），待命人力已喚醒！"
     }
   ],
   "directives": [],
