@@ -512,6 +512,15 @@
   ],
   "reports": [
     {
+      "id": "ai-reaudit-2026-12-21",
+      "time": "2026-12-21 09:16:41",
+      "agentId": "cro_guard",
+      "agentName": "毒舌風控官 CRO",
+      "status": "working",
+      "cost": 0,
+      "summary": "【🚨 事件觸發深度 AI 重審：TW持股群體破防(6檔)】^TWII 38,437 仍壓 20MA/40,200 濾網下、台幣 33.08 偏弱；台股 2329(7.46x天量破底)/3037/00991A/1527/8110/2449 逢彈汰弱嚴禁攤平，8422 觸減碼鎖4成；美股 MUU/LITE/MRVL/AXTI 正乖離 >15% 必減碼，SPCX 鎖利 1/3；模擬倉 NAV NT,027,823 (+2.78%, Alpha +5.99%)。詳見 daily-reports/ai-reaudit-2026-12-21.md"
+    },
+    {
       "id": "auto-news-2026-12-21-am",
       "time": "2026-12-21 08:20:19",
       "agentId": "news_social_radar",
@@ -868,15 +877,6 @@
       "status": "working",
       "cost": 0,
       "summary": "🔋【5h 滾動額度自動到期回血】排程偵測到重置時間已過，Gemini 5h 額度自動回滿（有效額度 79%），待命人力已喚醒！"
-    },
-    {
-      "id": "auto-news-2026-12-15-am",
-      "time": "2026-12-15 08:20:10",
-      "agentId": "news_social_radar",
-      "agentName": "新聞輿情特派員",
-      "status": "working",
-      "cost": 0,
-      "summary": "【📺 2026-12-15 台美股早報】頭條：營收速報 - 2026年12月15日台股中小型公司11月營收一覽（新增594家）｜PTT 股版風向：⚖️ 散戶多空分歧 (50% 偏多) · 籌碼換手震盪期（熱門：[新聞] 中芯共同創辦人：陸廠、台積技術差 擴至5）｜Reddit 熱度領頭：$NVDA (617 則討論 / 24h +251%)"
     }
   ],
   "directives": [],
