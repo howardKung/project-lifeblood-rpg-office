@@ -122,8 +122,8 @@
       "quota": 88,
       "maxQuota": 100,
       "tasksCompleted": 17,
-      "currentTask": "【0-額度跨二三部復盤】二部:YELLOW(14日 🔴0/🟡4 · 待審提案0)｜三部:GREEN(14日 🔴0/🟡3 · 待審提案0)",
-      "lastUpdate": "2026-12-24 05:35:32",
+      "currentTask": "【0-額度跨二三部復盤】二部:YELLOW(14日 🔴0/🟡4 · 待審提案0)｜三部:GREEN(14日 🔴0/🟡2 · 待審提案0)",
+      "lastUpdate": "2026-12-24 08:20:14",
       "color": "#14b8a6",
       "shirt": "#0f766e",
       "hair": "#0f172a",
@@ -303,7 +303,7 @@
       "maxQuota": 100,
       "tasksCompleted": 35,
       "currentTask": "【0-額度自動排程】最新總淨值 NT$1,032,221 (+3.22%｜🏆 vs 0050 超額報酬 +9.60%)｜現金 NT$1,032,221｜持倉 0 檔・條件單 0 檔",
-      "lastUpdate": "2026-12-24 05:35:32",
+      "lastUpdate": "2026-12-24 08:20:14",
       "color": "#22c55e",
       "shirt": "#15803d",
       "hair": "#0f172a",
@@ -322,9 +322,9 @@
       "isBoss": false,
       "quota": 88,
       "maxQuota": 100,
-      "tasksCompleted": 53,
-      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：〈台股盤前要聞〉工業生產統計連33紅、台股狂瀉逾1300點外資反手加碼103億元｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (325 則討論 / 24h +3%)",
-      "lastUpdate": "2026-12-24 05:35:32",
+      "tasksCompleted": 54,
+      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：〈台股盤前要聞〉工業生產統計連33紅、台股狂瀉逾1300點外資反手加碼103億元｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$NVDA (324 則討論 / 24h +0%)",
+      "lastUpdate": "2026-12-24 08:20:14",
       "color": "#f43f5e",
       "shirt": "#e11d48",
       "hair": "#451a03"
@@ -402,8 +402,8 @@
       "quota": 88,
       "maxQuota": 100,
       "tasksCompleted": 32,
-      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$960,621 (-3.94%｜🏆 vs BTC +14.00%)｜防爆現金 NT$604,964｜持倉 3 檔・條件單 2 檔",
-      "lastUpdate": "2026-12-24 05:35:32",
+      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$961,286 (-3.87%｜🏆 vs BTC +13.84%)｜防爆現金 NT$604,964｜持倉 3 檔・條件單 2 檔",
+      "lastUpdate": "2026-12-24 08:20:14",
       "color": "#c084fc",
       "shirt": "#6b21a8",
       "hair": "#0f172a",
@@ -512,6 +512,15 @@
   ],
   "reports": [
     {
+      "id": "auto-news-2026-12-24-am",
+      "time": "2026-12-24 08:20:14",
+      "agentId": "news_social_radar",
+      "agentName": "新聞輿情特派員",
+      "status": "working",
+      "cost": 0,
+      "summary": "【📺 2026-12-24 台美股早報】頭條：〈台股盤前要聞〉工業生產統計連33紅、台股狂瀉逾1300點外資反手加碼103億元｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[新聞] 美財長:美中貿易休戰再延半年 至明年7/10）｜Reddit 熱度領頭：$NVDA (324 則討論 / 24h +0%)"
+    },
+    {
       "id": "auto-news-2026-12-24-us",
       "time": "2026-12-24 05:35:32",
       "agentId": "news_social_radar",
@@ -522,25 +531,25 @@
     },
     {
       "id": "auto-calibrator-2026-12-24",
-      "time": "2026-12-24 05:35:32",
+      "time": "2026-12-24 08:20:14",
       "agentId": "strategy_calibrator",
       "agentName": "策略復盤校準官",
       "status": "working",
       "cost": 0,
-      "summary": "🧭【跨二三部策略復盤】二部=YELLOW（14日 🔴0/🟡4 · 提案 0）｜三部=GREEN（14日 🔴0/🟡3 · 提案 0）｜只記帳提案不自動改規則"
+      "summary": "🧭【跨二三部策略復盤】二部=YELLOW（14日 🔴0/🟡4 · 提案 0）｜三部=GREEN（14日 🔴0/🟡2 · 提案 0）｜只記帳提案不自動改規則"
     },
     {
       "id": "auto-crypto-2026-12-24-am",
-      "time": "2026-12-24 05:35:32",
+      "time": "2026-12-24 08:20:14",
       "agentId": "crypto_paper_trader",
       "agentName": "加密百萬操盤手",
       "status": "working",
       "cost": 0,
-      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$960,621（累計 -39,379 / -3.94%｜🏆 vs BTC +14.00%）｜防爆現金 NT$604,964 (63.0%)"
+      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$961,286（累計 -38,714 / -3.87%｜🏆 vs BTC +13.84%）｜防爆現金 NT$604,964 (62.9%)"
     },
     {
       "id": "auto-settle-2026-12-23-us",
-      "time": "2026-12-24 05:35:32",
+      "time": "2026-12-24 08:20:14",
       "agentId": "paper_fund_manager",
       "agentName": "百萬模擬操盤手",
       "status": "working",
@@ -868,15 +877,6 @@
       "status": "working",
       "cost": 0,
       "summary": "【📺 2026-12-18 盤後輿情速報】頭條：營收速報 - 2026年12月18日台股中小型公司11月營收一覽（新增5家）｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[新聞] AI資料中心需求強勁 美光預估第2季營收）｜Reddit 熱度領頭：$MU (920 則討論 / 24h +223%)"
-    },
-    {
-      "id": "auto-crypto-2026-12-18-tw",
-      "time": "2026-12-18 13:55:12",
-      "agentId": "crypto_paper_trader",
-      "agentName": "加密百萬操盤手",
-      "status": "working",
-      "cost": 0,
-      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$963,214（累計 -36,786 / -3.68%｜🏆 vs BTC +17.74%）｜防爆現金 NT$664,964 (69.0%)"
     }
   ],
   "directives": [],
