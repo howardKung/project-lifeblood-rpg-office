@@ -199,60 +199,88 @@ def sync_news_social_radar(state: dict, news: Optional[dict], now_tw: datetime, 
 
 
 def auto_recover_quota_reset(state: dict, ts_short: str, today_str: str) -> None:
-    """If a live-synced 5h quota resetTime has passed in UTC, automatically refill 5h bucket & wake depleted agents."""
+    """Roll forward expired 5h and weekly quota windows in UTC, update countdowns & wake depleted agents."""
     q = state.get("quota") or {}
     live = q.get("live") or {}
     buckets = live.get("buckets") or {}
+    now_utc = datetime.now(timezone.utc)
+    now_utc_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+    recovered_events = []
+
     g5 = buckets.get("gemini5h")
-    if not isinstance(g5, dict):
-        return
-    rt_str = g5.get("resetTime")
-    if not rt_str:
-        return
-    try:
-        rt_utc = datetime.fromisoformat(str(rt_str).replace("Z", "+00:00"))
-    except ValueError:
-        return
-    if datetime.now(timezone.utc) < rt_utc:
-        return
+    if isinstance(g5, dict) and g5.get("resetTime"):
+        try:
+            rt5 = datetime.fromisoformat(str(g5["resetTime"]).replace("Z", "+00:00"))
+            if now_utc >= rt5:
+                g5["pct"] = 100
+                g5["remainingFraction"] = 1.0
+                g5["resetTime"] = None
+                g5["resetInSeconds"] = None
+                recovered_events.append("5h")
+            else:
+                g5["resetInSeconds"] = max(0, int((rt5 - now_utc).total_seconds()))
+        except ValueError:
+            pass
 
-    gw_pct = (buckets.get("geminiWeekly") or {}).get("pct", 100)
-    recovered_pct = max(0, min(100, int(gw_pct)))
-    g5["pct"] = 100
-    g5["resetTime"] = None
-    g5["resetInSeconds"] = None
-    live["primaryResetTime"] = (buckets.get("geminiWeekly") or {}).get("resetTime")
+    gw = buckets.get("geminiWeekly")
+    if isinstance(gw, dict) and gw.get("resetTime"):
+        try:
+            rtw = datetime.fromisoformat(str(gw["resetTime"]).replace("Z", "+00:00"))
+            if now_utc >= rtw:
+                while rtw <= now_utc:
+                    rtw += timedelta(days=7)
+                gw["pct"] = 100
+                gw["remainingFraction"] = 1.0
+                gw["resetTime"] = rtw.strftime("%Y-%m-%dT%H:%M:%SZ")
+                gw["resetInSeconds"] = max(0, int((rtw - now_utc).total_seconds()))
+                recovered_events.append("週額度")
+            else:
+                gw["resetInSeconds"] = max(0, int((rtw - now_utc).total_seconds()))
+        except ValueError:
+            pass
+
+    g5_pct = int((g5 or {}).get("pct", 100)) if isinstance(g5, dict) else 100
+    gw_pct = int((gw or {}).get("pct", 100)) if isinstance(gw, dict) else 100
+    effective_pct = max(0, min(100, min(g5_pct, gw_pct)))
+
+    live["primaryResetTime"] = (gw or {}).get("resetTime") if isinstance(gw, dict) else live.get("primaryResetTime")
     live["syncedAt"] = ts_short
-    live["source"] = "auto-5h-reset-recovery"
+    live["syncedAtUtc"] = now_utc_iso
+    if recovered_events:
+        live["source"] = "cloud-auto-reset-rollover"
+    elif not live.get("source"):
+        live["source"] = "cloud-heartbeat"
 
-    prev_rem = int(q.get("remaining", 0))
-    q["remaining"] = recovered_pct
-    if recovered_pct > 0:
+    prev_rem = int(q.get("remaining", effective_pct))
+    q["remaining"] = effective_pct
+
+    if effective_pct > 0:
         for agent in state.get("agents", []):
             if agent.get("isBoss"):
                 continue
-            agent["quota"] = recovered_pct
+            agent["quota"] = effective_pct
             if agent.get("status") == "depleted":
                 agent["status"] = "idle"
-                agent["currentTask"] = f"5h 滾動額度已自動到期重置（可用 {recovered_pct}%），待命準備上工"
+                agent["currentTask"] = f"算力額度已自動到期重置（可用 {effective_pct}%），待命準備上工"
                 agent["lastUpdate"] = ts_short
 
-        if prev_rem < recovered_pct:
-            upsert_report(
-                state,
-                "office_steward",
-                f"auto-quota-reset-{today_str}",
-                {
-                    "id": f"auto-quota-reset-{today_str}",
-                    "time": ts_short,
-                    "agentId": "office_steward",
-                    "agentName": "集團總務長",
-                    "status": "working",
-                    "cost": 0,
-                    "summary": f"🔋【5h 滾動額度自動到期回血】排程偵測到重置時間已過，Gemini 5h 額度自動回滿（有效額度 {recovered_pct}%），待命人力已喚醒！",
-                },
-            )
-            print(f"[AUTO-QUOTA] 5h reset time passed -> recovered to {recovered_pct}%")
+    if recovered_events and prev_rem < effective_pct:
+        joined = "＋".join(recovered_events)
+        upsert_report(
+            state,
+            "office_steward",
+            f"auto-quota-reset-{today_str}",
+            {
+                "id": f"auto-quota-reset-{today_str}",
+                "time": ts_short,
+                "agentId": "office_steward",
+                "agentName": "集團總務長",
+                "status": "working",
+                "cost": 0,
+                "summary": f"🔋【{joined}自動到期回血】排程偵測到重置週期已過，Gemini 額度自動回滿至 {effective_pct}%，全集團即時額度時鐘已同步刷新！",
+            },
+        )
+        print(f"[AUTO-QUOTA] {joined} reset passed -> recovered to {effective_pct}%")
 
 
 def sync_apify_free_quota_optional(state: dict, ts_short: str) -> None:
@@ -377,6 +405,48 @@ def sync_strategy_calibrator(state: dict, now_tw: datetime, ts_short: str, today
         )
 
 
+def sync_div1_traffic(state: dict, ts_short: str) -> None:
+    d1 = fetch_json_urls([
+        ("https://raw.githubusercontent.com/howardKung/alpha-stock-warroom/main/div1_traffic.json", "application/json"),
+        ("https://api.github.com/repos/howardKung/alpha-stock-warroom/contents/div1_traffic.json?ref=main", "application/vnd.github.raw+json"),
+    ])
+    if not d1:
+        return
+    apify = d1.get("apify") or {}
+    gh = d1.get("github") or {}
+    task_text = (
+        f"【0-額度流量雷達】Apify 上線 {apify.get('liveCount', 5)} 支 ({apify.get('totalRuns', 0)} Runs / {apify.get('totalUsers', 0)} Users)｜"
+        f"GitHub 14日 {gh.get('totalClones14d', 0)} Clones｜SignalStack SEO 漏斗導流中"
+    )
+    for agent in state.get("agents", []):
+        if agent.get("id") == "monetization_architect":
+            agent["status"] = "working"
+            agent["currentTask"] = task_text
+            agent["lastUpdate"] = ts_short
+            break
+
+
+def sync_div4_quant_lab(state: dict, ts_short: str, today_str: str) -> None:
+    ledger = fetch_json_urls([
+        ("https://raw.githubusercontent.com/howardKung/quant-strategy-lab/main/forward_sandbox/ledger.json", "application/json"),
+        ("https://api.github.com/repos/howardKung/quant-strategy-lab/contents/forward_sandbox/ledger.json?ref=main", "application/vnd.github.raw+json"),
+    ])
+    if not ledger:
+        return
+    active = ledger.get("activeProbationStrategies") or []
+    markets = [s.get("market", "") for s in active]
+    task_text = (
+        f"【$0 前向沙盒監控】四大市場 {len(active)} 支策略試營運中 ({', '.join(markets)})｜"
+        f"與二三部 100% 物理隔離・嚴守體制保護"
+    )
+    for agent in state.get("agents", []):
+        if agent.get("id") == "forward_paper_verifier":
+            agent["status"] = "working"
+            agent["currentTask"] = task_text
+            agent["lastUpdate"] = ts_short
+            break
+
+
 def main() -> None:
     pf = fetch_portfolio()
     news = fetch_news_feed_optional()
@@ -391,8 +461,11 @@ def main() -> None:
     sync_paper_fund(state, pf, now_tw, ts_short, today_str)
     sync_crypto_paper_fund(state, now_tw, ts_short, today_str)
     sync_strategy_calibrator(state, now_tw, ts_short, today_str)
+    sync_div1_traffic(state, ts_short)
+    sync_div4_quant_lab(state, ts_short, today_str)
     sync_news_social_radar(state, news, now_tw, ts_short, today_str)
 
+    state["lastUpdated"] = ts_short
     STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
