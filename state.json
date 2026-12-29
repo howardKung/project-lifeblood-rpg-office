@@ -13,8 +13,8 @@
       "planTier": "Google AI Pro",
       "activeModel": "Gemini 4 Hydrogen (Low)",
       "primaryResetTime": "2027-01-03T01:38:45Z",
-      "syncedAt": "2026-12-29 08:20:13",
-      "syncedAtUtc": "2026-12-29T00:20:13Z",
+      "syncedAt": "2026-12-29 13:55:13",
+      "syncedAtUtc": "2026-12-29T05:55:13Z",
       "buckets": {
         "gemini5h": {
           "label": "Gemini 5h",
@@ -28,7 +28,7 @@
           "pct": 100,
           "remainingFraction": 1.0,
           "resetTime": "2027-01-03T01:38:45Z",
-          "resetInSeconds": 436711
+          "resetInSeconds": 416611
         },
         "thirdParty5h": {
           "label": "Claude/GPT 5h",
@@ -122,8 +122,8 @@
       "quota": 100,
       "maxQuota": 100,
       "tasksCompleted": 22,
-      "currentTask": "【0-額度跨二三部復盤】二部:YELLOW(14日 🔴0/🟡4 · 待審提案0)｜三部:RED(14日 🔴3/🟡1 · 待審提案2)",
-      "lastUpdate": "2026-12-29 08:20:13",
+      "currentTask": "【0-額度跨二三部復盤】二部:YELLOW(14日 🔴0/🟡5 · 待審提案1)｜三部:RED(14日 🔴3/🟡1 · 待審提案2)",
+      "lastUpdate": "2026-12-29 13:55:13",
       "color": "#14b8a6",
       "shirt": "#0f766e",
       "hair": "#0f172a",
@@ -183,7 +183,7 @@
       "maxQuota": 100,
       "tasksCompleted": 3,
       "currentTask": "【0-額度流量雷達】Apify 上線 5 支 (8 Runs / 5 Users)｜GitHub 14日 124 Clones｜SignalStack SEO 漏斗導流中",
-      "lastUpdate": "2026-12-29 08:20:13",
+      "lastUpdate": "2026-12-29 13:55:13",
       "color": "#ec4899",
       "shirt": "#db2777",
       "hair": "#4c1d95",
@@ -301,9 +301,9 @@
       "isBoss": false,
       "quota": 100,
       "maxQuota": 100,
-      "tasksCompleted": 41,
-      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,032,221 (+3.22%｜🏆 vs 0050 超額報酬 +7.66%)｜現金 NT$1,032,221｜持倉 0 檔・條件單 0 檔",
-      "lastUpdate": "2026-12-29 08:20:13",
+      "tasksCompleted": 42,
+      "currentTask": "【0-額度自動排程】最新總淨值 NT$1,032,221 (+3.22%｜🏆 vs 0050 超額報酬 +5.57%)｜現金 NT$1,032,221｜持倉 0 檔・條件單 0 檔",
+      "lastUpdate": "2026-12-29 13:55:13",
       "color": "#22c55e",
       "shirt": "#15803d",
       "hair": "#0f172a",
@@ -322,9 +322,9 @@
       "isBoss": false,
       "quota": 100,
       "maxQuota": 100,
-      "tasksCompleted": 64,
-      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：〈台股盤前要聞〉景氣燈號連12紅惟明年需觀察三大變數、00929換血聚焦半導體｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$SPY (231 則討論 / 24h +425%)",
-      "lastUpdate": "2026-12-29 08:20:13",
+      "tasksCompleted": 65,
+      "currentTask": "【📺 NEWS 0-額度自動聯播】頭條：〈CES大展〉中磊鎖定智慧製造與永續城市 跨足機器視覺、車聯網與智慧安防5大領域｜PTT：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短｜Reddit：$SPY (246 則討論 / 24h +364%)",
+      "lastUpdate": "2026-12-29 13:55:13",
       "color": "#f43f5e",
       "shirt": "#e11d48",
       "hair": "#451a03"
@@ -401,9 +401,9 @@
       "isBoss": false,
       "quota": 100,
       "maxQuota": 100,
-      "tasksCompleted": 40,
-      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$961,617 (-3.84%｜🏆 vs BTC +10.42%)｜防爆現金 NT$688,834｜持倉 2 檔・條件單 2 檔",
-      "lastUpdate": "2026-12-29 08:20:13",
+      "tasksCompleted": 41,
+      "currentTask": "【24/7 0-額度自動撮合】最新總淨值 NT$962,728 (-3.73%｜🏆 vs BTC +10.39%)｜防爆現金 NT$688,834｜持倉 2 檔・條件單 2 檔",
+      "lastUpdate": "2026-12-29 13:55:13",
       "color": "#c084fc",
       "shirt": "#6b21a8",
       "hair": "#0f172a",
@@ -503,7 +503,7 @@
       "maxQuota": 100,
       "tasksCompleted": 1,
       "currentTask": "【$0 前向沙盒監控】四大市場 4 支策略試營運中 (CRYPTO_50_1D, US_50_1D, TW_50_1D, CRYPTO_50_4H)｜與二三部 100% 物理隔離・嚴守體制保護",
-      "lastUpdate": "2026-12-29 08:20:13",
+      "lastUpdate": "2026-12-29 13:55:13",
       "color": "#fbbf24",
       "shirt": "#d97706",
       "hair": "#334155",
@@ -511,6 +511,33 @@
     }
   ],
   "reports": [
+    {
+      "id": "auto-news-2026-12-29-tw",
+      "time": "2026-12-29 13:55:13",
+      "agentId": "news_social_radar",
+      "agentName": "新聞輿情特派員",
+      "status": "working",
+      "cost": 0,
+      "summary": "【📺 2026-12-29 盤後輿情速報】頭條：〈CES大展〉中磊鎖定智慧製造與永續城市 跨足機器視覺、車聯網與智慧安防5大領域｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[新聞]【股市急凍1】台股還有誰在玩？散戶消失21）｜Reddit 熱度領頭：$SPY (246 則討論 / 24h +364%)"
+    },
+    {
+      "id": "auto-crypto-2026-12-29-tw",
+      "time": "2026-12-29 13:55:13",
+      "agentId": "crypto_paper_trader",
+      "agentName": "加密百萬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$962,728（累計 -37,272 / -3.73%｜🏆 vs BTC +10.39%）｜防爆現金 NT$688,834 (71.6%)"
+    },
+    {
+      "id": "auto-settle-2026-12-29-tw",
+      "time": "2026-12-29 13:55:13",
+      "agentId": "paper_fund_manager",
+      "agentName": "百萬模擬操盤手",
+      "status": "working",
+      "cost": 0,
+      "summary": "【🤖 2026-12-29 台股盤後結算】總資產 NT$1,032,221 （當日 +0 / +0.00%｜累計 +32,221 / +3.22%｜🏆 vs 0050 超額報酬 +5.57%）｜現金 NT$1,032,221｜摘要：今日無觸發停損/停利或新條件單，現有 0 檔核心與對沖部位續抱追蹤中。"
+    },
     {
       "id": "div2-ai-reaudit-2026-12-29",
       "time": "2026-12-29 10:16:33",
@@ -850,51 +877,6 @@
       "status": "working",
       "cost": 0,
       "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$963,581（累計 -36,419 / -3.64%｜🏆 vs BTC +13.61%）｜防爆現金 NT$604,964 (62.8%)"
-    },
-    {
-      "id": "auto-settle-2026-12-24-tw",
-      "time": "2026-12-24 13:55:30",
-      "agentId": "paper_fund_manager",
-      "agentName": "百萬模擬操盤手",
-      "status": "working",
-      "cost": 0,
-      "summary": "【🤖 2026-12-24 台股盤後結算】總資產 NT$1,032,221 （當日 +0 / +0.00%｜累計 +32,221 / +3.22%｜🏆 vs 0050 超額報酬 +7.23%）｜現金 NT$1,032,221｜摘要：今日無觸發停損/停利或新條件單，現有 0 檔核心與對沖部位續抱追蹤中。"
-    },
-    {
-      "id": "auto-news-2026-12-24-am",
-      "time": "2026-12-24 08:20:14",
-      "agentId": "news_social_radar",
-      "agentName": "新聞輿情特派員",
-      "status": "working",
-      "cost": 0,
-      "summary": "【📺 2026-12-24 台美股早報】頭條：〈台股盤前要聞〉工業生產統計連33紅、台股狂瀉逾1300點外資反手加碼103億元｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[新聞] 美財長:美中貿易休戰再延半年 至明年7/10）｜Reddit 熱度領頭：$NVDA (324 則討論 / 24h +0%)"
-    },
-    {
-      "id": "auto-news-2026-12-24-us",
-      "time": "2026-12-24 05:35:32",
-      "agentId": "news_social_radar",
-      "agentName": "新聞輿情特派員",
-      "status": "working",
-      "cost": 0,
-      "summary": "【📺 2026-12-24 美股夜盤風向】頭條：〈台股盤前要聞〉工業生產統計連33紅、台股狂瀉逾1300點外資反手加碼103億元｜PTT 股版風向：🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點（熱門：[新聞] 雞排珍奶祭品文之外！ 哲哲捐救護車助桃）｜Reddit 熱度領頭：$NVDA (325 則討論 / 24h +3%)"
-    },
-    {
-      "id": "auto-calibrator-2026-12-24",
-      "time": "2026-12-24 08:20:14",
-      "agentId": "strategy_calibrator",
-      "agentName": "策略復盤校準官",
-      "status": "working",
-      "cost": 0,
-      "summary": "🧭【跨二三部策略復盤】二部=YELLOW（14日 🔴0/🟡4 · 提案 0）｜三部=GREEN（14日 🔴0/🟡2 · 提案 0）｜只記帳提案不自動改規則"
-    },
-    {
-      "id": "auto-crypto-2026-12-24-am",
-      "time": "2026-12-24 08:20:14",
-      "agentId": "crypto_paper_trader",
-      "agentName": "加密百萬操盤手",
-      "status": "working",
-      "cost": 0,
-      "summary": "🪙【24/7 百萬加密模擬倉】總資產 NT$961,286（累計 -38,714 / -3.87%｜🏆 vs BTC +13.84%）｜防爆現金 NT$604,964 (62.9%)"
     }
   ],
   "directives": [],
@@ -1287,5 +1269,5 @@
       "desc": "每週日固定推播二部(09:00)與三部(09:05)近 7 日復盤統計＋待審規則提案總表至 Discord 校準官頻道"
     }
   ],
-  "lastUpdated": "2026-12-29 10:16:33"
+  "lastUpdated": "2026-12-29 13:55:13"
 }
