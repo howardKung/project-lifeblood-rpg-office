@@ -512,6 +512,16 @@
   ],
   "reports": [
     {
+      "time": "2026-12-30 23:16:09",
+      "agentId": "alpha_stock_cro",
+      "agentName": "二部總管 × PRO 風控官",
+      "division": "div2",
+      "badge": "🚨 事件深度重審",
+      "message": "完成【🚨 事件觸發深度重審：US持股群體破防(3檔: AXTI,APLD,NVDA)】(ai-reaudit-2026-12-30.md)：① 美股盤中破防 3 檔擴大——AXTI($32.74/破$34.0/月-18.2%)、APLD($11.38/破$13.0/52週3.1%)、NVDA($138.35/破$142.0)，疊加 1/2 美晶片管制生效與中國反制警告、美 10Y 債鎖 5.06%，嚴禁攤平接刀；② 美股 15 檔總市值 $8,233.63(-38.4%)，SPCX($154.02/+2.7%)續達標鎖利 1/3，BE($213.38)彈離 $208 防線嚴守移動停利，MUU($11.64/週-16.8%)趁彈全清；③ 台股 10 檔 5/10 站 20MA，5 檔破防(3037/00991A/2449/2329/8110)逢彈清倉，2420(50.9)達標限價微調、8112(78.4)最穩守 76.0；④ 模擬倉 100% 現金(NAV NT$1,032,221/+3.22%)，Alpha vs 0050 +4.81%、vs SPX +0.29%，candidate_queue 閘門鎖死(approvedCount=0/macroBlocked=7)；⑤ 反 FOMO：PANW 急拉 +5.0%(乖離 +13.5%/52週 99.3%)、中華資安(+52.7%)禁追；PTT 急凍回 0% 偏多；校準評等 GREEN，PROP-DIV2-DIV2_CAPITAL_IDLE 待審（未擅改門檻）。",
+      "summary": "US破防3檔(AXTI/APLD/NVDA)深度重審：嚴守現金防禦與反FOMO，模擬倉Alpha vs 0050 +4.81% / vs SPX +0.29%。",
+      "reportPath": "alpha-stock-warroom/daily-reports/ai-reaudit-2026-12-30.md"
+    },
+    {
       "time": "2026-12-30 20:06:24",
       "agentId": "alpha_stock_cro",
       "agentName": "二部總管 × PRO 風控官",
@@ -1269,5 +1279,5 @@
       "desc": "每週日固定推播二部(09:00)與三部(09:05)近 7 日復盤統計＋待審規則提案總表至 Discord 校準官頻道"
     }
   ],
-  "lastUpdated": "2026-12-30 20:06:24"
+  "lastUpdated": "2026-12-30 23:16:09"
 }
