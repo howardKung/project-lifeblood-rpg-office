@@ -512,6 +512,15 @@
   ],
   "reports": [
     {
+      "id": "ai-reaudit-2026-12-31-macro-tnx-oil",
+      "time": "2026-12-31 23:16:26",
+      "agentId": "cro_guard",
+      "agentName": "毒舌風控官 CRO",
+      "status": "working",
+      "cost": 0,
+      "summary": "【🚨 雙重衝擊深度重審】美債10Y破5.17%(+2.2%) × WTI原油暴漲80.39(+5.3%)！US破防擴大至5檔(APLD雙破0.8死線/OKLO/AXTI/NVDA/BE)，站上20MA驟降至5/15；TW封關5/10破防(外資賣超214億、空單10.45萬口，PTT反指標100%偏多)；模擬倉100%現金(NAV NT,032,221/+3.22%，Alpha vs 0050 +5.46%/vs SPX +1.15%)。復盤校準維持GREEN，實證暫緩放寬現金閒置門檻。"
+    },
+    {
       "id": "auto-news-2026-12-31-tw",
       "time": "2026-12-31 13:55:13",
       "agentId": "news_social_radar",
